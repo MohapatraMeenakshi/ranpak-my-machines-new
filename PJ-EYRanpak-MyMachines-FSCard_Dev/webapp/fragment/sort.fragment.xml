@@ -1,0 +1,22 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ViewSettingsDialog class="sapUiSizeCompact" confirm=".onConfirmSort">
+		<sortItems>
+			<ViewSettingsItem text="{i18n>columnDistributor}" key="CustomerID"/>
+			<ViewSettingsItem text="{i18n>columnMachineDescription}" key="EquipmentDescription"/>
+			<ViewSettingsItem text="{i18n>columnMachineType}" key="GeneralDescription"/>
+			<ViewSettingsItem text="{i18n>columnNewSerialNumber}" key="SerialNumber"/>
+			<ViewSettingsItem text="{i18n>columnLegacySerialNumber}" key="LegacySerialNum"/>
+			<ViewSettingsItem text="{i18n>columnLocationName}" key="LocationID"/>
+			<!-- <ViewSettingsItem text="{i18n>columnAddress}" key="Address"/> -->
+			<ViewSettingsItem text="{i18n>columnStreet}" key="LocationStreet"/>
+			<ViewSettingsItem text="{i18n>columnCity}" key="LocationCity"/>
+			<ViewSettingsItem text="{i18n>columnPostalCode}" key="LocationZipPostalCode"/>
+			<ViewSettingsItem text="{i18n>columnOrder}" key="SalesOrder"/>
+			<ViewSettingsItem text="{i18n>columnVerificationDate}" key="VerificationDate"/>
+			<ViewSettingsItem text="{i18n>columnInstallationDate}" key="InstallationDate"/>
+			<ViewSettingsItem text="{i18n>columnUserFee}" key="userfeetype"/>
+			<ViewSettingsItem text="{i18n>columnStandardUserFee}" key="StandardUserFee"/>
+			<ViewSettingsItem text="{i18n>columnCurrentUserFee}" key="CurrentUserFee"/>
+		</sortItems>
+	</ViewSettingsDialog>
+</core:FragmentDefinition>

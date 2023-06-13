@@ -1,0 +1,70 @@
+<core:FragmentDefinition xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core" xmlns="sap.m">
+	<VBox>
+		<fb:FilterBar id="filterbar" search=".onFilterSearch" clear="onClearFilter" filterContainerWidth="16rem" showGoOnFB="true" showClearOnFB="true"
+			showFilterConfiguration="false" useToolbar="false">
+			<fb:filterGroupItems>
+				<fb:FilterGroupItem groupName="G1" name="A" label="{i18n>columnNewSerialNumber}" visibleInFilterBar="true">
+					<fb:control>
+						<MultiInput submit=".onSearchFilter" id="inputNewSerialNumber" type="Number" showValueHelp="false">
+							<customData>
+								<core:CustomData key="filterProp" value="SerialNumber"/>
+								<core:CustomData key="filterOperator" value="EQ"/>
+							</customData>
+						</MultiInput>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem groupName="G1" name="A1" label="{i18n>columnLegacySerialNumber}" visibleInFilterBar="true">
+					<fb:control>
+						<MultiInput submit=".onSearchFilter" id="inputLegacySerialNumber"  showValueHelp="false">
+							<customData>
+								<core:CustomData key="filterProp" value="LegacySerialNumber"/>
+								<core:CustomData key="filterOperator" value="EQ"/>
+							</customData>
+						</MultiInput>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem groupName="G1" name="B" label="{i18n>columnMachineDescription}" visibleInFilterBar="true">
+					<fb:control>
+						<MultiComboBox selectionFinish=".onSearchFilter" showSecondaryValues="true" id="inputMachineDescs" items="{path : '/ZC_MyMachinesMachines',length : '1000'}">
+							<customData>
+								<core:CustomData key="filterProp" value="EquipmentDescription"/>
+								<core:CustomData key="filterOperator" value="EQ"/>
+							</customData>
+							<items>
+								<core:ListItem key="{Description}" text="{Description}"/>
+							</items>
+						</MultiComboBox>
+					</fb:control>
+				</fb:FilterGroupItem>
+
+
+				<fb:FilterGroupItem groupName="G1" name="C" label="{i18n>columnLocationName}" visibleInFilterBar="true">
+					<fb:control>
+						<MultiComboBox selectionFinish=".onSearchFilter" id="inputLocations" showSecondaryValues="true" items="{path : '/ZC_MyMachinesLocations',length : '1000'}" >
+							<customData>
+								<core:CustomData key="filterProp" value="LocationID"/>
+								<core:CustomData key="filterOperator" value="EQ"/>
+							</customData>
+							<items>
+								<core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"/>
+							</items>
+						</MultiComboBox>
+					</fb:control>
+				</fb:FilterGroupItem>
+				<fb:FilterGroupItem groupName="G1" name="D" label="{i18n>columnDistributor}" visibleInFilterBar="true">
+					<fb:control>
+						<MultiComboBox selectionFinish=".onSearchFilter" id="inputDistributors" showSecondaryValues="true" items="{/ZC_MyMachinesCustomers}">
+							<customData>
+								<core:CustomData key="filterProp" value="CustomerID"/>
+								<core:CustomData key="filterOperator" value="EQ"/>
+							</customData>
+							<items>
+								<core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"/>
+							</items>
+						</MultiComboBox>
+					</fb:control>
+				</fb:FilterGroupItem>
+			</fb:filterGroupItems>
+		</fb:FilterBar>
+	</VBox>
+</core:FragmentDefinition>
