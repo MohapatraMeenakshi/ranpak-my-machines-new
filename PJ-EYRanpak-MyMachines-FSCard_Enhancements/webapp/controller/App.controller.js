@@ -143,6 +143,7 @@ sap.ui.define([
             aCols.push({label: oI18n.getText("columnDistributor"), type: EdmType.String, property: "CustomerID"});
             aCols.push({label: oI18n.getText("columnDistributorDescription"), type: EdmType.String, property: "CustomerDescription"});
             aCols.push({label: oI18n.getText("columnMachineDescription"), type: EdmType.String, property: "EquipmentDescription"});
+            aCols.push({label: oI18n.getText("columnMachineType"), type: EdmType.String, property: "MachineType"});
             aCols.push({label: oI18n.getText("columnNewSerialNumber"), type: EdmType.String, property: "SerialNumber"});
             aCols.push({label: oI18n.getText("columnLegacySerialNumber"), type: EdmType.String, property: "LegacySerialNumber"});
             aCols.push({label: oI18n.getText("columnLocation"), type: EdmType.String, property: "LocationID"});
@@ -152,6 +153,7 @@ sap.ui.define([
             aCols.push({label: oI18n.getText("columnCity"), property: "LocationCity", type: EdmType.String});
             aCols.push({label: oI18n.getText("columnPostalCode"), property: "LocationZipPostalCode", type: EdmType.String});
             aCols.push({label: oI18n.getText("columnOrder"), property: "SalesOrder", type: EdmType.String});
+            aCols.push({label: oI18n.getText("columnVerificationDate"), property: "VerificationDate", type: EdmType.Date});
             aCols.push({label: oI18n.getText("columnInstallationDate"), property: "InstallationDate", type: EdmType.Date});
             aCols.push({label: oI18n.getText("columnUserFee"), property: "UserFee", type: EdmType.String});
             aCols.push({label: oI18n.getText("columnStandardUserFee"), property: "StandardUserFee", type: EdmType.Number,scale:2});

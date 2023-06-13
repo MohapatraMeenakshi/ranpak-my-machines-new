@@ -69,7 +69,7 @@
 					<ObjectIdentifier title="{CustomerDescription}" text="{CustomerID}"/>
 					<Text text="{EquipmentDescription}"/>
 
-					<Text text="{GeneralDescription}"/>
+					<Text text="{MachineType}"/>
 
 					<Text text="{SerialNumber}"/>
 					<Text text="{LegacySerialNumber}"/>

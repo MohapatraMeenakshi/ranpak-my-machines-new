@@ -3,7 +3,7 @@
 		<sortItems>
 			<ViewSettingsItem text="{i18n>columnDistributor}" key="CustomerID"/>
 			<ViewSettingsItem text="{i18n>columnMachineDescription}" key="EquipmentDescription"/>
-			<ViewSettingsItem text="{i18n>columnMachineType}" key="GeneralDescription"/>
+			<ViewSettingsItem text="{i18n>columnMachineType}" key="MachineType"/>
 			<ViewSettingsItem text="{i18n>columnNewSerialNumber}" key="SerialNumber"/>
 			<ViewSettingsItem text="{i18n>columnLegacySerialNumber}" key="LegacySerialNum"/>
 			<ViewSettingsItem text="{i18n>columnLocationName}" key="LocationID"/>
