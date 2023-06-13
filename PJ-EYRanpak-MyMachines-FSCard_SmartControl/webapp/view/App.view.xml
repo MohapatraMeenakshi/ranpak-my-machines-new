@@ -1,0 +1,53 @@
+<mvc:View 
+  xmlns:core="sap.ui.core" 
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m" 
+  xmlns:f="sap.f"
+  xmlns:html="http://www.w3.org/1999/xhtml"
+  width="100%"
+  displayBlock="true"
+  class="sapUiSizeCompact machinelist"
+  controllerName="ranpak.wz.machinelist.controller.App">
+    <Shell id="shell" appWidthLimited="false">
+		<App id="app">
+            <f:DynamicPage id="listPage" headerExpanded="true">
+                <f:title>
+                <f:DynamicPageTitle>
+                    <f:heading>
+                    <Title text="{i18n>title} ({AppModel>/count})"/>
+                    </f:heading>
+                    <f:actions>
+                    <!-- <ToolbarSpacer/>
+                    <Button
+                        press=".onSearchFilter"
+                        text="{i18n>btnSearch}"
+                        type="Emphasized"/>
+                    <Button
+                        press=".onClearFilter"
+                        text="{i18n>btnClear}"
+                        type="Transparent"/> -->
+                    </f:actions>
+                    <f:expandedContent>
+                    <MessageStrip
+                        text="{i18n>msgInfoMultiInput}"
+                        showIcon="true"
+                        showCloseButton="true"
+                        class="sapUiTinyMarginTop">
+                    </MessageStrip>
+                    </f:expandedContent>
+                </f:DynamicPageTitle>
+                </f:title>
+                <f:header>
+                <f:DynamicPageHeader pinnable="true">
+                    <f:content>
+                    <core:Fragment fragmentName="ranpak.wz.machinelist.fragment.filter" type="XML" />
+                    </f:content>
+                </f:DynamicPageHeader>
+                </f:header>
+                <f:content>
+                <core:Fragment fragmentName="ranpak.wz.machinelist.fragment.table" type="XML" />
+                </f:content>
+            </f:DynamicPage>
+  	    </App>
+    </Shell>
+</mvc:View>
