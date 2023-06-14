@@ -84,7 +84,7 @@
 		</items>
 	</Table> -->
 	<smarttable:SmartTable  id="smartTable" smartFilterId="filterbar" entitySet="ZC_MyMachines" enableAutoBinding="true" initiallyVisibleFields="SerialNumber,LegacySerialNumber,EquipmentDescription,LocationDescription" tableType="Table" >
-                    <Table id="mymachiesTableId"  >
+                    <Table id="tableMachines" class="sapUiMediumMarginBottom" updateFinished=".onTableUpdate" sticky="HeaderToolbar,ColumnHeaders" inset="false" growing="true" growingThreshold="20" growingScrollToLoad="true" noDataText="{i18n>noDataMachine}" items="ZC_MyMachines" >
                     </Table>
                     </smarttable:SmartTable>
 </core:FragmentDefinition>

@@ -67,7 +67,7 @@ xmlns:mvc="sap.ui.core.mvc"
 				</fb:FilterGroupItem>
 			</fb:filterGroupItems>
 		</fb:FilterBar> -->
-		<smartfilterbar:SmartFilterBar  id="filterbar" entitySet="ZC_MyMachines" >
+		<smartfilterbar:SmartFilterBar  id="filterbar" entitySet="ZC_MyMachines" persistencyKey="SmartFilterPKey">
 		 <smartfilterbar:controlConfiguration>
         <smartfilterbar:ControlConfiguration groupId="G1" key="SerialNumber" visibleInAdvancedArea="true" label="{i18n>columnNewSerialNumber}">
 <smartfilterbar:customControl>

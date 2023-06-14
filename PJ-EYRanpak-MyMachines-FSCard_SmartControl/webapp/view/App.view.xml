@@ -8,7 +8,7 @@
   displayBlock="true"
   class="sapUiSizeCompact machinelist"
   controllerName="ranpak.wz.machinelist.controller.App">
-    <Shell id="shell" appWidthLimited="false">
+    
 		<App id="app">
             <f:DynamicPage id="listPage" headerExpanded="true">
                 <f:title>
@@ -49,5 +49,5 @@
                 </f:content>
             </f:DynamicPage>
   	    </App>
-    </Shell>
+    
 </mvc:View>
