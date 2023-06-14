@@ -11,6 +11,7 @@ sap.ui.define([
 
     const EdmType = exportLibrary.EdmType;
 
+    
     return Controller.extend("ranpak.wz.machinelist.controller.App", {
         onInit: function () {
 
