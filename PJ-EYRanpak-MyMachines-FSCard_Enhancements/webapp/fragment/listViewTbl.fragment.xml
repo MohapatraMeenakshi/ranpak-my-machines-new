@@ -1,0 +1,252 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <smartTable:SmartTable
+        id="idMyMachinesTbl"
+        smartFilterId="idMyMachinesFB"
+        tableType="Table"
+        editable="false"
+        entitySet="ZC_MyMachines"
+        useVariantManagement="true"
+        useTablePersonalisation="true"
+        showRowCount="true"
+        enableExport="true"
+        enableAutoBinding="true"
+        smartVariant="idMyMachinesVariant"
+        persistencyKey="MyMachines_TBL"
+        beforeRebindTable="onBeforeRebindTbl"
+        placeToolbarInTable="true"
+        beforeExport="onMyMachinesExport"
+        class="sapUiTinyMarginTop"
+        header="{i18n>title}"
+    >
+        <Table growing="true">
+            <columns>
+                <Column>
+                    <Text text="{i18n>columnDistributor}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'CustomerID', 'columnIndex': '1', 'leadingProperty': 'CustomerID', 'sortProperty': 'CustomerID', 'filterProperty': 'CustomerID'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column minScreenWidth="Tablet">
+                    <Text text="{i18n>columnMachineDescription}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column minScreenWidth="Tablet">
+                    <Text text="{i18n>columnMachineType}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="Tablet"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnNewSerialNumber}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="Tablet"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnLegacySerialNumber}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnLocationName}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnStreet}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnCity}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"></core:CustomData>
+                    </customData>
+                </Column>
+
+                <Column
+                    minScreenWidth="Desktop"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnPostalCode}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="5rem"
+                    minScreenWidth="XXLarge"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnOrder}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="6rem"
+                    minScreenWidth="XXLarge"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnVerificationDate}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'VerificationDate', 'columnIndex': '11', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="6rem"
+                    minScreenWidth="XXLarge"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnInstallationDate}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'InstallationDate', 'columnIndex': '12', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="5rem"
+                    minScreenWidth="1600px"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnUserFee}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'UserFee', 'columnIndex': '13', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="1600px"
+                    demandPopin="true"
+                    hAlign="End"
+                >
+                    <Text text="{i18n>columnStandardUserFee}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'StandardUserFee', 'columnIndex': '14', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="1600px"
+                    demandPopin="true"
+                    hAlign="End"
+                >
+                    <Text
+                        text="{i18n>columnDeviatedAmount}"
+                        tooltip="{i18n>tooltipIfApplicable}"
+                    />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'DeviatedAmount', 'columnIndex': '15', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"></core:CustomData>
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="1600px"
+                    demandPopin="true"
+                    hAlign="End"
+                >
+                    <Text text="{i18n>columnCurrentUserFee}" />
+                    <customData>
+                        <core:CustomData key="p13nData" value="{'columnKey': 'CurrentUserFee', 'columnIndex': '16', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"></core:CustomData>
+                    </customData>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem>
+                    <cells>
+                        <ObjectIdentifier
+                            title="{CustomerDescription}"
+                            text="{CustomerID}"
+                        />
+                        <Text text="{EquipmentDescription}" />
+
+                        <Text text="{MachineType}" />
+
+                        <Text text="{SerialNumber}" />
+                        <Text text="{LegacySerialNumber}" />
+                        <ObjectIdentifier
+                            title="{LocationDescription}"
+                            text="{LocationID}"
+                        />
+
+                        <Text text="{LocationStreet}" />
+                        <Text text="{LocationCity}" />
+
+                        <Text text="{LocationZipPostalCode}" />
+
+                        <Text text="{SalesOrder}" />
+
+                        <Text
+                            text="{
+                         path: 'VerificationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                        />
+
+                        <Text
+                            text="{
+                         path: 'InstallationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                        />
+                        <Text text="{UserFee}" />
+                        <Text
+                            text="{
+                                parts: ['StandardUserFee','Currency'],
+                                type: 'sap.ui.model.type.Currency'
+                              
+                            }"
+                        />
+                        <Text
+                            text="{
+                            parts: ['DeviatedAmount','Currency'],
+                            type: 'sap.ui.model.type.Currency'
+                            
+                        }"
+                        />
+                        <Text
+                            text="{
+                            parts: ['CurrentUserFee','Currency'],
+                            type: 'sap.ui.model.type.Currency'
+                            
+                        }"
+                        />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </smartTable:SmartTable>
+</core:FragmentDefinition>

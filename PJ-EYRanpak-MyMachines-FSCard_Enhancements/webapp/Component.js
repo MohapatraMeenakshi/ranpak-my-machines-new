@@ -1,10 +1,14 @@
 sap.ui.define([
 	"sap/ui/core/UIComponent",
-    "ranpak/wz/machinelist/model/ErrorHandler"
-], function (UIComponent,ErrorHandler) {
+	"sap/ui/Device",
+	"ranpak/wz/machinelist/model/models"
+], function (UIComponent, Device, models) {
 	"use strict";
 
 	return UIComponent.extend("ranpak.wz.machinelist.Component", {
+		metadata: {
+			manifest: "json"
+		},
 
 		/**
 		 * The component is initialized by UI5 automatically during the startup of the app and calls the init method once.
@@ -14,16 +18,13 @@ sap.ui.define([
 		init: function () {
 			// call the base component's init function
 			UIComponent.prototype.init.apply(this, arguments);
-			this._loadCSS();
 
-            // delegate error handling
-				ErrorHandler.register(this);
-		},
+			// enable routing
+			this.getRouter().initialize();
 
-		_loadCSS: function() {
-			const sURL = jQuery.sap.getModulePath("ranpak.wz.machinelist") + "/css/style.css";
-			jQuery.sap.includeStyleSheet(sURL);
-		},
+			// set the device model
+			this.setModel(models.createDeviceModel(), "device");
+		}
 	});
 });
 

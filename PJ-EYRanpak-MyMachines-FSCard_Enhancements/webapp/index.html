@@ -3,11 +3,17 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>My Machines</title>
+        <style>
+            html, body, body > div, #container, #container-uiarea {
+                height: 100%;
+            }
+        </style>
         <script
             id="sap-ui-bootstrap"
             src="resources/sap-ui-core.js"
-            data-sap-ui-theme="sap_fiori_3"
+            data-sap-ui-theme="sap_horizon"
             data-sap-ui-resourceroots='{"ranpak.wz.machinelist": "./"}'
             data-sap-ui-compatVersion="edge"
             data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
@@ -16,7 +22,7 @@
             data-sap-ui-frameOptions="trusted"
         ></script>
     </head>
-    <body class="sapUiBody machinelist">
+    <body class="sapUiBody sapUiSizeCompact">
         <div
             data-sap-ui-component
             data-name="ranpak.wz.machinelist"

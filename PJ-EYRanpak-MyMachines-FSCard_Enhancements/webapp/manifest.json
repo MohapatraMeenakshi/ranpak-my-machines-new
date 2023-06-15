@@ -24,12 +24,21 @@
             }
         },
         "dataSources": {
-            "CapService": {
+            "oMyMachines_alias": {
                 "uri": "/Workzone/",
                 "type": "OData",
                 "settings": {
-                    "odataVersion": "2.0",
-                    "localUri": "localService/metadata.xml"
+                    "localUri": "localService/metadata.xml",
+                    "annotations": [
+                        "annotation0"
+                    ]
+                }
+            },
+            "annotation0": {
+                "type": "ODataAnnotation",
+                "uri": "annotations/annotation0.xml",
+                "settings": {
+                    "localUri": "annotations/annotation0.xml"
                 }
             }
         }
@@ -63,7 +72,7 @@
             "id": "App"
         },
         "dependencies": {
-            "minUI5Version": "1.71.0",
+            "minUI5Version": "1.114.0",
             "libs": {
                 "sap.ui.core": {},
                 "sap.m": {},
@@ -83,14 +92,9 @@
                 }
             },
             "": {
-                "dataSource": "CapService",
+                "dataSource": "oMyMachines_alias",
                 "type": "sap.ui.model.odata.v2.ODataModel",
                 "preload": true
-            },
-            "AppModel": {
-                "type": "sap.ui.model.json.JSONModel",
-                "settings": {},
-                "preload": false
             }
         },
         "resources": {
@@ -107,23 +111,23 @@
                 "async": true,
                 "viewPath": "ranpak.wz.machinelist.view",
                 "controlAggregation": "pages",
-                "controlId": "app",
+                "controlId": "idMyMachinesApp",
                 "clearControlAggregation": false
             },
             "routes": [
                 {
-                    "name": "RouteApp",
-                    "pattern": "RouteApp",
-                    "target": ["TargetApp"]
+                    "name": "ListView",
+                    "pattern": "",
+                    "target": ["ListView"]
                 }
             ],
             "targets": {
-                "TargetApp": {
+                "ListView": {
                     "viewType": "XML",
                     "transition": "slide",
                     "clearControlAggregation": false,
-                    "viewId": "App",
-                    "viewName": "App"
+                    "viewId": "ListView",
+                    "viewName": "ListView"
                 }
             }
         }

@@ -28,7 +28,6 @@
                 "uri": "/Workzone/",
                 "type": "OData",
                 "settings": {
-                    "odataVersion": "2.0",
                     "localUri": "localService/metadata.xml"
                 }
             }
@@ -107,23 +106,24 @@
                 "async": true,
                 "viewPath": "ranpak.wz.machinelist.view",
                 "controlAggregation": "pages",
-                "controlId": "app",
+                "controlId": "idMyMachinesApp",
                 "clearControlAggregation": false
             },
             "routes": [
                 {
-                    "name": "RouteApp",
-                    "pattern": "RouteApp",
-                    "target": ["TargetApp"]
+                    "name": "ListView",
+                    "pattern": "",
+                    "target": [
+                        "ListView"
+                    ]
                 }
             ],
             "targets": {
-                "TargetApp": {
+                "ListView": {
                     "viewType": "XML",
-                    "transition": "slide",
                     "clearControlAggregation": false,
-                    "viewId": "App",
-                    "viewName": "App"
+                    "viewId": "ListView",
+                    "viewName": "ListView"
                 }
             }
         }
