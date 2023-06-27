@@ -38,12 +38,12 @@
                         <core:CustomData key="p13nData" value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"></core:CustomData>
                     </customData>
                 </Column>
-                <Column minScreenWidth="Tablet">
+                <!-- <Column minScreenWidth="Tablet"> 
                     <Text text="{i18n>columnMachineType}" />
                     <customData>
                         <core:CustomData key="p13nData" value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"></core:CustomData>
                     </customData>
-                </Column>
+                </Column> -->
                 <Column
                     width="7rem"
                     minScreenWidth="Tablet"
@@ -187,7 +187,7 @@
                         />
                         <Text text="{EquipmentDescription}" />
 
-                        <Text text="{MachineType}" />
+                        <!-- <Text text="{MachineType}" /> -->
 
                         <Text text="{SerialNumber}" />
                         <Text text="{LegacySerialNumber}" />

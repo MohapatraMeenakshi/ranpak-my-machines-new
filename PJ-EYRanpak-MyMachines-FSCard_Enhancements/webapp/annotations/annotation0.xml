@@ -26,11 +26,11 @@
 				<Annotation Term="Common.Label" String="Machine Description" />
                 <Annotation Term="UI.Hidden" />
             </Annotations>
-			<Annotations Target="CatalogService.ZC_MyMachines/MachineType">
+			<!-- <Annotations Target="CatalogService.ZC_MyMachines/MachineType">
                 <Annotation Term="UI.HiddenFilter" />
 				<Annotation Term="Common.Label" String="Machine Type" />
                 <Annotation Term="UI.Hidden" />
-            </Annotations>
+            </Annotations> -->
 			<Annotations Target="CatalogService.ZC_MyMachines/SerialNumber">
 				<Annotation Term="Common.Label" String="New Serial Number" />
                 <Annotation Term="UI.Hidden" />
