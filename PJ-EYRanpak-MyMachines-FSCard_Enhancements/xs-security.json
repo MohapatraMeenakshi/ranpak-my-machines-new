@@ -6,6 +6,14 @@
     {
       "name": "uaa.user",
       "description": "UAA"
+    },
+    {
+      "name": "uaa.mymachines",
+      "description": "My Machines Roles"
+    },
+    {
+      "name": "$XSAPPNAME.Display",
+      "description": "display"
     }
   ],
   "role-templates": [
@@ -14,6 +22,13 @@
       "description": "UAA",
       "scope-references": [
         "uaa.user"
+      ]
+    },
+    {
+      "name": "MR_MY_MACHINES_FE_ROLE",
+      "description": "My Machines Role",
+      "scope-references": [
+        "uaa.mymachines"
       ]
     }
   ]
