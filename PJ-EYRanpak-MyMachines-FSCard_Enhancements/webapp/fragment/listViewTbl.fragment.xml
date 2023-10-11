@@ -24,7 +24,7 @@
         class="sapUiTinyMarginTop"
         header="{i18n>title}"
     >
-        <Table growing="true">
+        <Table growing="true" sticky="ColumnHeaders,HeaderToolbar">
             <columns>
                 <Column width="13rem">
                     <Text text="{i18n>columnDistributor}" />
