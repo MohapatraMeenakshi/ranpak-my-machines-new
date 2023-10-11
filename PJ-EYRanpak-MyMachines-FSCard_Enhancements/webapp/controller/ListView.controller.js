@@ -47,7 +47,7 @@ sap.ui.define([
                 var oFiltrBar = this.getView().byId("idMyMachinesFB");
                 var oBindingParam = oEvent.getParameter("bindingParams");
                 var oSlctQuery = oBindingParam.parameters.select
-                oSlctQuery += ",CustomerDescription,LocationDescription";
+                oSlctQuery += ",CustomerDescription,LocationDescription,Currency";
                 oBindingParam.parameters.select = oSlctQuery;
 
                 var oSelctdFiltrs = oFiltrBar.getAllFiltersWithValues();

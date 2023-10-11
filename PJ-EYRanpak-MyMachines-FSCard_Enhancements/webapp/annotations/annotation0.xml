@@ -19,7 +19,7 @@
 				<Annotation Term="UI.Hidden" />
             </Annotations>
 			<Annotations Target="CatalogService.ZC_MyMachines/CustomerID">
-				<Annotation Term="Common.Label" String="Customer" />.
+				<Annotation Term="Common.Label" String="Customer" />
                 <Annotation Term="UI.Hidden" />
             </Annotations>
 			<Annotations Target="CatalogService.ZC_MyMachines/EquipmentDescription">
