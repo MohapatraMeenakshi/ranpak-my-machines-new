@@ -24,53 +24,100 @@
         class="sapUiTinyMarginTop"
         header="{i18n>title}"
     >
-        <Table growing="true" sticky="ColumnHeaders,HeaderToolbar">
+        <smartTable:customToolbar>
+            <OverflowToolbar>
+                <content>
+                    <ToolbarSpacer />
+                    <Button
+                        type="Emphasized"
+                        text="{i18n>MACHINE_VERIFY}"
+                    />
+                    <Button
+                        type="Emphasized"
+                        press="Ondownloadfn"
+                        text="{i18n>MACHINE_MOVEMENT}"
+                    />
+                </content>
+            </OverflowToolbar>
+        </smartTable:customToolbar>
+        <Table growing="true">
             <columns>
-                <Column width="13rem">
+                <Column>
                     <Text text="{i18n>columnDistributor}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'CustomerID', 'columnIndex': '1', 'leadingProperty': 'CustomerID', 'sortProperty': 'CustomerID', 'filterProperty': 'CustomerID'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'CustomerID', 'columnIndex': '1', 'leadingProperty': 'CustomerID', 'sortProperty': 'CustomerID', 'filterProperty': 'CustomerID'}"
+                        />
                     </customData>
                 </Column>
-                <Column width="10rem">
+                <Column minScreenWidth="Tablet">
                     <Text text="{i18n>columnMachineDescription}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"
+                        />
                     </customData>
                 </Column>
-                <!-- <Column minScreenWidth="Tablet"> 
+                <Column minScreenWidth="Tablet">
                     <Text text="{i18n>columnMachineType}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
+                        />
                     </customData>
-                </Column> -->
+                </Column>
                 <Column
+                    width="7rem"
                     minScreenWidth="Tablet"
                     demandPopin="true"
                 >
                     <Text text="{i18n>columnNewSerialNumber}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="7rem"
                     minScreenWidth="Tablet"
                     demandPopin="true"
-                    visible="false"
                 >
                     <Text text="{i18n>columnLegacySerialNumber}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
+                        />
+                    </customData>
+                </Column>
+                <Column
+                    width="7rem"
+                    minScreenWidth="Tablet"
+                    demandPopin="true"
+                >
+                    <Text text="{i18n>columnEndUser}" />
+                    <customData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
+                        />
                     </customData>
                 </Column>
                 <Column
                     minScreenWidth="Desktop"
                     demandPopin="true"
-                    width="13rem"
                 >
                     <Text text="{i18n>columnLocationName}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'LocationID', 'columnIndex': '7', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                        />
                     </customData>
                 </Column>
                 <Column
@@ -79,7 +126,10 @@
                 >
                     <Text text="{i18n>columnStreet}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'LocationStreet', 'columnIndex': '8', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                        />
                     </customData>
                 </Column>
                 <Column
@@ -88,7 +138,10 @@
                 >
                     <Text text="{i18n>columnCity}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'LocationCity', 'columnIndex': '9', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                        />
                     </customData>
                 </Column>
 
@@ -98,80 +151,107 @@
                 >
                     <Text text="{i18n>columnPostalCode}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '10', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="5rem"
                     minScreenWidth="XXLarge"
                     demandPopin="true"
                 >
                     <Text text="{i18n>columnOrder}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'SalesOrder', 'columnIndex': '11', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="6rem"
                     minScreenWidth="XXLarge"
                     demandPopin="true"
                 >
                     <Text text="{i18n>columnVerificationDate}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'VerificationDate', 'columnIndex': '11', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'VerificationDate', 'columnIndex': '12', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="6rem"
                     minScreenWidth="XXLarge"
                     demandPopin="true"
                 >
                     <Text text="{i18n>columnInstallationDate}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'InstallationDate', 'columnIndex': '12', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="5rem"
                     minScreenWidth="1600px"
                     demandPopin="true"
-                    visible="false"
                 >
                     <Text text="{i18n>columnUserFee}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'UserFee', 'columnIndex': '13', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'UserFee', 'columnIndex': '14', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="7rem"
                     minScreenWidth="1600px"
                     demandPopin="true"
                     hAlign="End"
-                    visible="false"
                 >
                     <Text text="{i18n>columnStandardUserFee}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'StandardUserFee', 'columnIndex': '14', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '15', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="7rem"
                     minScreenWidth="1600px"
                     demandPopin="true"
                     hAlign="End"
-                    visible="false"
                 >
                     <Text
                         text="{i18n>columnDeviatedAmount}"
                         tooltip="{i18n>tooltipIfApplicable}"
                     />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'DeviatedAmount', 'columnIndex': '15', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '16', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
+                        />
                     </customData>
                 </Column>
                 <Column
+                    width="7rem"
                     minScreenWidth="1600px"
                     demandPopin="true"
                     hAlign="End"
-                    visible="false"
                 >
                     <Text text="{i18n>columnCurrentUserFee}" />
                     <customData>
-                        <core:CustomData key="p13nData" value="{'columnKey': 'CurrentUserFee', 'columnIndex': '16', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"></core:CustomData>
+                        <core:CustomData
+                            key="p13nData"
+                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '17', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
+                        />
                     </customData>
                 </Column>
             </columns>
@@ -184,10 +264,14 @@
                         />
                         <Text text="{EquipmentDescription}" />
 
-                        <!-- <Text text="{MachineType}" /> -->
+                        <Text text="{MachineType}" />
 
                         <Text text="{SerialNumber}" />
                         <Text text="{LegacySerialNumber}" />
+                        <ObjectIdentifier
+                            title="{EndUserID}"
+                            text="{EndUserDescription}"
+                        />
                         <ObjectIdentifier
                             title="{LocationDescription}"
                             text="{LocationID}"

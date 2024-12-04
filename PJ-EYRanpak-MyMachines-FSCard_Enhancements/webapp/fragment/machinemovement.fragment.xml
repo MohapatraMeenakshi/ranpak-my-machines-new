@@ -1,0 +1,917 @@
+<core:FragmentDefinition
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:ui="sap.ui.unified"
+    xmlns:table="sap.ui.table"
+    xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <Dialog
+        id="idMymachineMovement"
+        title="{i18n>MACHINE_MOVEMENT}"
+        class="sapUiContentPadding"
+        stretch="true"
+    >
+        <content>
+            <!-- <Wizard
+                id="idBlkRbtClmWiz"
+                showNextButton="false"
+                class="sapUiSmallMarginLeft sapUiSmallMarginRight wizardCls"
+            >
+                <WizardStep
+                    id="idmachinemove"
+                    icon="sap-icon://download"
+                    title="{i18n>machine_requirement}"
+                    validated="true"
+                > -->
+            <Wizard
+                id="idNodeWizard"
+                class="sapUiSmallMarginLeft sapUiSmallMarginRight wizardCls"
+                showNextButton="false"
+            >
+                <WizardStep
+                    id="node"
+                    title="{i18n>WIZ_STEP_1}"
+                    validated="true"
+                    class="wizardStepCls"
+                >
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="SpaceBetween"
+                        class="sapUiLargeMarginBeginEnd"
+                    >
+                        <!-- Left-aligned Switch (Single/Bulk) -->
+                        <VBox>
+                            <Label
+                                text="Request Type:"
+                                design="Bold"
+                                class="sapUiSmallMarginEnd"
+                            />
+
+                            <HBox alignItems="Center">
+                                <Label text="Single" />
+                                <Switch
+                                    state="false"
+                                    customTextOn=""
+                                    customTextOff=""
+                                    id="singleBulkSwitch"
+                                    change="onSingleBulkSwitchChange"
+                                />
+                                <Label text="Bulk" />
+                            </HBox>
+                        </VBox>
+                        <!-- Right-aligned Switches (Move/Transfer) -->
+
+                        <VBox
+                            alignItems="Start"
+                            class="sapUiLargeMarginBeginEnd"
+                        >
+                            <Label
+                                text="Movement Type:"
+                                design="Bold"
+                                class="sapUiSmallMarginEnd"
+                            />
+
+                            <HBox
+                                alignItems="Center"
+                                class="sapUiSmallMarginBottom"
+                            >
+                                <Label text="Move" />
+                                <Switch
+                                    state="false"
+                                    customTextOn=" "
+                                    customTextOff=" "
+                                    id="machineMoveSwitch"
+                                    change="onSwitchMove"
+                                />
+                            </HBox>
+                            <HBox alignItems="Center">
+                                <Label text="Transfer" />
+                                <Switch
+                                    id="machineTransferSwitch"
+                                    state="false"
+                                    customTextOn=" "
+                                    customTextOff=" "
+                                    change="onSwitchTransfer"
+                                />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </WizardStep>
+                <WizardStep
+                    id="myMachineWizard"
+                    title="{i18n>WIZ_STEP_2_SINGLE}"
+                >
+                    <HBox>
+                        <Table
+                            visible="{= ${localJsonModel>/isBulk} === false}"
+                            id="mymachinetabledata"
+                            growing="true"
+                            mode="SingleSelectMaster"
+                            selectionChange="onSelectTableRowData"
+                            items="{/ZC_MyMachines}"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="{i18n>columnDistributor}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'CustomerID', 'columnIndex': '1', 'leadingProperty': 'CustomerID', 'sortProperty': 'CustomerID', 'filterProperty': 'CustomerID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column minScreenWidth="Tablet">
+                                    <Text
+                                        text="{i18n>columnMachineDescription}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column minScreenWidth="Tablet">
+                                    <Text text="{i18n>columnMachineType}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnNewSerialNumber}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnLegacySerialNumber}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnEndUser}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnLocationName}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationID', 'columnIndex': '7', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnStreet}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '8', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnCity}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationCity', 'columnIndex': '9', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                                        />
+                                    </customData>
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnPostalCode}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '10', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="5rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnOrder}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '11', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="6rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnVerificationDate}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'VerificationDate', 'columnIndex': '12', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="6rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnInstallationDate}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="5rem"
+                                    minScreenWidth="1600px"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnUserFee}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'UserFee', 'columnIndex': '14', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="1600px"
+                                    demandPopin="true"
+                                    hAlign="End"
+                                >
+                                    <Text text="{i18n>columnStandardUserFee}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '15', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="1600px"
+                                    demandPopin="true"
+                                    hAlign="End"
+                                >
+                                    <Text
+                                        text="{i18n>columnDeviatedAmount}"
+                                        tooltip="{i18n>tooltipIfApplicable}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '16', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="1600px"
+                                    demandPopin="true"
+                                    hAlign="End"
+                                >
+                                    <Text text="{i18n>columnCurrentUserFee}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '17', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
+                                        />
+                                    </customData>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <ObjectIdentifier
+                                            title="{CustomerDescription}"
+                                            text="{CustomerID}"
+                                        />
+                                        <Text text="{EquipmentDescription}" />
+
+                                        <Text text="{MachineType}" />
+
+                                        <Text text="{SerialNumber}" />
+                                        <Text text="{LegacySerialNumber}" />
+                                        <ObjectIdentifier
+                                            title="{EndUserID}"
+                                            text="{EndUserDescription}"
+                                        />
+                                        <ObjectIdentifier
+                                            title="{LocationDescription}"
+                                            text="{LocationID}"
+                                        />
+
+                                        <Text text="{LocationStreet}" />
+                                        <Text text="{LocationCity}" />
+
+                                        <Text text="{LocationZipPostalCode}" />
+
+                                        <Text text="{SalesOrder}" />
+
+                                        <Text
+                                            text="{
+                         path: 'VerificationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                                        />
+
+                                        <Text
+                                            text="{
+                         path: 'InstallationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                                        />
+                                        <Text text="{UserFee}" />
+                                        <Text
+                                            text="{
+                                parts: ['StandardUserFee','Currency'],
+                                type: 'sap.ui.model.type.Currency'
+                              
+                            }"
+                                        />
+                                        <Text
+                                            text="{
+                            parts: ['DeviatedAmount','Currency'],
+                            type: 'sap.ui.model.type.Currency'
+                            
+                        }"
+                                        />
+                                        <Text
+                                            text="{
+                            parts: ['CurrentUserFee','Currency'],
+                            type: 'sap.ui.model.type.Currency'
+                            
+                        }"
+                                        />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </HBox>
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                    >
+                        <Button
+                            visible="{localJsonModel>/isBulk}"
+                            text="{i18n>DOWNLOAD_TEMPLATE_BTN}"
+                            type="Emphasized"
+                            press="onDwnldTemplt"
+                        />
+                    </HBox>
+                </WizardStep>
+                <WizardStep
+                    id="fillingForm"
+                    title="Fill in the form"
+                >
+                    <VBox visible="{= ${localJsonModel>/isBulk} === false}">
+                        <VBox
+                            class="sapUiTinyMargin"
+                            visible="{= ${localJsonModel>/isMove} === true}"
+                        >
+                            <!-- Row 1 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Serial No" />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/SerialNumber}"
+                                        id="serialNo"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Current Distributor No" />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                        id="currentDistributorNo"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New Distributor No" />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                        id="newDistributorNo"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 2 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Current End User" />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/EndUserID}"
+                                        id="currentEndUser"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New End User Number" />
+                                    <HBox>
+                                        <ComboBox
+                                            id="newEndUserDropdown"
+                                            placeholder="Select Option"
+                                            width="90%"
+                                            items="{/ZC_MYMACHINESENDUSER}"
+                                        >
+                                            <core:Item
+                                                key="{EndUserId}"
+                                                text="{EndUserID}"
+                                            />
+                                        </ComboBox>
+                                    </HBox>
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Date of Move" />
+                                    <DatePicker
+                                        id="dateOfMove"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 3 -->
+                            <HBox class="sapUiSmallMargin">
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New End User Location" />
+                                    <ComboBox
+                                        id="LocationDropdown"
+                                        placeholder="Select Option"
+                                        width="90%"
+                                        items="{/ZC_MyMachinesLocations}"
+                                    >
+                                        <core:Item
+                                            key="{ID}"
+                                            text="{ID}"
+                                        />
+                                    </ComboBox>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Request Type" />
+                                    <ComboBox
+                                        id="requestType"
+                                        width="100%"
+                                    >
+                                        <core:Item
+                                            key="move"
+                                            text="Move"
+                                        />
+                                        <core:Item
+                                            key="transfer"
+                                            text="Transfer"
+                                        />
+                                    </ComboBox>
+                                </VBox>
+                            </HBox>
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="100%"
+                                >
+                                    <Label text="Comments" />
+                                    <TextArea
+                                        id="comments"
+                                        placeholder="Enter Comments"
+                                        rows="3"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        <VBox
+                            class="sapUiTinyMargin"
+                            visible="{= ${localJsonModel>/isTransfer} === true}"
+                        >
+                            <!-- Row 1 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Serial No" />
+                                    <Text
+                                        id="serialNoDisplay"
+                                        text="{localJsonModel>/selectedRowFormData/SerialNumber}"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Current Distributor No" />
+                                    <Text
+                                        id="currentDistributorNoDisplay"
+                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New Distributor No" />
+                                    <HBox>
+                                        <ComboBox
+                                            id="newDistributorDropdown"
+                                            placeholder="Select Option"
+                                            width="90%"
+                                            selectedKey="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                        >
+                                            <core:Item
+                                                key="value1"
+                                                text="Option 1"
+                                            />
+                                            <core:Item
+                                                key="value2"
+                                                text="Option 2"
+                                            />
+                                        </ComboBox>
+                                    </HBox>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 2 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Distributor Name" />
+                                    <Input
+                                        id="distributorName"
+                                        placeholder="Enter Distributor Name"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Distributor Address" />
+                                    <Input
+                                        id="distributorAddress"
+                                        placeholder="Enter Distributor Address"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Distributor State" />
+                                    <Input
+                                        id="distributorState"
+                                        placeholder="Enter Distributor State"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 3 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Distributor Country" />
+                                    <Input
+                                        id="distributorCountry"
+                                        placeholder="Enter Distributor Country"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Current End User" />
+                                    <Input
+                                        id="currentEndUserDisplay"
+                                        placeholder="Enter Current End User Number"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New End User Number" />
+                                    <Input
+                                        id="newEndUserNumber"
+                                        placeholder="Enter New End User Number"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 4 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Date of Move" />
+                                    <DatePicker
+                                        id="dateOfMovePicker"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="New End User Location" />
+                                    <ComboBox
+                                        id="newEndUserLocationDropdown"
+                                        width="100%"
+                                    >
+                                        <core:Item
+                                            key="loc1"
+                                            text="Location 1"
+                                        />
+                                        <core:Item
+                                            key="loc2"
+                                            text="Location 2"
+                                        />
+                                    </ComboBox>
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Request Type" />
+                                    <ComboBox
+                                        id="requestTypeDropdown"
+                                        width="100%"
+                                    >
+                                        <core:Item
+                                            key="move"
+                                            text="Move"
+                                        />
+                                        <core:Item
+                                            key="transfer"
+                                            text="Transfer"
+                                        />
+                                    </ComboBox>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Row 5 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="SpaceBetween"
+                            >
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="100%"
+                                >
+                                    <Label text="Comments" />
+                                    <TextArea
+                                        id="commentsInput"
+                                        placeholder="Enter Comments"
+                                        rows="3"
+                                        width="100%"
+                                    />
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                    >
+                        <ui:FileUploader
+                            visible="{localJsonModel>/isBulk}"
+                            buttonOnly="true"
+                            buttonText="{i18n>UPLOAD_TEMPLATE_BTN}"
+                            style="Emphasized"
+                            change="onUpldTemplt"
+                            sameFilenameAllowed="true"
+                        />
+                    </HBox>
+                </WizardStep>
+                <!-- <WizardStep
+                    id="idUpldTmpltWizStp"
+                    icon="sap-icon://upload"
+                    title="{i18n>UPLOAD_TEMPLATE}"
+                    validated="true"
+                >
+                    <HBox
+                        alignItems="Center"
+                        justifyContent="Center"
+                    >
+                        <ui:FileUploader
+                            buttonOnly="true"
+                            buttonText="{i18n>UPLOAD_TEMPLATE_BTN}"
+                            style="Emphasized"
+                            change="onUpldTemplt"
+                            sameFilenameAllowed="true"
+                        />
+                    </HBox>
+                </WizardStep> -->
+                <WizardStep
+                    id="idReviewWizStp"
+                    icon="sap-icon://request"
+                    title="{i18n>REVIEW_UPLD_INFO}"
+                    validated="true"
+                >
+                    <table:Table
+                        id="idBlkUpldTbl"
+                        selectionMode="None"
+                        visibleRowCount="10"
+                    />
+                </WizardStep>
+                <!-- <WizardStep
+                    id="idAttachUpldWizStp"
+                    icon="sap-icon://add-document"
+                    title="{i18n>UPLOAD_ATTACHMENTS}"
+                    validated="true"
+                >
+                    <VBox>
+                        <items>
+                            <HBox
+                                alignItems="End"
+                                justifyContent="End"
+                            >
+                                <Text
+                                    text="{i18n>ATTACHMENT_UPLD_DESC}"
+                                    class="infoFontCls"
+                                />
+                            </HBox>
+                            <ui:FileUploader
+                                buttonOnly="true"
+                                buttonText="{i18n>UPLOAD_DOC}"
+                                sameFilenameAllowed="true"
+                                tooltip="{i18n>UPLOAD_DOC}"
+                                change="onAttachmentUpload"
+                                style="Emphasized"
+                                multiple="true"
+                                icon="sap-icon://upload"
+                            />
+                            <Table
+                                items="{oAttachmentMdl>/results}"
+                                class="sapUiSmallMarginTop"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="{i18n>FILE_NAME}" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="{i18n>FILE_TYPE}" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="{i18n>FILE_SIZE}" />
+                                    </Column>
+                                    <Column />
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{oAttachmentMdl>fileName}"
+                                            />
+                                            <Text
+                                                text="{oAttachmentMdl>fileType}"
+                                            />
+                                            <Text
+                                                text="{oAttachmentMdl>fileSize}"
+                                            />
+                                            <Button
+                                                type="Transparent"
+                                                icon="sap-icon://delete"
+                                                press="onAttachmentDel"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </items>
+                    </VBox>
+                </WizardStep> -->
+            </Wizard>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>CANCEL}"
+                    press="oncancel"
+                />
+                <Button
+                    id="idBlkNextBtn"
+                    text="{i18n>SUBMIT}"
+                    press="onNextCLick"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBeginEnd"
+                    enabled="{= ${localJsonModel>/isStepSubmitEnabled} === true}"
+                />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

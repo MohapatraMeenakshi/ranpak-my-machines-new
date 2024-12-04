@@ -2,12 +2,21 @@ sap.ui.define([
     "ranpak/wz/machinelist/controller/BaseController",
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
-    "sap/m/Token"
+    "sap/m/Token",
+    "sap/m/MessageToast",
+    "sap/m/MessageBox",
+    "sap/ui/core/Fragment",
+    "sap/m/BusyDialog",
+    "sap/ui/table/Column",
+    "sap/m/Text",
+    "sap/m/DatePicker",
+    "sap/m/Input",
+    "sap/ui/core/format/NumberFormat"
 ],
     /**
      * @param {typeof sap.ui.core.mvc.Controller} Controller
      */
-    function (BaseController, Filter, FilterOperator, Token) {
+    function (BaseController, Filter, FilterOperator, Token, MessageToast, MessageBox, Fragment, BusyDialog, Column, Text, DatePicker, Input, NumberFormat) {
         "use strict";
 
         return BaseController.extend("ranpak.wz.machinelist.controller.ListView", {
@@ -15,9 +24,13 @@ sap.ui.define([
                 var oComponent = this.getOwnerComponent();
                 this._router = oComponent.getRouter();
                 this._router.getRoute("ListView").attachPatternMatched(this._handleRouteMatched, this);
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                localJsonModel.setProperty("/isBulk", false);
+
             },
 
             _handleRouteMatched: function (oEvent) {
+                this.oBlkUpldMdl = this.getOwnerComponent().getModel("oBlkUpldMdl");
                 this.oI18n = this.getView().getModel("i18n").getResourceBundle();
                 this.oFiltrKeys = ["SerialNumber", "LegacySerialNumber", "EquipmentDescription", "LocationID", "CustomerID"];
 
@@ -47,7 +60,7 @@ sap.ui.define([
                 var oFiltrBar = this.getView().byId("idMyMachinesFB");
                 var oBindingParam = oEvent.getParameter("bindingParams");
                 var oSlctQuery = oBindingParam.parameters.select
-                oSlctQuery += ",CustomerDescription,LocationDescription,Currency";
+                oSlctQuery += ",CustomerDescription,LocationDescription";
                 oBindingParam.parameters.select = oSlctQuery;
 
                 var oSelctdFiltrs = oFiltrBar.getAllFiltersWithValues();
@@ -185,7 +198,550 @@ sap.ui.define([
                 oEvent.getParameter("exportSettings").fileName = oFileName;
                 this.formatExportList(oEvent);
             },
+            generateTblTmplt: function (columnName) {
+                var that = this;
+                var oUICntrl = "";
+                var oCurrDt = new Date();
+                var oPriorDate = new Date(new Date().setDate(oCurrDt.getDate() - 60));
+                if (columnName) {
+                    if ((columnName.toUpperCase()).indexOf("DATE") !== -1) {
+                        oUICntrl = new DatePicker({
+                            "value": {
+                                path: "oBlkUpldMdl>" + columnName,
+                                formatter: this.validateDateFldBlk
+                            },
+                            "displayFormat": "YYYY/MM/dd",
+                            "valueFormat": "YYYY-MM-dd",
+                            change: function (oEvent) {
+                                this.setValueState("None");
+                                if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                    oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oEvent.getSource().getValue();
+                                }
+                            },
+                            maxDate: oCurrDt,
+                            minDate: oPriorDate
+                        });
+                        return oUICntrl;
+                    } else if ((columnName.toUpperCase()).indexOf("#") !== -1 || (columnName.toUpperCase()).indexOf("NUMBER") !== -1) {
+                        oUICntrl = new Input({
+                            "value": {
+                                path: "oBlkUpldMdl>" + columnName,
+                                formatter: this.validateAlphaNumFldBlk
+                            },
+                            change: function (oEvent) {
+                                var isValid = that.validateAlphaNumFld(oEvent);
+                                if (isValid) {
+                                    oEvent.getSource().setValueState("None");
+                                } else {
+                                    oEvent.getSource().setValueState("Error");
+                                    oEvent.getSource().setValue(null);
+                                }
 
+                                if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                    oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oEvent.getSource().getValue();
+                                }
+                            }
+                        });
+                        return oUICntrl;
+                    } else if ((columnName.toUpperCase()).indexOf("AMOUNT") !== -1 || (columnName.toUpperCase()).indexOf("PRICE") !== -1) {
+                        oUICntrl = new Input({
+                            "value": {
+                                path: "oBlkUpldMdl>" + columnName,
+                                formatter: this.validateAmntFldBlk
+                            },
+                            change: function (oEvent) {
+                                var oVal = oEvent.getSource().getValue();
+                                var oAmountFormat = NumberFormat.getCurrencyInstance({
+                                    "currencyCode": false,
+                                    "decimals": 2
+                                });
+                                var isValid = that.validateNumberFld(oEvent);
+                                if (isValid) {
+                                    oEvent.getSource().setValueState("None");
+                                    oEvent.getSource().setValue(oAmountFormat.format(oVal));
+                                } else {
+                                    oEvent.getSource().setValueState("Error");
+                                    oEvent.getSource().setValue(null);
+                                }
+
+                                if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                    oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oEvent.getSource().getValue();
+                                }
+                            }
+                        });
+                        return oUICntrl;
+                    } else if ((columnName.toUpperCase()).indexOf("NAME") !== -1) {
+                        oUICntrl = new Input({
+                            "value": {
+                                path: "oBlkUpldMdl>" + columnName
+                            },
+                            change: function (oEvent) {
+                                var oVal = oEvent.getSource().getValue();
+                                if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                    oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oVal;
+                                }
+                            }
+                        });
+                        return oUICntrl;
+                    } else {
+                        oUICntrl = new Input({
+                            "value": {
+                                path: "oBlkUpldMdl>" + columnName,
+                                formatter: this.validateAlphaNumFldBlk
+                            },
+                            change: function (oEvent) {
+                                var isValid = that.validateAlphaNumFld(oEvent);
+                                if (isValid) {
+                                    oEvent.getSource().setValueState("None");
+                                } else {
+                                    oEvent.getSource().setValueState("Error");
+                                    oEvent.getSource().setValue(null);
+                                }
+
+                                if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                    oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oEvent.getSource().getValue();
+                                }
+                            }
+                        });
+                        return oUICntrl;
+                    }
+                } else {
+                    oUICntrl = new Input({
+                        "value": {
+                            path: "oBlkUpldMdl>" + columnName,
+                            formatter: this.validateAlphaNumFldBlk
+                        },
+                        change: function (oEvent) {
+                            var isValid = that.validateAlphaNumFld(oEvent);
+                            if (isValid) {
+                                oEvent.getSource().setValueState("None");
+                            } else {
+                                oEvent.getSource().setValueState("Error");
+                                oEvent.getSource().setValue(null);
+                            }
+
+                            if (oEvent.getSource().getBindingContext("oBlkUpldMdl")) {
+                                oEvent.getSource().getBindingContext("oBlkUpldMdl").getObject()[oEvent.getSource().getBindingInfo("value").parts[0].path] = oEvent.getSource().getValue();
+                            }
+                        }
+                    });
+                    return oUICntrl;
+                }
+            },
+
+            onAttachmentUpload: function (oEvent) {
+                var oUploadedFiles = oEvent.getSource().oFileUpload.files;
+                var oAttachmentMdl = this.getOwnerComponent().getModel("oAttachmentMdl");
+                var oAttachmentsMdlDt = oAttachmentMdl.getProperty("/results");
+                this.formAttachments(oUploadedFiles, oAttachmentMdl, oAttachmentsMdlDt);
+            },
+
+            formAttachments: function (oUploadedFiles, oAttachmentMdl, oAttachmentsMdlDt) {
+                var oFileName = "",
+                    oFileSize = "",
+                    oFileSizeBytes = "",
+                    oType = "",
+                    oDocCount = 0;
+                for (var i = 0; i < oUploadedFiles.length; i++) {
+                    oFileName = oUploadedFiles[i].name;
+                    oFileSizeBytes = (oUploadedFiles[i].size);
+                    oFileSize = (oUploadedFiles[i].size) / (1024 * 1024);
+                    oFileSize = parseFloat(oFileSize.toFixed(2));
+                    oType = oFileName.substring(oFileName.lastIndexOf('.') + 1, oFileName.length) || oFileName;
+                    oType = oType.toUpperCase();
+                    if (oType === "XLSX" || oType === "XLS" || oType === "CSV" || oType === "PNG" || oType === "JPEG" || oType === "JPG" || oType ===
+                        "PDF" || oType === "DOCX" || oType === "DOC" || oType === "TXT" || oType === "PPTX" || oType === "PPT" ||
+                        oType === "MSG" || oType === "EML") {
+                        for (var j = 0; j < oAttachmentsMdlDt.length; j++) {
+                            oDocCount += oAttachmentsMdlDt[j].FilesizeMB;
+                        }
+                        oDocCount += oFileSize;
+                        if (oDocCount > 50) {
+                            MessageToast.show((this.oI18n).getResourceBundle().getText("DOC_SIZE_ERROR"));
+                        } else {
+                            this.updateAttachmentsModel(oUploadedFiles[i], oAttachmentMdl, oAttachmentsMdlDt, oFileName, oFileSizeBytes, oFileSize,
+                                oType);
+                        }
+                    } else {
+                        MessageToast.show((this.oI18n).getResourceBundle().getText("SUPPORTED_DOC"));
+                    }
+                }
+            },
+            Ondownloadfn: function () {
+                var oView = this.getView();
+                var that = this;
+                if (!this.byId("idMymachineMovement")) {
+                    Fragment.load({
+                        id: oView.getId(),
+                        name: "ranpak.wz.machinelist.fragment.machinemovement",
+                        controller: this
+                    }).then(function (oDialog) {
+                        oView.addDependent(oDialog);
+                        oDialog.open();
+                        that.oNodeWizard = oView.byId("idNodeWizard");
+                        that.oMoveTWizard = oView.byId("node");
+                        that.omyMachineWizard = oView.byId("myMachineWizard");
+                        that.oFillingForm = oView.byId("fillingForm");
+                        // that.oBlkRbtClmWiz = oView.byId("idNodeWizard");
+                        that.idDwnldTmpltWizStp = oView.byId("idDwnldTmpltWizStp");
+                        that.oUpldTmpltWizStp = oView.byId("idUpldTmpltWizStp");
+                        that.oReviewWizStp = oView.byId("idReviewWizStp");
+                        that.oAttachUpldWizStp = oView.byId("idAttachUpldWizStp");
+                        // that.tableHbox = oView.byId("oMachinetbl");
+                        // that.otableContent = this.tableHbox.getContent()[0];
+
+                        var oMyRebatesPg = oView.byId("idMyRebatesPg");
+                        var oMyRebatesTbl = oView.byId("idMyRebatesTbl");
+                        // var oSlctdItmList = oMyRebatesTbl.getTable().getSelectedItems();
+                        // that.onTblMutliDSlct(oMyRebatesPg, oSlctdItmList);
+                        // that.resetBlkClmWiz();
+                        // (that.oBusyDialog).close();
+                        // that.oNodeWizard.removeStep(that.oMoveTWizard);
+                    });
+                } else {
+                    this.byId("idMymachineMovement").open();
+                    var oMyRebatesPg = oView.byId("idMyRebatesPg");
+                    var oMyRebatesTbl = oView.byId("idMyRebatesTbl");
+                    var oSlctdItmList = oMyRebatesTbl.getTable().getSelectedItems();
+                    this.onTblMutliDSlct(oMyRebatesPg, oSlctdItmList);
+                    this.resetBlkClmWiz();
+                    (this.oBusyDialog).close();
+                }
+                // let oWizard = that.getView().byId("idNodeWizard");
+                // let oStep = that.getView().byId("node");
+
+
+            },
+            onSingleBulkSwitchChange: function (oEvent) {
+                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+                var bState = oEvent.getParameter("state"); // true for Bulk, false for Single
+                var oWizard = this.byId("idNodeWizard");
+                var aWizardSteps = oWizard.getSteps();
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var isMove = localJsonModel.getProperty("/isMove");
+                var isTransfer = localJsonModel.getProperty("/isTransfer")
+                var isClickedRow = localJsonModel.getProperty("/isClickedRow");
+                var isDwnldTemp = localJsonModel.getProperty("/isDwnldTemp");
+                var that = this;
+
+                function helperSingleBulk() {
+                    localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                    if (bState) {
+                        localJsonModel.setProperty("/isBulk", true);
+                        // (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                        that.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_BLK"));
+                        that.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_BLK"));
+                    } else {
+                        localJsonModel.setProperty("/isBulk", false);
+                        // (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                        that.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
+                        that.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
+
+                    }
+                    if (isMove || isTransfer) {
+                        (that.oNodeWizard).setCurrentStep(that.omyMachineWizard);
+                    }
+                    that.resetMachineTable();
+                }
+
+                if (isClickedRow || isDwnldTemp) {
+                    MessageBox.warning("Are you sure you want to change ?", {
+                        actions: ["OK", MessageBox.Action.CLOSE],
+                        emphasizedAction: "OK",
+                        onClose: (sAction) => {
+                            if (sAction === "OK") {
+                                // Define logic for "OK" action
+                                helperSingleBulk();
+                                // Additional actions for "OK"
+                                localJsonModel.setProperty("/isClickedRow", false);
+                                localJsonModel.setProperty("/isDwnldTemp", false);
+                            } else if (sAction === MessageBox.Action.CLOSE) {
+                                // Define logic for "CLOSE" action
+                                oEvent.getSource().setState(!bState);
+                                // Additional actions for "CLOSE"
+                            }
+                        }
+                    });
+                } else {
+                    helperSingleBulk();
+                    localJsonModel.setProperty("/isClickedRow", false);
+                    localJsonModel.setProperty("/isDwnldTemp", false);
+                }
+
+
+            },
+            onDwnldTemplt: function () {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var oPath = this.getAppModulePath() + "/artifacts/MyMachine_Bulk_Template.xlsx";
+                sap.m.URLHelper.redirect(oPath, true);
+                localJsonModel.setProperty("/isDwnldTemp", true);
+                (this.oNodeWizard).setCurrentStep(this.oFillingForm);
+            },
+            onUpldTemplt: function (oEvent) {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var oUploadedFile = oEvent.getSource().oFileUpload.files[0];
+                this.resetAttachMdl();
+                var oBlkSubmitBtn = this.getView().byId("idBlkNextBtn");
+                oBlkSubmitBtn.setEnabled(false);
+                this.oParseExcel(oUploadedFile);
+                localJsonModel.setProperty("/switchNextBtnEnable", true);
+            },
+
+            oParseExcel: function (oUploadedFile) {
+                var that = this;
+                var oExcelDt = {},
+                    oWS = "";
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                if (oUploadedFile && window.FileReader) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        var data = e.target.result;
+                        var workbook = XLSX.read(data, {
+                            type: "binary"
+                        });
+                        workbook.SheetNames.forEach(function (sheetName) {
+                            oWS = workbook.Sheets[sheetName];
+                            oExcelDt = XLSX.utils.sheet_to_row_object_array(oWS);
+                        });
+
+                        if (oExcelDt.length > 0) {
+                            that.setExcelDtToTbl(oWS, oExcelDt);
+                            that.generateTable();
+                            (that.oNodeWizard).setCurrentStep(that.oReviewWizStp);
+                            localJsonModel.setProperty("/isStepSubmitEnabled", true);
+                            that.upldTmpltToAttachMdl(oUploadedFile);
+                        } else {
+                            MessageBox.error((that.oI18n).getText("UPLOAD_FILE_EMPTY"));
+                            (that.oNodeWizard).setCurrentStep(that.oUpldTmpltWizStp);
+                            (that.oBusyDialog).close();
+                        }
+                    };
+                    reader.readAsBinaryString(oUploadedFile);
+                }
+            },
+            setExcelDtToTbl: function (oWS, oExcelDt) {
+                const oTBlHdr = []
+                const columnCount = XLSX.utils.decode_range(oWS['!ref']).e.c + 1
+                for (let i = 0; i < columnCount; ++i) {
+                    if (oWS[XLSX.utils.encode_col(i) + 1]) {
+                        oTBlHdr[i] = oWS[XLSX.utils.encode_col(i) + 1].v;
+                    }
+                }
+                this.oBlkUpldMdl.setProperty("/columns", oTBlHdr);
+                this.oBlkUpldMdl.setProperty("/rows", oExcelDt);
+            },
+            generateTable: function () {
+                var that = this;
+                var oBlkUpldTbl = this.getView().byId("idBlkUpldTbl");
+                oBlkUpldTbl.bindColumns("oBlkUpldMdl>/columns", function (sId, oContext) {
+                    var columnName = oContext.getObject();
+                    if (columnName && columnName.indexOf("/") !== -1) {
+                        columnName = columnName.split("/")[0];
+                    }
+                    var oTmplt = that.generateTblTmplt(columnName);
+                    return new Column({
+                        label: columnName,
+                        template: oTmplt,
+                        width: "12rem",
+                        tooltip: columnName,
+                        sortProperty: columnName,
+                        filterProperty: columnName
+                    });
+                });
+                oBlkUpldTbl.bindRows("oBlkUpldMdl>/rows");
+            },
+            resetBlkClmWiz: function () {
+                (this.oBlkRbtClmWiz).setCurrentStep(this.idDwnldTmpltWizStp);
+                var oBlkSubmitBtn = this.getView().byId("idBlkSubmitBtn");
+                oBlkSubmitBtn.setEnabled(false);
+                this.resetAttachMdl();
+            },
+            onsubmission: function () {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                localJsonModel.setProperty("/switchNextBtnEnable", false);
+                if (!this.machinefragment) {
+                    this.machinefragment = sap.ui.xmlfragment("ranpak.wz.machinelist.fragment.machinemovement", this);
+                    this.getView().addDependent(this.machinefragment);
+                }
+                this.machinefragment.open();
+            },
+            resetMachineTable: function () {
+                var oTable = this.byId("mymachinetabledata");  // Get the table by ID
+                if (oTable) {
+                    var oRows = oTable?.getItems();
+
+                    oRows?.forEach(function (oRow) {
+                        oRow?.setSelected(false);
+                    });
+
+                    oTable?.invalidate();
+                }
+            },
+            oncancel: function () {
+                MessageBox.warning("Are you sure you want to cancel?", {
+                    actions: ["OK", MessageBox.Action.CLOSE],
+                    emphasizedAction: "OK",
+                    onClose: (sAction) => {
+                        if (sAction === "OK") {
+                            var oTable = this.byId("mymachinetabledata");
+                            if (oTable) {
+                                var oRows = oTable.getItems();
+
+                                oRows.forEach(function (oRow) {
+                                    oRow.setSelected(false);
+                                });
+
+                                oTable.invalidate();
+                            }
+
+                            let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                            localJsonModel.setProperty("/switchNextBtnEnable", false);
+                            this.byId("machineMoveSwitch").setState(false);
+                            this.byId("machineTransferSwitch").setState(false);
+                            this.byId("singleBulkSwitch").setState(false);
+                            localJsonModel.setProperty("/isMove", false);
+                            localJsonModel.setProperty("/isTransfer", false);
+                            localJsonModel.setProperty("/isClickedRow", false);
+                            localJsonModel.setProperty("/isDwnldTemp", false);
+                            localJsonModel.setProperty("/isStepSubmitEnabled", false);
+
+                            this.resetMyMachine();
+                            this.byId("idMymachineMovement").close();
+                        } else {
+                        }
+                    },
+                    dependentOn: this.getView()
+                });
+            },
+
+            resetMyMachine: function () {
+                (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+
+            },
+
+            onSwitchMove: function (oEvent) {
+                let switchState = oEvent.getSource().getState();
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
+                var secondSwitch = this.byId("machineTransferSwitch").getState();
+
+                var bulkSwitch = this.byId("singleBulkSwitch").getState();
+
+                localJsonModel.setProperty("/isClickedRow", false);
+                localJsonModel.setProperty("/isDwnldTemp", false);
+                if (switchState) {
+                    localJsonModel.setProperty("/isMove", true);
+                    localJsonModel.setProperty("/isMoveSwitch", true);
+                    localJsonModel.setProperty("/isTransfer", false);
+                    this.byId("machineTransferSwitch").setState(false);
+                    (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                } else {
+                    localJsonModel.setProperty("/isMove", false);
+                }
+                if (switchState == false && secondSwitch == false) {
+                    (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+
+                }
+                localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                this.resetMachineTable();
+                // if((switchState==false && secondSwitch==true)||(switchState==true && secondSwitch==false))
+                // {
+                //     // localJsonModel.setProperty("/switchNextBtnEnable", true);
+                // }
+                // else{
+                //     // localJsonModel.setProperty("/switchNextBtnEnable", false);
+                // }
+
+
+            },
+            onSwitchTransfer: function (oEvent) {
+                let switchTransfer = oEvent.getSource().getState();
+                var firstSwitch = this.byId("machineMoveSwitch").getState();
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
+                var bulkSwitch = this.byId("singleBulkSwitch").getState();
+
+                localJsonModel.setProperty("/isClickedRow", false);
+                localJsonModel.setProperty("/isDwnldTemp", false);
+                if (switchTransfer) {
+                    this.byId("machineMoveSwitch").setState(false);
+                    (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                    localJsonModel.setProperty("/isTransfer", true);
+                    localJsonModel.setProperty("/isMove", false);
+                } else {
+                    localJsonModel.setProperty("/isTransfer", false);
+                }
+                if (switchTransfer == false && firstSwitch == false) {
+                    (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+
+                }
+                localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                this.resetMachineTable();
+                // if((switchTransfer==true && firstSwitch==false)||(switchTransfer==false && firstSwitch==true)){
+                //     localJsonModel.setProperty("/switchNextBtnEnable", true);                }
+                // else{
+                //     localJsonModel.setProperty("/switchNextBtnEnable", false);
+                // }
+            },
+            onNextCLick: function (oEvent) {
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
+
+                localJsonModel.setProperty("/switchNextBtnEnable", false);
+                (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+            },
+
+            fnLoadEndUserLookup: function (customerId) {
+                let oEndUser = this.byId("newEndUserDropdown");
+                let oLocation = this.byId("LocationDropdown");
+                if (customerId) {
+                    let oFilter = new Filter("CustomerID", FilterOperator.EQ, customerId);
+                    oEndUser.bindItems({
+                        path: "/ZC_MYMACHINESENDUSER", // Path to location data
+                        template: new sap.ui.core.ListItem({
+                            key: "{EndUserID}",
+                            text: "{EndUserID}",
+                            additionalText: "{EndUserDescription}",
+                        }),
+                        filters: oFilter,
+                    });
+                    oLocation.bindItems({
+                        path: "/ZC_MyMachinesLocations", // Path to location data
+                        template: new sap.ui.core.ListItem({
+                            key: "{ID}",
+                            text: "{ID}",
+                            additionalText: "{LocationDescription}",
+                        }),
+                        filters: oFilter,
+                    });
+                }
+
+            },
+
+            onSelectTableRowData: function (oEvent) {
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    selectedDataPath = oEvent.getSource().getSelectedContextPaths(),
+                    machineTable = this.byId("mymachinetabledata");
+
+                if (machineTable) {
+                    let aSelectedRowData = machineTable?.getSelectedItem()?.getBindingContext()?.getObject();
+                    this.fnLoadEndUserLookup(aSelectedRowData.CustomerID);
+                    localJsonModel.setProperty("/selectedRowFormData", aSelectedRowData);
+                }
+
+                if (selectedDataPath?.length) {
+                    localJsonModel.setProperty("/switchNextBtnEnable", true);
+                    localJsonModel.setProperty("/isClickedRow", true);
+
+                } else {
+                    localJsonModel.setProperty("/switchNextBtnEnable", false);
+                }
+                (this.oNodeWizard).setCurrentStep(this.oFillingForm);
+                localJsonModel.setProperty("/isStepSubmitEnabled", true);
+            },
+            nextStepNavigation: function (selectedDataPath) {
+                console.log("proceeding with selected item:", selectedDataPath);
+            },
+            multiSelection: function (selectedDataPath) {
+                console.log("Handlemultiple selection", selectedDataPath);
+            },
             formatExportList: function (oEvent) {
                 var oWrkbk = oEvent.getParameter("exportSettings").workbook;
                 var oWrkbkCols = oWrkbk.columns;
@@ -252,6 +808,39 @@ sap.ui.define([
                         default:
                             break;
                     }
+                }
+            },
+            onCustomerChange: function (oEvent) {
+                const aSelectedCustomers = oEvent.getSource().getSelectedKeys(); // Get selected customer IDs
+                const oLocationComboBox = this.byId("inputLocations"); // Get reference to location lookup
+                const oModel = this.getView().getModel(); // Assume default model is used
+
+                if (aSelectedCustomers.length) {
+                    let sfilter = [];
+                    aSelectedCustomers.map(item => {
+                        let oFilter = new Filter("CustomerID", FilterOperator.EQ, item);
+                        sfilter.push(oFilter);
+                    })
+                    oLocationComboBox.bindItems({
+                        path: "/ZC_MyMachinesLocations", // Path to location data
+                        template: new sap.ui.core.ListItem({
+                            key: "{ID}",
+                            text: "{Description}",
+                            additionalText: "{ID}",
+                        }),
+                        filters: sfilter,
+                    });
+                } else {
+                    // If no customers are selected, clear the filter
+                    oLocationComboBox.unbindItems();
+                    oLocationComboBox.bindItems({
+                        path: "/ZC_MyMachinesLocations",
+                        template: new sap.ui.core.ListItem({
+                            key: "{ID}",
+                            text: "{Description}",
+                            additionalText: "{ID}",
+                        }),
+                    });
                 }
             }
         });

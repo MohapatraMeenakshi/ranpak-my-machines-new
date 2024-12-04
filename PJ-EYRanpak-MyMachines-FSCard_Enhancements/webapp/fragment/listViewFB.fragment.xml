@@ -105,6 +105,7 @@
                         id="inputDistributors"
                         showSecondaryValues="true"
                         items="{/ZC_MyMachinesCustomers}"
+                        selectionChange="onCustomerChange"
                     >
                         <items>
                             <core:ListItem
