@@ -578,6 +578,8 @@ sap.ui.define([
                 }
             },
             oncancel: function () {
+                                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+
                 MessageBox.warning("Are you sure you want to cancel?", {
                     actions: ["OK", MessageBox.Action.CLOSE],
                     emphasizedAction: "OK",
@@ -604,6 +606,12 @@ sap.ui.define([
                             localJsonModel.setProperty("/isClickedRow", false);
                             localJsonModel.setProperty("/isDwnldTemp", false);
                             localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                            localJsonModel.setProperty("/isBulk", false);
+                            let isbulk = localJsonModel.getProperty("/isBulk");
+                            if(!isbulk){
+                                this.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
+                                this.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
+                            }
 
                             this.resetMyMachine();
                             this.byId("idMymachineMovement").close();
@@ -688,32 +696,32 @@ sap.ui.define([
                 (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
             },
 
-            fnLoadEndUserLookup: function (customerId) {
-                let oEndUser = this.byId("newEndUserDropdown");
-                let oLocation = this.byId("LocationDropdown");
-                if (customerId) {
-                    let oFilter = new Filter("CustomerID", FilterOperator.EQ, customerId);
-                    oEndUser.bindItems({
-                        path: "/ZC_MYMACHINESENDUSER", // Path to location data
-                        template: new sap.ui.core.ListItem({
-                            key: "{EndUserID}",
-                            text: "{EndUserID}",
-                            additionalText: "{EndUserDescription}",
-                        }),
-                        filters: oFilter,
-                    });
-                    oLocation.bindItems({
-                        path: "/ZC_MyMachinesLocations", // Path to location data
-                        template: new sap.ui.core.ListItem({
-                            key: "{ID}",
-                            text: "{ID}",
-                            additionalText: "{LocationDescription}",
-                        }),
-                        filters: oFilter,
-                    });
-                }
+            // fnLoadEndUserLookup: function (customerId) {
+            //     let oEndUser = this.byId("newEndUserDropdown");
+            //     let oLocation = this.byId("LocationDropdown");
+            //     if (customerId) {
+            //         let oFilter = new Filter("CustomerID", FilterOperator.EQ, customerId);
+            //         oEndUser.bindItems({
+            //             path: "/ZC_MYMACHINESENDUSER", // Path to location data
+            //             template: new sap.ui.core.ListItem({
+            //                 key: "{EndUserID}",
+            //                 text: "{EndUserID}",
+            //                 additionalText: "{EndUserDescription}",
+            //             }),
+            //             filters: oFilter,
+            //         });
+            //         oLocation.bindItems({
+            //             path: "/ZC_MyMachinesLocations", // Path to location data
+            //             template: new sap.ui.core.ListItem({
+            //                 key: "{ID}",
+            //                 text: "{ID}",
+            //                 additionalText: "{LocationDescription}",
+            //             }),
+            //             filters: oFilter,
+            //         });
+            //     }
 
-            },
+            // },
 
             onSelectTableRowData: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
@@ -722,7 +730,7 @@ sap.ui.define([
 
                 if (machineTable) {
                     let aSelectedRowData = machineTable?.getSelectedItem()?.getBindingContext()?.getObject();
-                    this.fnLoadEndUserLookup(aSelectedRowData.CustomerID);
+                    // this.fnLoadEndUserLookup(aSelectedRowData.CustomerID);
                     localJsonModel.setProperty("/selectedRowFormData", aSelectedRowData);
                 }
 

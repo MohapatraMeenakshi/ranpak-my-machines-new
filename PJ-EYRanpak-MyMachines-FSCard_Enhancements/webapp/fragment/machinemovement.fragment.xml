@@ -4,6 +4,7 @@
     xmlns="sap.m"
     xmlns:ui="sap.ui.unified"
     xmlns:table="sap.ui.table"
+    xmlns:layout="sap.ui.layout"
     xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
 >
     <Dialog
@@ -35,68 +36,66 @@
                     validated="true"
                     class="wizardStepCls"
                 >
-                    <HBox
-                        alignItems="Center"
-                        justifyContent="SpaceBetween"
-                        class="sapUiLargeMarginBeginEnd"
-                    >
-                        <!-- Left-aligned Switch (Single/Bulk) -->
-                        <VBox>
-                            <Label
+                   <layout:Grid width="30%" defaultSpan="L12 M12 S12">
+                        <HBox justifyContent="SpaceBetween">
+                            <!-- <layout:content> -->
+                            <VBox>
+                                <Label
                                 text="Request Type:"
                                 design="Bold"
                                 class="sapUiSmallMarginEnd"
-                            />
-
-                            <HBox alignItems="Center">
-                                <Label text="Single" />
-                                <Switch
-                                    state="false"
-                                    customTextOn=""
-                                    customTextOff=""
-                                    id="singleBulkSwitch"
-                                    change="onSingleBulkSwitchChange"
                                 />
-                                <Label text="Bulk" />
-                            </HBox>
-                        </VBox>
-                        <!-- Right-aligned Switches (Move/Transfer) -->
-
-                        <VBox
-                            alignItems="Start"
-                            class="sapUiLargeMarginBeginEnd"
-                        >
-                            <Label
-                                text="Movement Type:"
-                                design="Bold"
-                                class="sapUiSmallMarginEnd"
-                            />
-
-                            <HBox
-                                alignItems="Center"
-                                class="sapUiSmallMarginBottom"
-                            >
-                                <Label text="Move" />
-                                <Switch
-                                    state="false"
-                                    customTextOn=" "
-                                    customTextOff=" "
-                                    id="machineMoveSwitch"
-                                    change="onSwitchMove"
-                                />
-                            </HBox>
-                            <HBox alignItems="Center">
-                                <Label text="Transfer" />
-                                <Switch
-                                    id="machineTransferSwitch"
-                                    state="false"
-                                    customTextOn=" "
-                                    customTextOff=" "
-                                    change="onSwitchTransfer"
-                                />
-                            </HBox>
-                        </VBox>
-                    </HBox>
+                                <HBox alignItems="Center">
+                                    <Label text="Single" />
+                                    <Switch
+                                        state="false"
+                                        customTextOn=" "
+                                        customTextOff=" "
+                                        id="singleBulkSwitch"
+                                        change="onSingleBulkSwitchChange"
+                                    />
+                                    <Label text="Bulk" />
+                                </HBox>
+                            </VBox>
+                        <!-- </layout:content> -->
+                        <!-- <layout:content> -->
+                               <VBox>
+                                    <Label
+                                        text="Movement Type:"
+                                        design="Bold"
+                                        class="sapUiSmallMarginEnd"
+                                    />
+                                    <HBox
+                                    alignItems="Center"
+                                    >
+                                        <HBox
+                                            alignItems="Center"
+                                        >
+                                            <Label text="Move" />
+                                            <Switch
+                                                state="false"
+                                                customTextOn=" "
+                                                customTextOff=" "
+                                                id="machineMoveSwitch"
+                                                change="onSwitchMove"
+                                            />
+                                        </HBox>
+                                        <HBox alignItems="Center">
+                                            <Label text="Transfer" />
+                                            <Switch
+                                                id="machineTransferSwitch"
+                                                state="false"
+                                                customTextOn=" "
+                                                customTextOff=" "
+                                                change="onSwitchTransfer"
+                                            />
+                                        </HBox>
+                                    </HBox>
+                               </VBox>
+                        <!-- </layout:content> -->
+                        </HBox>
+                        
+                   </layout:Grid>
                 </WizardStep>
                 <WizardStep
                     id="myMachineWizard"
@@ -432,7 +431,7 @@
                             <!-- Row 1 -->
                             <HBox
                                 class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
+                                justifyContent="Start"
                             >
                                 <VBox
                                     class="sapUiSmallMargin"
@@ -467,14 +466,7 @@
                                         width="100%"
                                     />
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 2 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
-                            >
-                                <VBox
+                                  <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
                                 >
@@ -485,6 +477,14 @@
                                         width="100%"
                                     />
                                 </VBox>
+                            </HBox>
+
+                            <!-- Row 2 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="Start"
+                            >
+                              
                                 <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
@@ -511,51 +511,12 @@
                                     <Label text="Date of Move" />
                                     <DatePicker
                                         id="dateOfMove"
-                                        width="100%"
+                                        width="50%"
                                     />
                                 </VBox>
                             </HBox>
 
                             <!-- Row 3 -->
-                            <HBox class="sapUiSmallMargin">
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="30%"
-                                >
-                                    <Label text="New End User Location" />
-                                    <ComboBox
-                                        id="LocationDropdown"
-                                        placeholder="Select Option"
-                                        width="90%"
-                                        items="{/ZC_MyMachinesLocations}"
-                                    >
-                                        <core:Item
-                                            key="{ID}"
-                                            text="{ID}"
-                                        />
-                                    </ComboBox>
-                                </VBox>
-
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="30%"
-                                >
-                                    <Label text="Request Type" />
-                                    <ComboBox
-                                        id="requestType"
-                                        width="100%"
-                                    >
-                                        <core:Item
-                                            key="move"
-                                            text="Move"
-                                        />
-                                        <core:Item
-                                            key="transfer"
-                                            text="Transfer"
-                                        />
-                                    </ComboBox>
-                                </VBox>
-                            </HBox>
                             <HBox
                                 class="sapUiSmallMargin"
                                 justifyContent="SpaceBetween"
@@ -574,6 +535,7 @@
                                 </VBox>
                             </HBox>
                         </VBox>
+                        
                         <VBox
                             class="sapUiTinyMargin"
                             visible="{= ${localJsonModel>/isTransfer} === true}"
@@ -608,24 +570,26 @@
                                     width="30%"
                                 >
                                     <Label text="New Distributor No" />
-                                    <HBox>
-                                        <ComboBox
-                                            id="newDistributorDropdown"
-                                            placeholder="Select Option"
-                                            width="90%"
-                                            selectedKey="{localJsonModel>/selectedRowFormData/CustomerID}"
-                                        >
-                                            <core:Item
-                                                key="value1"
-                                                text="Option 1"
-                                            />
-                                            <core:Item
-                                                key="value2"
-                                                text="Option 2"
-                                            />
-                                        </ComboBox>
-                                    </HBox>
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                        id="newDistributorNo2"
+                                        width="100%"
+                                    />
+                                       
+                                   
                                 </VBox>
+                                  <VBox
+                                    class="sapUiSmallMargin"
+                                    width="30%"
+                                >
+                                    <Label text="Current End User" />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/EndUserID}"
+                                        id="currentEndUser2"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                 
                             </HBox>
 
                             <!-- Row 2 -->
@@ -633,7 +597,7 @@
                                 class="sapUiSmallMargin"
                                 justifyContent="SpaceBetween"
                             >
-                                <VBox
+                               <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
                                 >
@@ -641,7 +605,7 @@
                                     <Input
                                         id="distributorName"
                                         placeholder="Enter Distributor Name"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
                                 <VBox
@@ -652,7 +616,7 @@
                                     <Input
                                         id="distributorAddress"
                                         placeholder="Enter Distributor Address"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
                                 <VBox
@@ -663,17 +627,10 @@
                                     <Input
                                         id="distributorState"
                                         placeholder="Enter Distributor State"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 3 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
-                            >
-                                <VBox
+                                  <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
                                 >
@@ -681,88 +638,50 @@
                                     <Input
                                         id="distributorCountry"
                                         placeholder="Enter Distributor Country"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="30%"
-                                >
-                                    <Label text="Current End User" />
-                                    <Input
-                                        id="currentEndUserDisplay"
-                                        placeholder="Enter Current End User Number"
-                                    />
-                                </VBox>
+                            </HBox>
+
+                            <!-- Row 3 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="Start"
+                            >
+                              
+                              
                                 <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
                                 >
                                     <Label text="New End User Number" />
-                                    <Input
-                                        id="newEndUserNumber"
-                                        placeholder="Enter New End User Number"
-                                        width="100%"
-                                    />
+                                    <HBox>
+                                        <ComboBox
+                                            id="newEndUserDropdown2"
+                                            placeholder="Select Option"
+                                            width="80%"
+                                            items="{/ZC_MYMACHINESENDUSER}"
+                                        >
+                                            <core:Item
+                                                key="{EndUserId}"
+                                                text="{EndUserID}"
+                                            />
+                                        </ComboBox>
+                                    </HBox>
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 4 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
-                            >
-                                <VBox
+                                  <VBox
                                     class="sapUiSmallMargin"
                                     width="30%"
                                 >
                                     <Label text="Date of Move" />
                                     <DatePicker
                                         id="dateOfMovePicker"
-                                        width="100%"
+                                        width="80%"
                                     />
-                                </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="30%"
-                                >
-                                    <Label text="New End User Location" />
-                                    <ComboBox
-                                        id="newEndUserLocationDropdown"
-                                        width="100%"
-                                    >
-                                        <core:Item
-                                            key="loc1"
-                                            text="Location 1"
-                                        />
-                                        <core:Item
-                                            key="loc2"
-                                            text="Location 2"
-                                        />
-                                    </ComboBox>
-                                </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="30%"
-                                >
-                                    <Label text="Request Type" />
-                                    <ComboBox
-                                        id="requestTypeDropdown"
-                                        width="100%"
-                                    >
-                                        <core:Item
-                                            key="move"
-                                            text="Move"
-                                        />
-                                        <core:Item
-                                            key="transfer"
-                                            text="Transfer"
-                                        />
-                                    </ComboBox>
                                 </VBox>
                             </HBox>
 
-                            <!-- Row 5 -->
+                            <!-- Row 4 -->
                             <HBox
                                 class="sapUiSmallMargin"
                                 justifyContent="SpaceBetween"
