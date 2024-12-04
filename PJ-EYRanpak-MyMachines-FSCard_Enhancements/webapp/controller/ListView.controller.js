@@ -578,14 +578,24 @@ sap.ui.define([
                 }
             },
             oncancel: function () {
-                                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
 
                 MessageBox.warning("Are you sure you want to cancel?", {
                     actions: ["OK", MessageBox.Action.CLOSE],
                     emphasizedAction: "OK",
                     onClose: (sAction) => {
                         if (sAction === "OK") {
-                            var oTable = this.byId("mymachinetabledata");
+                            this.resetMyMachine();
+                            this.byId("idMymachineMovement").close();
+                        } else {
+                        }
+                    },
+                    dependentOn: this.getView()
+                });
+            },
+
+            resetMyMachine: function () {
+                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+                var oTable = this.byId("mymachinetabledata");
                             if (oTable) {
                                 var oRows = oTable.getItems();
 
@@ -612,17 +622,6 @@ sap.ui.define([
                                 this.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
                                 this.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
                             }
-
-                            this.resetMyMachine();
-                            this.byId("idMymachineMovement").close();
-                        } else {
-                        }
-                    },
-                    dependentOn: this.getView()
-                });
-            },
-
-            resetMyMachine: function () {
                 (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
 
             },
