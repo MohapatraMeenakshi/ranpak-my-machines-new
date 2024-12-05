@@ -26,6 +26,7 @@ sap.ui.define([
                 this._router.getRoute("ListView").attachPatternMatched(this._handleRouteMatched, this);
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 localJsonModel.setProperty("/isBulk", false);
+                localJsonModel.setProperty("/editableRows", {});
 
             },
 
@@ -429,19 +430,20 @@ sap.ui.define([
                     if (bState) {
                         localJsonModel.setProperty("/isBulk", true);
                         // (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
-                        that.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_BLK"));
+                        // that.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_BLK"));
                         that.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_BLK"));
+                        that.resetBulkMachineTable();
                     } else {
                         localJsonModel.setProperty("/isBulk", false);
                         // (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
                         that.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
                         that.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
-
+                        that.resetMachineTable();
                     }
                     if (isMove || isTransfer) {
                         (that.oNodeWizard).setCurrentStep(that.omyMachineWizard);
                     }
-                    that.resetMachineTable();
+
                 }
 
                 if (isClickedRow || isDwnldTemp) {
@@ -578,7 +580,6 @@ sap.ui.define([
                 }
             },
             oncancel: function () {
-
                 MessageBox.warning("Are you sure you want to cancel?", {
                     actions: ["OK", MessageBox.Action.CLOSE],
                     emphasizedAction: "OK",
@@ -596,32 +597,32 @@ sap.ui.define([
             resetMyMachine: function () {
                 var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
                 var oTable = this.byId("mymachinetabledata");
-                            if (oTable) {
-                                var oRows = oTable.getItems();
+                if (oTable) {
+                    var oRows = oTable.getItems();
 
-                                oRows.forEach(function (oRow) {
-                                    oRow.setSelected(false);
-                                });
+                    oRows.forEach(function (oRow) {
+                        oRow.setSelected(false);
+                    });
 
-                                oTable.invalidate();
-                            }
+                    oTable.invalidate();
+                }
 
-                            let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
-                            localJsonModel.setProperty("/switchNextBtnEnable", false);
-                            this.byId("machineMoveSwitch").setState(false);
-                            this.byId("machineTransferSwitch").setState(false);
-                            this.byId("singleBulkSwitch").setState(false);
-                            localJsonModel.setProperty("/isMove", false);
-                            localJsonModel.setProperty("/isTransfer", false);
-                            localJsonModel.setProperty("/isClickedRow", false);
-                            localJsonModel.setProperty("/isDwnldTemp", false);
-                            localJsonModel.setProperty("/isStepSubmitEnabled", false);
-                            localJsonModel.setProperty("/isBulk", false);
-                            let isbulk = localJsonModel.getProperty("/isBulk");
-                            if(!isbulk){
-                                this.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
-                                this.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
-                            }
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                localJsonModel.setProperty("/switchNextBtnEnable", false);
+                this.byId("machineMoveSwitch").setState(false);
+                this.byId("machineTransferSwitch").setState(false);
+                this.byId("singleBulkSwitch").setState(false);
+                localJsonModel.setProperty("/isMove", false);
+                localJsonModel.setProperty("/isTransfer", false);
+                localJsonModel.setProperty("/isClickedRow", false);
+                localJsonModel.setProperty("/isDwnldTemp", false);
+                localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                localJsonModel.setProperty("/isBulk", false);
+                let isbulk = localJsonModel.getProperty("/isBulk");
+                if (!isbulk) {
+                    this.omyMachineWizard.setTitle(oI18n.getText("WIZ_STEP_2_SINGLE"));
+                    this.oFillingForm.setTitle(oI18n.getText("WIZ_STEP_3_SINGLE"));
+                }
                 (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
 
             },
@@ -630,34 +631,81 @@ sap.ui.define([
                 let switchState = oEvent.getSource().getState();
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
                 var secondSwitch = this.byId("machineTransferSwitch").getState();
-
                 var bulkSwitch = this.byId("singleBulkSwitch").getState();
+                var isClickedRow = localJsonModel.getProperty("/isClickedRow");
 
-                localJsonModel.setProperty("/isClickedRow", false);
-                localJsonModel.setProperty("/isDwnldTemp", false);
-                if (switchState) {
-                    localJsonModel.setProperty("/isMove", true);
-                    localJsonModel.setProperty("/isMoveSwitch", true);
-                    localJsonModel.setProperty("/isTransfer", false);
-                    this.byId("machineTransferSwitch").setState(false);
-                    (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+
+                if (isClickedRow) {
+                    // Show a MessageBox
+                    sap.m.MessageBox.confirm("Are you sure you want to proceed?", {
+                        actions: ["OK", MessageBox.Action.CLOSE],
+                        emphasizedAction: "OK",
+                        onClose: (sAction) => {
+                            if (sAction === "OK") {
+                                // Execute the rest of the statements if OK is clicked
+                                localJsonModel.setProperty("/isClickedRow", false);
+                                localJsonModel.setProperty("/isDwnldTemp", false);
+
+                                if (switchState) {
+                                    localJsonModel.setProperty("/isMove", true);
+                                    localJsonModel.setProperty("/isMoveSwitch", true);
+                                    localJsonModel.setProperty("/isTransfer", false);
+                                    this.byId("machineTransferSwitch").setState(false);
+                                    this.oNodeWizard.setCurrentStep(this.omyMachineWizard);
+                                } else {
+                                    localJsonModel.setProperty("/isMove", false);
+                                }
+
+                                if (!switchState && !secondSwitch) {
+                                    this.oNodeWizard.setCurrentStep(this.oMoveTWizard);
+                                }
+
+                                localJsonModel.setProperty("/isStepSubmitEnabled", false);
+
+                                if (bulkSwitch) {
+                                    this.resetBulkMachineTable();
+                                } else {
+                                    this.resetMachineTable();
+                                }
+                            }else{
+                                if (switchState) {
+                                    this.byId("machineMoveSwitch").setState(false);
+                                    this.byId("machineTransferSwitch").setState(true);
+                                   
+                                }else{
+                                    this.byId("machineMoveSwitch").setState(true);
+                                    this.byId("machineTransferSwitch").setState(false);
+                                }
+                            }
+                        }
+                    });
                 } else {
-                    localJsonModel.setProperty("/isMove", false);
-                }
-                if (switchState == false && secondSwitch == false) {
-                    (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+                    // Execute the existing steps as is if isClickedRow is false
+                    localJsonModel.setProperty("/isClickedRow", false);
+                    localJsonModel.setProperty("/isDwnldTemp", false);
 
-                }
-                localJsonModel.setProperty("/isStepSubmitEnabled", false);
-                this.resetMachineTable();
-                // if((switchState==false && secondSwitch==true)||(switchState==true && secondSwitch==false))
-                // {
-                //     // localJsonModel.setProperty("/switchNextBtnEnable", true);
-                // }
-                // else{
-                //     // localJsonModel.setProperty("/switchNextBtnEnable", false);
-                // }
+                    if (switchState) {
+                        localJsonModel.setProperty("/isMove", true);
+                        localJsonModel.setProperty("/isMoveSwitch", true);
+                        localJsonModel.setProperty("/isTransfer", false);
+                        this.byId("machineTransferSwitch").setState(false);
+                        this.oNodeWizard.setCurrentStep(this.omyMachineWizard);
+                    } else {
+                        localJsonModel.setProperty("/isMove", false);
+                    }
 
+                    if (!switchState && !secondSwitch) {
+                        this.oNodeWizard.setCurrentStep(this.oMoveTWizard);
+                    }
+
+                    localJsonModel.setProperty("/isStepSubmitEnabled", false);
+
+                    if (bulkSwitch) {
+                        this.resetBulkMachineTable();
+                    } else {
+                        this.resetMachineTable();
+                    }
+                }
 
             },
             onSwitchTransfer: function (oEvent) {
@@ -665,28 +713,72 @@ sap.ui.define([
                 var firstSwitch = this.byId("machineMoveSwitch").getState();
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
                 var bulkSwitch = this.byId("singleBulkSwitch").getState();
+                const oTable = this.byId("MyMachineTableBulk");
+                var isClickedRow = localJsonModel.getProperty("/isClickedRow");
 
-                localJsonModel.setProperty("/isClickedRow", false);
-                localJsonModel.setProperty("/isDwnldTemp", false);
-                if (switchTransfer) {
-                    this.byId("machineMoveSwitch").setState(false);
-                    (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
-                    localJsonModel.setProperty("/isTransfer", true);
-                    localJsonModel.setProperty("/isMove", false);
+                if (isClickedRow) {
+                    // Show a MessageBox
+                    sap.m.MessageBox.confirm("Are you sure you want to proceed?", {
+                        actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CLOSE],
+                        onClose: (sAction) => {
+                            if (sAction === sap.m.MessageBox.Action.OK) {
+                                localJsonModel.setProperty("/isClickedRow", false);
+                                localJsonModel.setProperty("/isDwnldTemp", false);
+                                if (switchTransfer) {
+
+                                    this.byId("machineMoveSwitch").setState(false);
+                                    (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                                    localJsonModel.setProperty("/isTransfer", true);
+                                    localJsonModel.setProperty("/isMove", false);
+                                } else {
+                                    localJsonModel.setProperty("/isTransfer", false);
+                                }
+                                if (switchTransfer == false && firstSwitch == false) {
+                                    (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+
+                                }
+                                localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                                if (bulkSwitch) {
+                                    this.resetBulkMachineTable();
+                                } else {
+                                    this.resetMachineTable();
+                                }
+                            }
+                            else{
+                                if (switchTransfer) {
+                                    this.byId("machineMoveSwitch").setState(true);
+                                    this.byId("machineTransferSwitch").setState(false);
+                                }else{
+                                    this.byId("machineMoveSwitch").setState(false);
+                                    this.byId("machineTransferSwitch").setState(true);
+                                   
+                                }
+                            }                        }
+                    });
                 } else {
-                    localJsonModel.setProperty("/isTransfer", false);
-                }
-                if (switchTransfer == false && firstSwitch == false) {
-                    (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+                    localJsonModel.setProperty("/isClickedRow", false);
+                    localJsonModel.setProperty("/isDwnldTemp", false);
+                    if (switchTransfer) {
 
+                        this.byId("machineMoveSwitch").setState(false);
+                        (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                        localJsonModel.setProperty("/isTransfer", true);
+                        localJsonModel.setProperty("/isMove", false);
+                    } else {
+                        localJsonModel.setProperty("/isTransfer", false);
+                    }
+                    if (switchTransfer == false && firstSwitch == false) {
+                        (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
+
+                    }
+                    localJsonModel.setProperty("/isStepSubmitEnabled", false);
+                    if (bulkSwitch) {
+                        this.resetBulkMachineTable();
+                    } else {
+                        this.resetMachineTable();
+                    }
                 }
-                localJsonModel.setProperty("/isStepSubmitEnabled", false);
-                this.resetMachineTable();
-                // if((switchTransfer==true && firstSwitch==false)||(switchTransfer==false && firstSwitch==true)){
-                //     localJsonModel.setProperty("/switchNextBtnEnable", true);                }
-                // else{
-                //     localJsonModel.setProperty("/switchNextBtnEnable", false);
-                // }
+
             },
             onNextCLick: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
@@ -742,6 +834,74 @@ sap.ui.define([
                 }
                 (this.oNodeWizard).setCurrentStep(this.oFillingForm);
                 localJsonModel.setProperty("/isStepSubmitEnabled", true);
+            },
+            onMultiSelectTableRowData: function (oEvent) {
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    selectedDataPath = oEvent.getSource().getSelectedContextPaths();
+                if (selectedDataPath?.length) {
+                    localJsonModel.setProperty("/isClickedRow", true);
+
+                }
+                this.fnSetMachineTableBulkEditability(oEvent);
+
+            },
+            resetBulkMachineTable: function () {
+                var oTable = this.byId("MyMachineTableBulk");  // Get the table by ID
+                if (oTable) {
+                    var oRows = oTable?.getItems();
+
+                    oRows?.forEach(function (oItem) {
+                        oItem?.setSelected(false);
+                        const oInput1 = oItem.getCells()[0];
+                        const oInput2 = oItem.getCells()[6];
+                        const oInput3 = oItem.getCells()[7];
+                        const oInput4 = oItem.getCells()[8];
+                        const oInput5 = oItem.getCells()[9];
+
+                        oInput1.setEditable(false); // Set editable
+                        oInput2.setEditable(false);
+                        oInput3.setEditable(false);
+                        oInput4.setEditable(false);
+                        oInput5.setEditable(false);
+                    });
+
+                    oTable?.invalidate();
+                }
+            },
+            fnSetMachineTableBulkEditability: function (oEvent) {
+                const oTable = oEvent.getSource(); // Get the table
+                const oSelectedItems = oTable.getSelectedItems(); // Get selected rows
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    isTransfer = localJsonModel.getProperty("/isTransfer");
+
+                oTable.getItems().forEach((oItem) => {
+                    const oInput1 = oItem.getCells()[0];
+                    const oInput2 = oItem.getCells()[6];
+                    const oInput3 = oItem.getCells()[7];
+                    const oInput4 = oItem.getCells()[8];
+                    const oInput5 = oItem.getCells()[9];
+
+                    oInput1.setEditable(false); // Set editable
+                    oInput2.setEditable(false);
+                    oInput3.setEditable(false);
+                    oInput4.setEditable(false);
+                    oInput5.setEditable(false);  // Set non-editable
+                });
+
+                oSelectedItems.forEach((oItem) => {
+                    const oInput1 = oItem.getCells()[0];
+                    const oInput2 = oItem.getCells()[6];
+                    const oInput3 = oItem.getCells()[7];
+                    const oInput4 = oItem.getCells()[8];
+                    const oInput5 = oItem.getCells()[9];
+                    if (isTransfer) {
+                        oInput1.setEditable(true); // Set editable
+                    }
+                    oInput2.setEditable(true);
+                    oInput3.setEditable(true);
+                    oInput4.setEditable(true);
+                    oInput5.setEditable(true);
+                });
             },
             nextStepNavigation: function (selectedDataPath) {
                 console.log("proceeding with selected item:", selectedDataPath);
