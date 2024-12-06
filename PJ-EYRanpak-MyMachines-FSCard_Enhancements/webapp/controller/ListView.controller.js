@@ -783,7 +783,7 @@ sap.ui.define([
             onNextCLick: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
 
-                localJsonModel.setProperty("/switchNextBtnEnable", false);
+                localJsonModel.setProperty("/switchNextBtnEnable", true);
                 (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
             },
 

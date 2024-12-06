@@ -762,13 +762,13 @@
                             <!-- Row 1 -->
                             <HBox
                                 class="sapUiSmallMargin"
-                                justifyContent="Start"
+                                justifyContent="Center"
                             >
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="10%"
                                 >
-                                    <Label text="Serial No" />
+                                    <Label text="Serial No:" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/SerialNumber}"
                                         id="serialNo"
@@ -777,9 +777,9 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                     width="15%"
                                 >
-                                    <Label text="Current Distributor No" />
+                                    <Label text="Current Distributor No:" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="currentDistributorNo"
@@ -788,9 +788,9 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="New Distributor No" />
+                                    <Label text="New Distributor No:" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="newDistributorNo"
@@ -799,27 +799,20 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                     width="15%"
                                 >
-                                    <Label text="Current End User" />
+                                    <Label text="Current End User:" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/EndUserID}"
                                         id="currentEndUser"
                                         width="100%"
                                     />
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 2 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="Start"
-                            >
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                     width="15%"
                                 >
-                                    <Label text="New End User Number" />
+                                    <Label text="New End User Number:" design="Bold"/>
                                     <HBox>
                                         <ComboBox
                                             id="newEndUserDropdown"
@@ -836,26 +829,33 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
                                 >
-                                    <Label text="Date of Move" />
+                                    <Label text="Date of Move:" design="Bold" />
                                     <DatePicker
                                         id="dateOfMove"
-                                        width="50%"
+                                        width="100%"
                                     />
                                 </VBox>
                             </HBox>
 
+                            <!-- Row 2 -->
+                            <!-- <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="Start"             //2nd row fix
+                            >
+                                
+                            </HBox> -->
+
                             <!-- Row 3 -->
                             <HBox
                                 class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
+                                justifyContent="Center"
                             >
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="100%"
+                                    width="93%"
                                 >
-                                    <Label text="Comments" />
+                                    <Label text="Comments:" design="Bold"/>
                                     <TextArea
                                         id="comments"
                                         placeholder="Enter Comments"
@@ -877,9 +877,9 @@
                             >
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="10%"
                                 >
-                                    <Label text="Serial No" />
+                                    <Label text="Serial No:" design="Bold"/>
                                     <Text
                                         id="serialNoDisplay"
                                         text="{localJsonModel>/selectedRowFormData/SerialNumber}"
@@ -887,9 +887,9 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="Current Distributor No" />
+                                    <Label text="Current Distributor No:" design="Bold"/>
                                     <Text
                                         id="currentDistributorNoDisplay"
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
@@ -897,94 +897,87 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="New Distributor No" />
+                                    <Label text="New Distributor No:" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="newDistributorNo2"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="Current End User" />
+                                    <Label text="Current End User;" design="Bold"/>
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/EndUserID}"
                                         id="currentEndUser2"
-                                        width="100%"
+                                        width="80%"
                                     />
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 2 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="SpaceBetween"
-                            >
-                                <VBox
+                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="Distributor Name" />
+                                    <Label text="Distributor Name:" design="Bold"/>
                                     <Input
                                         id="distributorName"
                                         placeholder="Enter Distributor Name"
                                         width="80%"
                                     />
                                 </VBox>
-                                <VBox
+                                
+                            </HBox>
+
+                            <!-- Row 2 -->
+                            <HBox
+                                class="sapUiSmallMargin"
+                            >
+                               <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="Distributor Address" />
+                                    <Label text="Distributor Address:" design="Bold" />
                                     <Input
                                         id="distributorAddress"
                                         placeholder="Enter Distributor Address"
-                                        width="80%"
+                                        width="70%"
                                     />
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="20%"
                                 >
-                                    <Label text="Distributor State" />
+                                    <Label text="Distributor State;"  design="Bold"/>
                                     <Input
                                         id="distributorState"
                                         placeholder="Enter Distributor State"
-                                        width="80%"
+                                        width="70%"
                                     />
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="20%"
                                 >
-                                    <Label text="Distributor Country" />
+                                    <Label text="Distributor Country:" design="Bold"/>
                                     <Input
                                         id="distributorCountry"
                                         placeholder="Enter Distributor Country"
-                                        width="80%"
+                                        width="70%"
                                     />
                                 </VBox>
-                            </HBox>
-
-                            <!-- Row 3 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                                justifyContent="Start"
-                            >
                                 <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="20%"
                                 >
-                                    <Label text="New End User Number" />
+                                    <Label text="New End User Number:" design="Bold"/>
                                     <HBox>
                                         <ComboBox
                                             id="newEndUserDropdown2"
                                             placeholder="Select Option"
-                                            width="80%"
+                                            width="70%"
                                             items="{/ZC_MYMACHINESENDUSER}"
                                         >
                                             <core:Item
@@ -994,17 +987,26 @@
                                         </ComboBox>
                                     </HBox>
                                 </VBox>
-                                <VBox
+                                  <VBox
                                     class="sapUiSmallMargin"
-                                    width="30%"
+                                    width="15%"
                                 >
-                                    <Label text="Date of Move" />
+                                    <Label text="Date of Move:" design="Bold"/>
                                     <DatePicker
                                         id="dateOfMovePicker"
-                                        width="80%"
+                                        width="70%"
                                     />
                                 </VBox>
                             </HBox>
+
+                            <!-- Row 3 -->
+                            <!-- <HBox
+                                class="sapUiSmallMargin"
+                                justifyContent="Start"
+                            >
+                                
+                              
+                            </HBox> -->
 
                             <!-- Row 4 -->
                             <HBox
@@ -1015,7 +1017,7 @@
                                     class="sapUiSmallMargin"
                                     width="100%"
                                 >
-                                    <Label text="Comments" />
+                                    <Label text="Comments:" design="Bold"/>
                                     <TextArea
                                         id="commentsInput"
                                         placeholder="Enter Comments"
