@@ -9,22 +9,35 @@
 >
     <Dialog
         id="idMymachineMovement"
-        title="{i18n>MACHINE_MOVEMENT}"
         class="sapUiContentPadding"
         stretch="true"
     >
+        <customHeader>
+            <Toolbar>
+                <Title text="{i18n>MACHINE_MOVEMENT}" />
+
+                <ToolbarSpacer />
+                <Label
+                    text="Request Type:"
+                    design="Bold"
+                    
+                />
+                <Text
+                    text="{= ${localJsonModel>/isBulk} ? 'Bulk' : 'Single' }"
+                    class="sapUiSmallMarginEnd"
+                />
+                <Label
+                    text="Movement Type:"
+                    design="Bold"
+                    
+                />
+                <Text
+                    text="{= ${localJsonModel>/isMove} ? 'Move' : (${localJsonModel>/isTransfer} ? 'Transfer' : '' )}"
+                    class="sapUiSmallMarginEnd"
+                />
+            </Toolbar>
+        </customHeader>
         <content>
-            <!-- <Wizard
-                id="idBlkRbtClmWiz"
-                showNextButton="false"
-                class="sapUiSmallMarginLeft sapUiSmallMarginRight wizardCls"
-            >
-                <WizardStep
-                    id="idmachinemove"
-                    icon="sap-icon://download"
-                    title="{i18n>machine_requirement}"
-                    validated="true"
-                > -->
             <Wizard
                 id="idNodeWizard"
                 class="sapUiSmallMarginLeft sapUiSmallMarginRight wizardCls"
@@ -129,7 +142,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column minScreenWidth="Tablet">
+                                <!-- <Column minScreenWidth="Tablet">
                                     <Text text="{i18n>columnMachineType}" />
                                     <customData>
                                         <core:CustomData
@@ -137,7 +150,7 @@
                                             value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
                                         />
                                     </customData>
-                                </Column>
+                                </Column> -->
                                 <Column
                                     width="7rem"
                                     minScreenWidth="Tablet"
@@ -147,7 +160,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
+                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '3', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
                                         />
                                     </customData>
                                 </Column>
@@ -162,7 +175,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
+                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '4', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
                                         />
                                     </customData>
                                 </Column>
@@ -175,7 +188,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
+                                            value="{'columnKey': 'EndUserID', 'columnIndex': '5', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
                                         />
                                     </customData>
                                 </Column>
@@ -187,7 +200,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationID', 'columnIndex': '7', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                                            value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
                                         />
                                     </customData>
                                 </Column>
@@ -199,7 +212,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '8', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
                                         />
                                     </customData>
                                 </Column>
@@ -211,7 +224,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationCity', 'columnIndex': '9', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                                            value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
                                         />
                                     </customData>
                                 </Column>
@@ -224,7 +237,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '10', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
                                         />
                                     </customData>
                                 </Column>
@@ -237,11 +250,11 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '11', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
                                         />
                                     </customData>
                                 </Column>
-                                <Column
+                                <!-- <Column
                                     width="6rem"
                                     minScreenWidth="XXLarge"
                                     demandPopin="true"
@@ -270,65 +283,7 @@
                                             value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
                                         />
                                     </customData>
-                                </Column>
-                                <Column
-                                    width="5rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                >
-                                    <Text text="{i18n>columnUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'UserFee', 'columnIndex': '14', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text text="{i18n>columnStandardUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '15', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text
-                                        text="{i18n>columnDeviatedAmount}"
-                                        tooltip="{i18n>tooltipIfApplicable}"
-                                    />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '16', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text text="{i18n>columnCurrentUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '17', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
+                                </Column> -->
                             </columns>
                             <items>
                                 <ColumnListItem>
@@ -339,7 +294,7 @@
                                         />
                                         <Text text="{EquipmentDescription}" />
 
-                                        <Text text="{MachineType}" />
+                                        <!-- <Text text="{MachineType}" /> -->
 
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
@@ -360,7 +315,7 @@
 
                                         <Text text="{SalesOrder}" />
 
-                                        <Text
+                                        <!-- <Text
                                             text="{
                          path: 'VerificationDate',
                                 type: 'sap.ui.model.type.Date',
@@ -378,29 +333,7 @@
                                         pattern: 'yyyy/MM/dd',UTC:true
                                         }
                         }"
-                                        />
-                                        <Text text="{UserFee}" />
-                                        <Text
-                                            text="{
-                                parts: ['StandardUserFee','Currency'],
-                                type: 'sap.ui.model.type.Currency'
-                              
-                            }"
-                                        />
-                                        <Text
-                                            text="{
-                            parts: ['DeviatedAmount','Currency'],
-                            type: 'sap.ui.model.type.Currency'
-                            
-                        }"
-                                        />
-                                        <Text
-                                            text="{
-                            parts: ['CurrentUserFee','Currency'],
-                            type: 'sap.ui.model.type.Currency'
-                            
-                        }"
-                                        />
+                                        /> -->
                                     </cells>
                                 </ColumnListItem>
                             </items>
@@ -436,7 +369,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column minScreenWidth="Tablet">
+                                <!-- <Column minScreenWidth="Tablet">
                                     <Text text="{i18n>columnMachineType}" />
                                     <customData>
                                         <core:CustomData
@@ -444,7 +377,7 @@
                                             value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
                                         />
                                     </customData>
-                                </Column>
+                                </Column> -->
                                 <Column
                                     width="7rem"
                                     minScreenWidth="Tablet"
@@ -454,7 +387,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '4', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
+                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '3', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
                                         />
                                     </customData>
                                 </Column>
@@ -469,7 +402,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '5', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
+                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '4', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
                                         />
                                     </customData>
                                 </Column>
@@ -482,7 +415,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
+                                            value="{'columnKey': 'EndUserID', 'columnIndex': '5', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
                                         />
                                     </customData>
                                 </Column>
@@ -494,7 +427,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationID', 'columnIndex': '7', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                                            value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
                                         />
                                     </customData>
                                 </Column>
@@ -506,7 +439,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '8', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
                                         />
                                     </customData>
                                 </Column>
@@ -518,7 +451,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationCity', 'columnIndex': '9', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                                            value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
                                         />
                                     </customData>
                                 </Column>
@@ -531,7 +464,7 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '10', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
                                         />
                                     </customData>
                                 </Column>
@@ -544,11 +477,12 @@
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
-                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '11', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
                                         />
                                     </customData>
                                 </Column>
-                                <Column
+
+                                <!-- <Column
                                     width="6rem"
                                     minScreenWidth="XXLarge"
                                     demandPopin="true"
@@ -577,65 +511,7 @@
                                             value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
                                         />
                                     </customData>
-                                </Column>
-                                <Column
-                                    width="5rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                >
-                                    <Text text="{i18n>columnUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'UserFee', 'columnIndex': '14', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text text="{i18n>columnStandardUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '15', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text
-                                        text="{i18n>columnDeviatedAmount}"
-                                        tooltip="{i18n>tooltipIfApplicable}"
-                                    />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '16', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
-                                        />
-                                    </customData>
-                                </Column>
-                                <Column
-                                    width="7rem"
-                                    minScreenWidth="1600px"
-                                    demandPopin="true"
-                                    hAlign="End"
-                                >
-                                    <Text text="{i18n>columnCurrentUserFee}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '17', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
-                                        />
-                                    </customData>
-                                </Column>
+                                </Column> -->
                             </columns>
                             <items>
                                 <ColumnListItem>
@@ -651,7 +527,7 @@
                                         />
                                         <Text text="{EquipmentDescription}" />
 
-                                        <Text text="{MachineType}" />
+                                        <!-- <Text text="{MachineType}" /> -->
 
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
@@ -666,7 +542,6 @@
                                         <Input
                                             value="{LocationID}"
                                             editable="false"
-                                            valueLiveUpdate="true"
                                         />
 
                                         <!-- <Text text="{LocationStreet}" /> -->
@@ -692,7 +567,7 @@
 
                                         <Text text="{SalesOrder}" />
 
-                                        <Text
+                                        <!-- <Text
                                             text="{
                          path: 'VerificationDate',
                                 type: 'sap.ui.model.type.Date',
@@ -710,29 +585,7 @@
                                         pattern: 'yyyy/MM/dd',UTC:true
                                         }
                         }"
-                                        />
-                                        <Text text="{UserFee}" />
-                                        <Text
-                                            text="{
-                                parts: ['StandardUserFee','Currency'],
-                                type: 'sap.ui.model.type.Currency'
-                              
-                            }"
-                                        />
-                                        <Text
-                                            text="{
-                            parts: ['DeviatedAmount','Currency'],
-                            type: 'sap.ui.model.type.Currency'
-                            
-                        }"
-                                        />
-                                        <Text
-                                            text="{
-                            parts: ['CurrentUserFee','Currency'],
-                            type: 'sap.ui.model.type.Currency'
-                            
-                        }"
-                                        />
+                                        /> -->
                                     </cells>
                                 </ColumnListItem>
                             </items>
@@ -768,7 +621,10 @@
                                     class="sapUiSmallMargin"
                                     width="10%"
                                 >
-                                    <Label text="Serial No:" design="Bold"/>
+                                    <Label
+                                        text="Serial No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/SerialNumber}"
                                         id="serialNo"
@@ -777,9 +633,12 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                     width="15%"
+                                    width="15%"
                                 >
-                                    <Label text="Current Distributor No:" design="Bold"/>
+                                    <Label
+                                        text="Current Distributor No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="currentDistributorNo"
@@ -790,7 +649,10 @@
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="New Distributor No:" design="Bold"/>
+                                    <Label
+                                        text="New Distributor No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="newDistributorNo"
@@ -799,9 +661,12 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                     width="15%"
+                                    width="15%"
                                 >
-                                    <Label text="Current End User:" design="Bold"/>
+                                    <Label
+                                        text="Current End User:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/EndUserID}"
                                         id="currentEndUser"
@@ -810,9 +675,12 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                     width="15%"
+                                    width="15%"
                                 >
-                                    <Label text="New End User Number:" design="Bold"/>
+                                    <Label
+                                        text="New End User Number:"
+                                        design="Bold"
+                                    />
                                     <HBox>
                                         <ComboBox
                                             id="newEndUserDropdown"
@@ -827,10 +695,11 @@
                                         </ComboBox>
                                     </HBox>
                                 </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                >
-                                    <Label text="Date of Move:" design="Bold" />
+                                <VBox class="sapUiSmallMargin">
+                                    <Label
+                                        text="Date of Move:"
+                                        design="Bold"
+                                    />
                                     <DatePicker
                                         id="dateOfMove"
                                         width="100%"
@@ -855,7 +724,10 @@
                                     class="sapUiSmallMargin"
                                     width="93%"
                                 >
-                                    <Label text="Comments:" design="Bold"/>
+                                    <Label
+                                        text="Comments:"
+                                        design="Bold"
+                                    />
                                     <TextArea
                                         id="comments"
                                         placeholder="Enter Comments"
@@ -879,7 +751,10 @@
                                     class="sapUiSmallMargin"
                                     width="10%"
                                 >
-                                    <Label text="Serial No:" design="Bold"/>
+                                    <Label
+                                        text="Serial No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         id="serialNoDisplay"
                                         text="{localJsonModel>/selectedRowFormData/SerialNumber}"
@@ -889,7 +764,10 @@
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="Current Distributor No:" design="Bold"/>
+                                    <Label
+                                        text="Current Distributor No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         id="currentDistributorNoDisplay"
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
@@ -899,7 +777,10 @@
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="New Distributor No:" design="Bold"/>
+                                    <Label
+                                        text="New Distributor No:"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                         id="newDistributorNo2"
@@ -910,36 +791,42 @@
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="Current End User;" design="Bold"/>
+                                    <Label
+                                        text="Current End User;"
+                                        design="Bold"
+                                    />
                                     <Text
                                         text="{localJsonModel>/selectedRowFormData/EndUserID}"
                                         id="currentEndUser2"
                                         width="80%"
                                     />
                                 </VBox>
-                                 <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="Distributor Name:" design="Bold"/>
+                                    <Label
+                                        text="Distributor Name:"
+                                        design="Bold"
+                                    />
                                     <Input
                                         id="distributorName"
                                         placeholder="Enter Distributor Name"
                                         width="80%"
                                     />
                                 </VBox>
-                                
                             </HBox>
 
                             <!-- Row 2 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                            >
-                               <VBox
+                            <HBox class="sapUiSmallMargin">
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="Distributor Address:" design="Bold" />
+                                    <Label
+                                        text="Distributor Address:"
+                                        design="Bold"
+                                    />
                                     <Input
                                         id="distributorAddress"
                                         placeholder="Enter Distributor Address"
@@ -950,7 +837,10 @@
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
-                                    <Label text="Distributor State;"  design="Bold"/>
+                                    <Label
+                                        text="Distributor State;"
+                                        design="Bold"
+                                    />
                                     <Input
                                         id="distributorState"
                                         placeholder="Enter Distributor State"
@@ -961,7 +851,10 @@
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
-                                    <Label text="Distributor Country:" design="Bold"/>
+                                    <Label
+                                        text="Distributor Country:"
+                                        design="Bold"
+                                    />
                                     <Input
                                         id="distributorCountry"
                                         placeholder="Enter Distributor Country"
@@ -972,7 +865,10 @@
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
-                                    <Label text="New End User Number:" design="Bold"/>
+                                    <Label
+                                        text="New End User Number:"
+                                        design="Bold"
+                                    />
                                     <HBox>
                                         <ComboBox
                                             id="newEndUserDropdown2"
@@ -987,11 +883,14 @@
                                         </ComboBox>
                                     </HBox>
                                 </VBox>
-                                  <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="15%"
                                 >
-                                    <Label text="Date of Move:" design="Bold"/>
+                                    <Label
+                                        text="Date of Move:"
+                                        design="Bold"
+                                    />
                                     <DatePicker
                                         id="dateOfMovePicker"
                                         width="70%"
@@ -1017,7 +916,10 @@
                                     class="sapUiSmallMargin"
                                     width="100%"
                                 >
-                                    <Label text="Comments:" design="Bold"/>
+                                    <Label
+                                        text="Comments:"
+                                        design="Bold"
+                                    />
                                     <TextArea
                                         id="commentsInput"
                                         placeholder="Enter Comments"

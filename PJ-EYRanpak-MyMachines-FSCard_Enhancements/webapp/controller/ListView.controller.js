@@ -667,12 +667,12 @@ sap.ui.define([
                                 } else {
                                     this.resetMachineTable();
                                 }
-                            }else{
+                            } else {
                                 if (switchState) {
                                     this.byId("machineMoveSwitch").setState(false);
                                     this.byId("machineTransferSwitch").setState(true);
-                                   
-                                }else{
+
+                                } else {
                                     this.byId("machineMoveSwitch").setState(true);
                                     this.byId("machineTransferSwitch").setState(false);
                                 }
@@ -744,16 +744,17 @@ sap.ui.define([
                                     this.resetMachineTable();
                                 }
                             }
-                            else{
+                            else {
                                 if (switchTransfer) {
                                     this.byId("machineMoveSwitch").setState(true);
                                     this.byId("machineTransferSwitch").setState(false);
-                                }else{
+                                } else {
                                     this.byId("machineMoveSwitch").setState(false);
                                     this.byId("machineTransferSwitch").setState(true);
-                                   
+
                                 }
-                            }                        }
+                            }
+                        }
                     });
                 } else {
                     localJsonModel.setProperty("/isClickedRow", false);
@@ -780,11 +781,46 @@ sap.ui.define([
                 }
 
             },
+
+            // onFieldChange: function(oEvent) {
+            //     // Get the changed field
+            //     var oInput = oEvent.getSource();
+            //     var sValue = oInput.getValue();
+             
+            //     // Get the binding context of the row
+            //     var oContext = oInput.getBindingContext();
+             
+            //     // Update only the specific property
+            //     var sPropertyPath = oInput.getBinding("value").getPath();
+            //     oContext.getModel().setProperty(oContext.getPath() + "/" + sPropertyPath, sValue);
+            //  },
+             
             onNextCLick: function (oEvent) {
-                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                //     oMachineBulkTable = this.byId("MyMachineTableBulk"),
+                //     oSelectedItems = oMachineBulkTable.getSelectedItems(),
+                //     isMove = localJsonModel.getProperty("/isMove"),
+                //     isTransfer = localJsonModel.getProperty("/isTransfer"),
+                //     isBulk = localJsonModel.getProperty("/isBulk"),
+                //     selectedData = [];
+                // oSelectedItems?.map(item=>{
+                //     let selectedItem = item.getBindingContext().getObject();
+                //     selectedData.push(selectedItem);
+                // })
+                
+                // let oPayload = {
+                //     "requestType" : isMove == true ? "Move" : "Transfer",
+                //      "singleOrBulk" : isBulk == true ? "BULK" : "SINGLE",
+                //      "selectedItems" : selectedData
+                // }
+                // console.log(oPayload);
+                // localJsonModel.setProperty("/machineBulkSubmitPayload", oPayload);
 
                 localJsonModel.setProperty("/switchNextBtnEnable", true);
                 (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
+                // this.onMultiSelectTableRowData(oEvent);
+                this.createPayload();
+
             },
 
             // fnLoadEndUserLookup: function (customerId) {
@@ -834,6 +870,38 @@ sap.ui.define([
                 }
                 (this.oNodeWizard).setCurrentStep(this.oFillingForm);
                 localJsonModel.setProperty("/isStepSubmitEnabled", true);
+
+                //Single Payload
+                let oTable = this.byId("mymachinetabledata"); 
+                let oSelectedItems = oTable.getSelectedItems();
+                let isTransfer = localJsonModel.getProperty("/isTransfer");
+                let requestType = isTransfer ? "Transfer" : "Move";
+                let singleOrBulk = oSelectedItems.length > 1 ? "BULK" : "SINGLE";
+                let selectedItems = [];
+                oSelectedItems.forEach((oItem) => {
+                    let cells = oItem.getCells();
+                    let itemData = {
+                        CustomerID: cells[0].getText(),
+                        EquipmentDescription: cells[1].getText(),
+                        SerialNumber: cells[2].getText(),
+                        LegacySerialNumber: cells[3].getText(),
+                        EndUserID: cells[4].getText(),
+                        LocationID: cells[5].getText(),
+                        LocationStreet: cells[6].getText(),
+                        LocationCity: cells[7].getText(),
+                        LocationZipPostalCode: cells[8].getText(),
+                        // otherValue: oItem.getBindingContext().getObject()
+                    };
+                    selectedItems.push(itemData);
+                });
+                let payload = {
+                    requestType: requestType,
+                    singleOrBulk: singleOrBulk,
+                    selectedItems: selectedItems,
+                };
+                console.log("Payload: ", payload);
+                localJsonModel.setProperty("/generatedPayload", payload);
+                
             },
             onMultiSelectTableRowData: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
@@ -842,8 +910,48 @@ sap.ui.define([
                     localJsonModel.setProperty("/isClickedRow", true);
 
                 }
+                localJsonModel.setProperty("/isStepSubmitEnabled", true);
                 this.fnSetMachineTableBulkEditability(oEvent);
 
+
+
+            },
+            // OnSubmitPayload: function(){
+            //     let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+            //     var oPayload = localJsonModel.getProperty("/generatedPayload");
+            //     console.log("Retrieved Payload:", oPayload);
+            // },
+            createPayload: function () {
+                let oTable = this.byId("MyMachineTableBulk"); 
+                let oSelectedItems = oTable.getSelectedItems();
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                let isTransfer = localJsonModel.getProperty("/isTransfer");
+                let requestType = isTransfer ? "Transfer" : "Move";
+                let singleOrBulk = oSelectedItems.length > 1 ? "BULK" : "SINGLE";
+                let selectedItems = [];
+                oSelectedItems.forEach((oItem) => {
+                    let cells = oItem.getCells();
+                    let itemData = {
+                        CustomerID: cells[0].getValue(),
+                        EquipmentDescription: cells[1].getText(),
+                        SerialNumber: cells[2].getText(),
+                        LegacySerialNumber: cells[3].getText(),
+                        EndUserID: cells[4].getText(),
+                        LocationID: cells[5].getValue(),
+                        LocationStreet: cells[6].getValue(),
+                        LocationCity: cells[7].getValue(),
+                        LocationZipPostalCode: cells[8].getValue(),
+                        // otherValue: oItem.getBindingContext().getObject()
+                    };
+                    selectedItems.push(itemData);
+                });
+                let payload = {
+                    requestType: requestType,
+                    singleOrBulk: singleOrBulk,
+                    selectedItems: selectedItems,
+                };
+                console.log("Payload: ", payload);
+                localJsonModel.setProperty("/generatedPayload", payload);
             },
             resetBulkMachineTable: function () {
                 var oTable = this.byId("MyMachineTableBulk");  // Get the table by ID
@@ -853,10 +961,10 @@ sap.ui.define([
                     oRows?.forEach(function (oItem) {
                         oItem?.setSelected(false);
                         const oInput1 = oItem.getCells()[0];
-                        const oInput2 = oItem.getCells()[6];
-                        const oInput3 = oItem.getCells()[7];
-                        const oInput4 = oItem.getCells()[8];
-                        const oInput5 = oItem.getCells()[9];
+                        const oInput2 = oItem.getCells()[5];
+                        const oInput3 = oItem.getCells()[6];
+                        const oInput4 = oItem.getCells()[7];
+                        const oInput5 = oItem.getCells()[8];    
 
                         oInput1.setEditable(false); // Set editable
                         oInput2.setEditable(false);
@@ -876,10 +984,10 @@ sap.ui.define([
 
                 oTable.getItems().forEach((oItem) => {
                     const oInput1 = oItem.getCells()[0];
-                    const oInput2 = oItem.getCells()[6];
-                    const oInput3 = oItem.getCells()[7];
-                    const oInput4 = oItem.getCells()[8];
-                    const oInput5 = oItem.getCells()[9];
+                    const oInput2 = oItem.getCells()[5];
+                    const oInput3 = oItem.getCells()[6];
+                    const oInput4 = oItem.getCells()[7];
+                    const oInput5 = oItem.getCells()[8];
 
                     oInput1.setEditable(false); // Set editable
                     oInput2.setEditable(false);
@@ -890,10 +998,10 @@ sap.ui.define([
 
                 oSelectedItems.forEach((oItem) => {
                     const oInput1 = oItem.getCells()[0];
-                    const oInput2 = oItem.getCells()[6];
-                    const oInput3 = oItem.getCells()[7];
-                    const oInput4 = oItem.getCells()[8];
-                    const oInput5 = oItem.getCells()[9];
+                    const oInput2 = oItem.getCells()[5];
+                    const oInput3 = oItem.getCells()[6];
+                    const oInput4 = oItem.getCells()[7];
+                    const oInput5 = oItem.getCells()[8];
                     if (isTransfer) {
                         oInput1.setEditable(true); // Set editable
                     }
