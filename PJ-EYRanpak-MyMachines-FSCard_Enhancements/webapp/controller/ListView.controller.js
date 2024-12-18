@@ -56,8 +56,10 @@ sap.ui.define([
                 }
                 oFiltrBar.fireSearch();
             },
+            
 
             onBeforeRebindTbl: function (oEvent) {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 var oFiltrBar = this.getView().byId("idMyMachinesFB");
                 var oBindingParam = oEvent.getParameter("bindingParams");
                 var oSlctQuery = oBindingParam.parameters.select
@@ -88,8 +90,25 @@ sap.ui.define([
                     this.byId("inputNewSerialNumber").setTokens([new Token({ key: sHash, text: sHash })]);
                 }
                 //HASH Check
+                localJsonModel.setProperty("/filterArr",oBindingParam.filters);
             },
-
+            onFilteredReqMovement: function (oTable) {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var FilterTabMyMachine = localJsonModel.getProperty("/filterArr");
+                // var oTable = this.byId("mymachinetabledata");
+                var oBinding = oTable.getBinding("items");
+                let aFilters = FilterTabMyMachine.map(group => {
+                    return new sap.ui.model.Filter({
+                        filters: group.aFilters.map(filter => {
+                            return new sap.ui.model.Filter(filter.sPath, filter.sOperator, filter.oValue1);
+                        }),
+                        and: group._bMultiFilter 
+                    });
+                });
+                if (oBinding) {
+                    oBinding.filter(aFilters);
+                }
+            },
             formFiltersForTable: function (oBindingParam, oFiltrBar, oSelctdFiltr) {
                 var oFiltrKey = oSelctdFiltr.getName();
                 var oFiltrControl = oFiltrBar.getControlByKey(oFiltrKey);
@@ -120,7 +139,7 @@ sap.ui.define([
                     default:
                         break;
                 }
-                oBindingParam.filters.push(oFiltrToBeApplied);
+                oBindingParam.filters.push(oFiltrToBeApplied);     
             },
 
             formMultiFiltrMdl: function (oFiltrVal, oFiltrPath, isToken) {
@@ -398,12 +417,16 @@ sap.ui.define([
                         // that.resetBlkClmWiz();
                         // (that.oBusyDialog).close();
                         // that.oNodeWizard.removeStep(that.oMoveTWizard);
+                        let oTable = that.byId("mymachinetabledata");
+                        that.onFilteredReqMovement(oTable);
                     });
                 } else {
                     this.byId("idMymachineMovement").open();
-                    var oMyRebatesPg = oView.byId("idMyRebatesPg");
-                    var oMyRebatesTbl = oView.byId("idMyRebatesTbl");
-                    var oSlctdItmList = oMyRebatesTbl.getTable().getSelectedItems();
+                    let oTable = that.byId("mymachinetabledata");
+                    that.onFilteredReqMovement(oTable);
+                    var oMyRebatesPg = oView?.byId("idMyRebatesPg");
+                    var oMyRebatesTbl = oView?.byId("idMyRebatesTbl");
+                    var oSlctdItmList = oMyRebatesTbl?.getTable()?.getSelectedItems();
                     this.onTblMutliDSlct(oMyRebatesPg, oSlctdItmList);
                     this.resetBlkClmWiz();
                     (this.oBusyDialog).close();
@@ -424,7 +447,13 @@ sap.ui.define([
                 var isClickedRow = localJsonModel.getProperty("/isClickedRow");
                 var isDwnldTemp = localJsonModel.getProperty("/isDwnldTemp");
                 var that = this;
-
+                let oTable;
+                if(bState){
+                    oTable = that.byId("MyMachineTableBulk");
+                }else{
+                    oTable = that.byId("mymachinetabledata");
+                }
+                this.onFilteredReqMovement(oTable);
                 function helperSingleBulk() {
                     localJsonModel.setProperty("/isStepSubmitEnabled", false);
                     if (bState) {
@@ -706,7 +735,6 @@ sap.ui.define([
                         this.resetMachineTable();
                     }
                 }
-
             },
             onSwitchTransfer: function (oEvent) {
                 let switchTransfer = oEvent.getSource().getState();
@@ -796,7 +824,8 @@ sap.ui.define([
             //  },
              
             onNextCLick: function (oEvent) {
-                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    isBulk = localJsonModel.getProperty("/isBulk")
                 //     oMachineBulkTable = this.byId("MyMachineTableBulk"),
                 //     oSelectedItems = oMachineBulkTable.getSelectedItems(),
                 //     isMove = localJsonModel.getProperty("/isMove"),
@@ -819,8 +848,12 @@ sap.ui.define([
                 localJsonModel.setProperty("/switchNextBtnEnable", true);
                 (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
                 // this.onMultiSelectTableRowData(oEvent);
-                this.createPayload();
-
+                if(isBulk){
+                    this.createPayload();
+                }else{
+                    this.createPayloadSingleSelect();
+                }
+                
             },
 
             // fnLoadEndUserLookup: function (customerId) {
@@ -869,38 +902,7 @@ sap.ui.define([
                     localJsonModel.setProperty("/switchNextBtnEnable", false);
                 }
                 (this.oNodeWizard).setCurrentStep(this.oFillingForm);
-                localJsonModel.setProperty("/isStepSubmitEnabled", true);
-
-                //Single Payload
-                let oTable = this.byId("mymachinetabledata"); 
-                let oSelectedItems = oTable.getSelectedItems();
-                let isTransfer = localJsonModel.getProperty("/isTransfer");
-                let requestType = isTransfer ? "Transfer" : "Move";
-                let singleOrBulk = oSelectedItems.length > 1 ? "BULK" : "SINGLE";
-                let selectedItems = [];
-                oSelectedItems.forEach((oItem) => {
-                    let cells = oItem.getCells();
-                    let itemData = {
-                        CustomerID: cells[0].getText(),
-                        EquipmentDescription: cells[1].getText(),
-                        SerialNumber: cells[2].getText(),
-                        LegacySerialNumber: cells[3].getText(),
-                        EndUserID: cells[4].getText(),
-                        LocationID: cells[5].getText(),
-                        LocationStreet: cells[6].getText(),
-                        LocationCity: cells[7].getText(),
-                        LocationZipPostalCode: cells[8].getText(),
-                        // otherValue: oItem.getBindingContext().getObject()
-                    };
-                    selectedItems.push(itemData);
-                });
-                let payload = {
-                    requestType: requestType,
-                    singleOrBulk: singleOrBulk,
-                    selectedItems: selectedItems,
-                };
-                console.log("Payload: ", payload);
-                localJsonModel.setProperty("/generatedPayload", payload);
+                localJsonModel.setProperty("/isStepSubmitEnabled", true);     
                 
             },
             onMultiSelectTableRowData: function (oEvent) {
@@ -953,6 +955,26 @@ sap.ui.define([
                 console.log("Payload: ", payload);
                 localJsonModel.setProperty("/generatedPayload", payload);
             },
+
+            createPayloadSingleSelect: function(){
+                let oTable = this.byId("mymachinetabledata"); 
+                let oSelectedItem = oTable.getSelectedItem();
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                let isTransfer = localJsonModel.getProperty("/isTransfer");
+                let requestType = isTransfer ? "Transfer" : "Move";
+                let singleOrBulk = "SINGLE";
+                let itemData =  oSelectedItem.getBindingContext().getObject();
+                let selectedItem = [];
+                selectedItem.push(itemData);
+                let payload = {
+                    requestType: requestType,
+                    singleOrBulk: singleOrBulk,
+                    selectedItems: selectedItem
+                };
+                console.log("Payload: ", payload);
+                localJsonModel.setProperty("/generatedPayload", payload);
+            },
+
             resetBulkMachineTable: function () {
                 var oTable = this.byId("MyMachineTableBulk");  // Get the table by ID
                 if (oTable) {
