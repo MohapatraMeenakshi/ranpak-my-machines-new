@@ -70,12 +70,12 @@ sap.ui.define([
                 for (var i = 0; i < oSelctdFiltrs.length; i++) {
                     this.formFiltersForTable(oBindingParam, oFiltrBar, oSelctdFiltrs[i]);
                 }
-
+                localJsonModel.setProperty("/filterArr",oBindingParam.filters);
                 //HASH Check
                 const oHashChanger = new sap.ui.core.routing.HashChanger();
                 let sHash = oHashChanger.getHash();
                 if (sHash) {
-                    sHash = sHash.split("SearchString=")[1];
+                    sHash = sHash?.split("SearchString=")[1];
 
                     if (!sHash) {
                         return;
@@ -89,15 +89,15 @@ sap.ui.define([
 
                     this.byId("inputNewSerialNumber").setTokens([new Token({ key: sHash, text: sHash })]);
                 }
-                //HASH Check
-                localJsonModel.setProperty("/filterArr",oBindingParam.filters);
+                //HASH Check End
+                // localJsonModel.setProperty("/filterArr",oBindingParam.filters);
             },
             onFilteredReqMovement: function (oTable) {
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 var FilterTabMyMachine = localJsonModel.getProperty("/filterArr");
                 // var oTable = this.byId("mymachinetabledata");
                 var oBinding = oTable.getBinding("items");
-                let aFilters = FilterTabMyMachine.map(group => {
+                let aFilters = FilterTabMyMachine?.map(group => {
                     return new sap.ui.model.Filter({
                         filters: group.aFilters.map(filter => {
                             return new sap.ui.model.Filter(filter.sPath, filter.sOperator, filter.oValue1);
@@ -424,10 +424,10 @@ sap.ui.define([
                     this.byId("idMymachineMovement").open();
                     let oTable = that.byId("mymachinetabledata");
                     that.onFilteredReqMovement(oTable);
-                    var oMyRebatesPg = oView?.byId("idMyRebatesPg");
-                    var oMyRebatesTbl = oView?.byId("idMyRebatesTbl");
-                    var oSlctdItmList = oMyRebatesTbl?.getTable()?.getSelectedItems();
-                    this.onTblMutliDSlct(oMyRebatesPg, oSlctdItmList);
+                    // var oMyRebatesPg = oView?.byId("idMyRebatesPg");
+                    // var oMyRebatesTbl = oView?.byId("idMyRebatesTbl");
+                    // var oSlctdItmList = oMyRebatesTbl?.getTable()?.getSelectedItems();
+                    // this.onTblMutliDSlct(oMyRebatesPg, oSlctdItmList);
                     this.resetBlkClmWiz();
                     (this.oBusyDialog).close();
                 }
