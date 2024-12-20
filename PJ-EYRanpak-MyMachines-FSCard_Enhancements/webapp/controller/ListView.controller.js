@@ -436,6 +436,43 @@ sap.ui.define([
 
 
             },
+            onOpeningMV:function(){
+                var oView=this.getView();
+                var that=this;
+                if(!this.byId("idMymachineVerification")){
+                    Fragment.load({
+                        id:oView.getId(),
+                        name:"ranpak.wz.machinelist.fragment.machineVerification",
+                        controller:this
+                    }).then(function(oDialog){
+                        oView.addDependent(oDialog);
+                        oDialog.open();
+                        let oTable = that.byId("Vermachinetabledata");
+                        that.onFilteredReqMovement(oTable);
+                    });
+                }else{
+                    this.byId("idMymachineVerification").open();
+                    let oTable=that.byId("Vermachinetabledata");
+                    that.onFilteredReqMovement(oTable);                 
+                }
+            },
+            onVerifyTableRowData: function(oEvent){
+                let localJsonModel=this.getOwnerComponent().getModel("localJsonModel"),
+                selectedDataVerify=oEvent.getSource().getSelectedContextPaths(),
+                machineTable=this.byId("Vermachinetabledata")
+                if(machineTable){
+                    let aSelectedRowData=machineTable?.getSelectedItem()?.getBindingContext()?.getObject();
+                    localJsonModel.setProperty("/selectedRow",aSelectedRowData)
+                }
+                if (selectedDataVerify?.length) {
+                    localJsonModel.setProperty("/switchNextBtnEnable", true);
+                    localJsonModel.setProperty("/isClickedRow", true);
+
+                } else {
+                    localJsonModel.setProperty("/switchNextBtnEnable", false);
+                }
+                localJsonModel.setProperty("/isStepSubmitEnabled", true);
+            },
             onSingleBulkSwitchChange: function (oEvent) {
                 var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
                 var bState = oEvent.getParameter("state"); // true for Bulk, false for Single
@@ -582,7 +619,7 @@ sap.ui.define([
                 oBlkUpldTbl.bindRows("oBlkUpldMdl>/rows");
             },
             resetBlkClmWiz: function () {
-                (this.oBlkRbtClmWiz).setCurrentStep(this.idDwnldTmpltWizStp);
+                (this.oBlkRbtClmWiz)?.setCurrentStep(this.idDwnldTmpltWizStp);
                 var oBlkSubmitBtn = this.getView().byId("idBlkSubmitBtn");
                 oBlkSubmitBtn.setEnabled(false);
                 this.resetAttachMdl();
@@ -622,10 +659,24 @@ sap.ui.define([
                     dependentOn: this.getView()
                 });
             },
+            onCancelVerify: function(){
+                MessageBox.warning("Are you sure you want to cancel?", {
+                    actions: ["OK", MessageBox.Action.CLOSE],
+                    emphasizedAction: "OK",
+                    onClose: (sAction) => {
+                        if (sAction === "OK") {
+                            // this.resetMyMachine();
+                            this.byId("idMymachineVerification").close();
+                        } else {
+                        }
+                    },
+                    dependentOn: this.getView()
+                });
+            },
 
             resetMyMachine: function () {
                 var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
-                var oTable = this.byId("mymachinetabledata");
+                var oTable = this.byId("Vermachinetabledata");
                 if (oTable) {
                     var oRows = oTable.getItems();
 
@@ -655,7 +706,19 @@ sap.ui.define([
                 (this.oNodeWizard).setCurrentStep(this.oMoveTWizard);
 
             },
+            // resetMyMachine: function () {
+            //     var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+            //     var oTable = this.byId("mymachinetabledata");
+            //     if (oTable) {
+            //         var oRows = oTable.getItems();
 
+            //         oRows.forEach(function (oRow) {
+            //             oRow.setSelected(false);
+            //         });
+
+            //         oTable.invalidate();
+            //     }
+            // },
             onSwitchMove: function (oEvent) {
                 let switchState = oEvent.getSource().getState();
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel")
@@ -855,6 +918,10 @@ sap.ui.define([
                 }
                 
             },
+            onSelectVerified:function(){
+                this.createPayloadVerify();
+                
+            },
 
             // fnLoadEndUserLookup: function (customerId) {
             //     let oEndUser = this.byId("newEndUserDropdown");
@@ -974,7 +1041,21 @@ sap.ui.define([
                 console.log("Payload: ", payload);
                 localJsonModel.setProperty("/generatedPayload", payload);
             },
-
+            createPayloadVerify: function(){
+                let oTable = this.byId("Vermachinetabledata"); 
+                let oSelectedItems = oTable.getSelectedItems();
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                selectedData = [];
+                oSelectedItems?.map(item=>{
+                    let selectedItem = item.getBindingContext().getObject();
+                    selectedData.push(selectedItem);
+                })
+                let payload = {
+                    selectedItems: selectedData
+                };
+                console.log("Payload: ", payload);
+                localJsonModel.setProperty("/generatedPayloadVerify", payload);
+            },
             resetBulkMachineTable: function () {
                 var oTable = this.byId("MyMachineTableBulk");  // Get the table by ID
                 if (oTable) {

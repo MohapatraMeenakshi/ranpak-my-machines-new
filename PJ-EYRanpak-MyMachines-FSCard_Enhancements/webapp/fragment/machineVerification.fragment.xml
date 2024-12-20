@@ -1,0 +1,278 @@
+<core:FragmentDefinition xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:ui="sap.ui.unified"
+    xmlns:table="sap.ui.table"
+    xmlns:layout="sap.ui.layout"
+    xmlns:customData="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+     <Dialog
+        id="idMymachineVerification"
+        class="sapUiContentPadding"
+        stretch="true"
+    >
+    <customHeader>
+            <Toolbar>
+                <Title text="{i18n>MACHINE_VERIFY}" />
+            </Toolbar>
+        </customHeader>
+        <content>
+         <Wizard
+                id="idNodeWizardVerify"
+                class="sapUiSmallMarginLeft sapUiSmallMarginRight wizardCls"
+                showNextButton="false"
+            >
+        <WizardStep
+                    id="VerifyTableData"
+                    title="{i18n>WIZ_VERIFY}"
+                >
+                    <HBox>
+                        <Table
+                            visible="{= ${localJsonModel>/isBulk} === false}"
+                            id="Vermachinetabledata"
+                            growing="true"
+                            mode="MultiSelect"
+                            selectionChange="onVerifyTableRowData"
+                            items="{/ZC_MyMachines}"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="{i18n>columnDistributor}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'CustomerID', 'columnIndex': '1', 'leadingProperty': 'CustomerID', 'sortProperty': 'CustomerID', 'filterProperty': 'CustomerID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column minScreenWidth="Tablet">
+                                    <Text
+                                        text="{i18n>columnMachineDescription}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'EquipmentDescription', 'columnIndex': '2', 'leadingProperty': 'EquipmentDescription', 'sortProperty': 'EquipmentDescription', 'filterProperty': 'EquipmentDescription'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <!-- <Column minScreenWidth="Tablet">
+                                    <Text text="{i18n>columnMachineType}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
+                                        />
+                                    </customData>
+                                </Column> -->
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnNewSerialNumber}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'SerialNumber', 'columnIndex': '3', 'leadingProperty': 'SerialNumber', 'sortProperty': 'SerialNumber', 'filterProperty': 'SerialNumber'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnLegacySerialNumber}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LegacySerialNumber', 'columnIndex': '4', 'leadingProperty': 'LegacySerialNumber', 'sortProperty': 'LegacySerialNumber', 'filterProperty': 'LegacySerialNumber'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="7rem"
+                                    minScreenWidth="Tablet"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnEndUser}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'EndUserID', 'columnIndex': '5', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnLocationName}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnStreet}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnCity}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                                        />
+                                    </customData>
+                                </Column>
+
+                                <Column
+                                    minScreenWidth="Desktop"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnPostalCode}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="5rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text text="{i18n>columnOrder}" />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <!-- <Column
+                                    width="6rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnVerificationDate}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'VerificationDate', 'columnIndex': '12', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"
+                                        />
+                                    </customData>
+                                </Column>
+                                <Column
+                                    width="6rem"
+                                    minScreenWidth="XXLarge"
+                                    demandPopin="true"
+                                >
+                                    <Text
+                                        text="{i18n>columnInstallationDate}"
+                                    />
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
+                                        />
+                                    </customData>
+                                </Column> -->
+                            </columns>
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <ObjectIdentifier
+                                            title="{CustomerDescription}"
+                                            text="{CustomerID}"
+                                        />
+                                        <Text text="{EquipmentDescription}" />
+
+                                        <!-- <Text text="{MachineType}" /> -->
+
+                                        <Text text="{SerialNumber}" />
+                                        <Text text="{LegacySerialNumber}" />
+                                        <ObjectIdentifier
+                                            title="{EndUserID}"
+                                            text="{EndUserDescription}"
+                                        />
+                                        <ObjectIdentifier
+                                            title="{LocationDescription}"
+                                            text="{LocationID}"
+                                        />
+
+                                        <Text text="{LocationStreet}" />
+
+                                        <Text text="{LocationCity}" />
+
+                                        <Text text="{LocationZipPostalCode}" />
+
+                                        <Text text="{SalesOrder}" />
+
+                                        <!-- <Text
+                                            text="{
+                         path: 'VerificationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                                        />
+
+                                        <Text
+                                            text="{
+                         path: 'InstallationDate',
+                                type: 'sap.ui.model.type.Date',
+                                formatOptions: {
+                                        pattern: 'yyyy/MM/dd',UTC:true
+                                        }
+                        }"
+                                        /> -->
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </HBox>
+                    
+                </WizardStep>
+                </Wizard>
+        </content>
+         <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="{i18n>CANCEL}"
+                    press="onCancelVerify"
+                />
+                <Button
+                    id="idSelectNxt"
+                    text="{i18n>SELECT}"
+                    press="onSelectVerified"
+                    type="Emphasized"
+                    class="sapUiSmallMarginBeginEnd"
+                    enabled="{= ${localJsonModel>/isStepSubmitEnabled} === true}"
+                />
+            </Toolbar>
+            </footer>
+    </Dialog>
+
+</core:FragmentDefinition>

@@ -2,7 +2,7 @@
 _schema-version: "3.2"
 ID: ranpak-wz-machinelist
 description: View machine information and user fee details
-version: 0.0.6
+version: 0.0.7
 modules:
 - name: ranpak-wz-machinelist-dest-content
   type: com.sap.application.content

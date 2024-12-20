@@ -30,7 +30,9 @@
                     <ToolbarSpacer />
                     <Button
                         type="Emphasized"
+                        press="onOpeningMV"
                         text="{i18n>MACHINE_VERIFY}"
+                        
                     />
                     <Button
                         type="Emphasized"
