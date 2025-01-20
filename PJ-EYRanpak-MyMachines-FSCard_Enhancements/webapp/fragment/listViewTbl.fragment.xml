@@ -97,7 +97,7 @@
                         />
                     </customData>
                 </Column>
-                <Column
+                <!-- <Column
                     width="7rem"
                     minScreenWidth="Tablet"
                     demandPopin="true"
@@ -109,16 +109,16 @@
                             value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
                         />
                     </customData>
-                </Column>
+                </Column> -->
                 <Column
                     minScreenWidth="Desktop"
                     demandPopin="true"
                 >
-                    <Text text="{i18n>columnLocationName}" />
+                    <Text text="{i18n>columnEndUser}" />
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'LocationID', 'columnIndex': '7', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
+                            value="{'columnKey': 'LocationID', 'columnIndex': '6', 'leadingProperty': 'LocationID', 'sortProperty': 'LocationID', 'filterProperty': 'LocationID'}"
                         />
                     </customData>
                 </Column>
@@ -130,7 +130,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'LocationStreet', 'columnIndex': '8', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
+                            value="{'columnKey': 'LocationStreet', 'columnIndex': '7', 'leadingProperty': 'LocationStreet', 'sortProperty': 'LocationStreet', 'filterProperty': 'LocationStreet'}"
                         />
                     </customData>
                 </Column>
@@ -142,7 +142,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'LocationCity', 'columnIndex': '9', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
+                            value="{'columnKey': 'LocationCity', 'columnIndex': '8', 'leadingProperty': 'LocationCity', 'sortProperty': 'LocationCity', 'filterProperty': 'LocationCity'}"
                         />
                     </customData>
                 </Column>
@@ -155,7 +155,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '10', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
+                            value="{'columnKey': 'LocationZipPostalCode', 'columnIndex': '9', 'leadingProperty': 'LocationZipPostalCode', 'sortProperty': 'LocationZipPostalCode', 'filterProperty': 'LocationZipPostalCode'}"
                         />
                     </customData>
                 </Column>
@@ -168,7 +168,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'SalesOrder', 'columnIndex': '11', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
+                            value="{'columnKey': 'SalesOrder', 'columnIndex': '10', 'leadingProperty': 'SalesOrder', 'sortProperty': 'SalesOrder', 'filterProperty': 'SalesOrder'}"
                         />
                     </customData>
                 </Column>
@@ -181,7 +181,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'VerificationDate', 'columnIndex': '12', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"
+                            value="{'columnKey': 'VerificationDate', 'columnIndex': '11', 'leadingProperty': 'VerificationDate', 'sortProperty': 'VerificationDate', 'filterProperty': 'VerificationDate'}"
                         />
                     </customData>
                 </Column>
@@ -194,7 +194,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
+                            value="{'columnKey': 'InstallationDate', 'columnIndex': '12', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
                         />
                     </customData>
                 </Column>
@@ -207,7 +207,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'UserFee', 'columnIndex': '14', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
+                            value="{'columnKey': 'UserFee', 'columnIndex': '13', 'leadingProperty': 'UserFee', 'sortProperty': 'UserFee', 'filterProperty': 'UserFee'}"
                         />
                     </customData>
                 </Column>
@@ -221,7 +221,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '15', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
+                            value="{'columnKey': 'StandardUserFee', 'columnIndex': '14', 'leadingProperty': 'StandardUserFee', 'sortProperty': 'StandardUserFee', 'filterProperty': 'StandardUserFee'}"
                         />
                     </customData>
                 </Column>
@@ -238,7 +238,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '16', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
+                            value="{'columnKey': 'DeviatedAmount', 'columnIndex': '15', 'leadingProperty': 'DeviatedAmount', 'sortProperty': 'DeviatedAmount', 'filterProperty': 'DeviatedAmount'}"
                         />
                     </customData>
                 </Column>
@@ -252,7 +252,7 @@
                     <customData>
                         <core:CustomData
                             key="p13nData"
-                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '17', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
+                            value="{'columnKey': 'CurrentUserFee', 'columnIndex': '16', 'leadingProperty': 'CurrentUserFee', 'sortProperty': 'CurrentUserFee', 'filterProperty': 'CurrentUserFee'}"
                         />
                     </customData>
                 </Column>
@@ -270,10 +270,10 @@
 
                         <Text text="{SerialNumber}" />
                         <Text text="{LegacySerialNumber}" />
-                        <ObjectIdentifier
+                        <!-- <ObjectIdentifier
                             title="{EndUserID}"
                             text="{EndUserDescription}"
-                        />
+                        /> -->
                         <ObjectIdentifier
                             title="{LocationDescription}"
                             text="{LocationID}"

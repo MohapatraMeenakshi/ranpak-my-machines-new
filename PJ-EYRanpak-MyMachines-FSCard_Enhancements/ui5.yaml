@@ -11,6 +11,8 @@ server:
       backend:
       - path: /Workzone
         destination: RANPACKWZ_CAP
+      - path: /MyMachinesSNOWBA
+        destination: MyMachinesSNOWBA
       ui5:
         path: 
         - /resources

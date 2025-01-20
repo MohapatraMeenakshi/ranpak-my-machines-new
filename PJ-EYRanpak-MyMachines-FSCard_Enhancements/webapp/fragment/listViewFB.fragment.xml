@@ -59,7 +59,7 @@
                     <MultiComboBox
                         showSecondaryValues="true"
                         id="inputMachineDescs"
-                        items="{path : '/ZC_MyMachinesMachines',length : '1000'}"
+                        items="{path : '/ZC_MyMachinesMachines'}"
                     >
                         <items>
                             <core:ListItem
@@ -81,7 +81,7 @@
                     <MultiComboBox
                         id="inputLocations"
                         showSecondaryValues="true"
-                        items="{path : '/ZC_MyMachinesLocations',length : '1000'}"
+                        items="{path : '/ZC_MyMachinesLocations'}"
                     >
                         <items>
                             <core:ListItem
