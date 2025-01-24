@@ -1,6 +1,9 @@
 sap.ui.define([
-	"sap/ui/core/mvc/Controller"
-], function (Controller) {
+	"sap/ui/core/mvc/Controller",
+	"sap/ui/model/json/JSONModel",
+	"sap/m/MessageToast"
+
+], function (Controller,JSONModel,MessageToast) {
 	"use strict";
 	
 	return Controller.extend("ranpak.wz.machinelist.controller.BaseController", {
@@ -30,6 +33,31 @@ sap.ui.define([
 		// 		MessageToast.show("Error in Retrieving User Details");
 		// 	}.bind(this));
 		// }
+		getUserDetails: function () {
+			var oModulePath = this.getAppModulePath();
+			var sUrl = oModulePath + "/user-api/currentUser";
+		
+			var oLoginUserModel = new JSONModel();
+			this.getView().setModel(oLoginUserModel, "loginUserModel");
+		
+			var oSrvModel = new JSONModel();
+			oSrvModel.loadData(sUrl, true, "GET", false, false);
+		
+			oSrvModel.attachRequestCompleted(function (oEvent) {
+				if (oEvent.getParameter("success")) {
+					var oResltDta = oEvent.getSource().getData();
+					// console.log("User Data:", oResltDta); // Debug: Check if data is retrieved
+					oLoginUserModel.setData(oResltDta); // Save data to the model
+				} else {
+					MessageToast.show("Error in Retrieving User Details");
+				}
+			}.bind(this));
+		
+			oSrvModel.attachRequestFailed(function () {
+				MessageToast.show("Error in Retrieving User Details");
+			}.bind(this));
+		}
+		
 
 	});
 });

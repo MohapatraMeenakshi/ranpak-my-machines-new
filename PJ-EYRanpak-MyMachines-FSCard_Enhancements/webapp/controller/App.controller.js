@@ -5,7 +5,7 @@ sap.ui.define([
 
     return BaseController.extend("ranpak.wz.machinelist.controller.App", {
         onInit: function () {
-            // this.getUserDetails();
+            this.getUserDetails();
         }
     });
 });

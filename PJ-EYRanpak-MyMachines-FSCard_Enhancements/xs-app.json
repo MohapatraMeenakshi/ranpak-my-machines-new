@@ -9,8 +9,22 @@
     },
     {
       "source": "^/MyMachinesSNOWBA/(.*)$",
-      "target": "/MyMachinesSNOWBA/$1",
+      "target": "$1",
       "destination": "MyMachinesSNOWBA",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/MyMachinesSNOW/(.*)$",
+      "target": "$1",
+      "destination": "MyMachinesSNOW",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/MyMachinesCPI/(.*)$",
+      "target": "$1",
+      "destination": "MyMachinesCPI",
       "authenticationType": "xsuaa",
       "csrfProtection": false
     },

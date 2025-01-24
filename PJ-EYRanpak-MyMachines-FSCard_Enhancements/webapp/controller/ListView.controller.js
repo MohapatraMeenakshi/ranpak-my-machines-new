@@ -26,8 +26,9 @@ sap.ui.define([
                 this._router.getRoute("ListView").attachPatternMatched(this._handleRouteMatched, this);
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 localJsonModel.setProperty("/isBulk", false);
+                localJsonModel.setProperty("/isTransfer", false);
                 localJsonModel.setProperty("/editableRows", {});
-
+                this.busy = new BusyDialog();
             },
 
             _handleRouteMatched: function (oEvent) {
@@ -437,6 +438,7 @@ sap.ui.define([
 
             },
             onOpeningMV:function(){
+                this.alltestApi();
                 var oView=this.getView();
                 var that=this;
                 if(!this.byId("idMymachineVerification")){
@@ -456,6 +458,28 @@ sap.ui.define([
                     that.onFilteredReqMovement(oTable);                 
                 }
             },
+
+            alltestApi: function(){
+                const payload ={
+                    "serial_number": "10152349",
+                    "last_verification_date": "2025-01-23",
+                    "tag_id": ""
+                  }
+                
+                $.ajax({
+                    url:this.getAppModulePath()+"/MyMachinesCPI/machineverification",
+                    method:"POST",
+                    contentType: "application/json", // Specify content type
+                    data: JSON.stringify(payload),
+                    success: function (response) {
+                        debugger;
+                    },
+                    error: function (error) {
+                        debugger;
+                    }
+                })
+            },
+
             onVerifyTableRowData: function(oEvent){
                 let localJsonModel=this.getOwnerComponent().getModel("localJsonModel"),
                 selectedDataVerify=oEvent.getSource().getSelectedContextPaths(),
@@ -517,8 +541,8 @@ sap.ui.define([
                 }
 
                 if (isClickedRow || isDwnldTemp) {
-                    MessageBox.warning("Are you sure you want to change ?", {
-                        actions: ["OK", MessageBox.Action.CLOSE],
+                    MessageBox.warning("Are you sure you want to change the current request?", {
+                        actions: ["OK", MessageBox.Action.CANCEL],
                         emphasizedAction: "OK",
                         onClose: (sAction) => {
                             if (sAction === "OK") {
@@ -527,7 +551,7 @@ sap.ui.define([
                                 // Additional actions for "OK"
                                 localJsonModel.setProperty("/isClickedRow", false);
                                 localJsonModel.setProperty("/isDwnldTemp", false);
-                            } else if (sAction === MessageBox.Action.CLOSE) {
+                            } else if (sAction === MessageBox.Action.CANCEL) {
                                 // Define logic for "CLOSE" action
                                 oEvent.getSource().setState(!bState);
                                 // Additional actions for "CLOSE"
@@ -583,7 +607,7 @@ sap.ui.define([
                             localJsonModel.setProperty("/isStepSubmitEnabled", true);
                             that.upldTmpltToAttachMdl(oUploadedFile);
                         } else {
-                            MessageBox.error((that.oI18n).getText("UPLOAD_FILE_EMPTY"));
+                            MessageBox.error((that.oI18n)?.getText("UPLOAD_FILE_EMPTY"));
                             (that.oNodeWizard).setCurrentStep(that.oUpldTmpltWizStp);
                             (that.oBusyDialog).close();
                         }
@@ -652,15 +676,16 @@ sap.ui.define([
             oncancel: function () {
                 let that = this;
                 MessageBox.warning("Are you sure you want to cancel?", {
-                    actions: ["OK", MessageBox.Action.CLOSE],
+                    actions: ["OK", MessageBox.Action.CANCEL],
                     emphasizedAction: "OK",
                     onClose: (sAction) => {
                         if (sAction === "OK") {
-                            this.resetMyMachine();
+                            that.resetMyMachine();
                             that.fnResetFieldsSingleScenarioMove();
                             that.fnResetFieldsSingleScenarioTransfer();
                             that.fnResetTableFieldsBulk();
-                            this.byId("idMymachineMovement").close();
+                            that.byId("idMymachineMovement").close();
+                            
                         } else {
                         }
                     },
@@ -669,7 +694,7 @@ sap.ui.define([
             },
             onCancelVerify: function(){
                 MessageBox.warning("Are you sure you want to cancel?", {
-                    actions: ["OK", MessageBox.Action.CLOSE],
+                    actions: ["OK", MessageBox.Action.CANCEL],
                     emphasizedAction: "OK",
                     onClose: (sAction) => {
                         if (sAction === "OK") {
@@ -740,8 +765,8 @@ sap.ui.define([
 
                 if (isClickedRow) {
                     // Show a MessageBox
-                    sap.m.MessageBox.confirm("Are you sure you want to proceed?", {
-                        actions: ["OK", MessageBox.Action.CLOSE],
+                    sap.m.MessageBox.warning("Are you sure you want to proceed?", {
+                        actions: ["OK", MessageBox.Action.CANCEL],
                         emphasizedAction: "OK",
                         onClose: (sAction) => {
                             if (sAction === "OK") {
@@ -824,8 +849,8 @@ sap.ui.define([
 
                 if (isClickedRow) {
                     // Show a MessageBox
-                    sap.m.MessageBox.confirm("Are you sure you want to proceed?", {
-                        actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CLOSE],
+                    sap.m.MessageBox.warning("Are you sure you want to proceed?", {
+                        actions: [sap.m.MessageBox.Action.OK, sap.m.MessageBox.Action.CANCEL],
                         onClose: (sAction) => {
                             if (sAction === sap.m.MessageBox.Action.OK) {
                                 localJsonModel.setProperty("/isClickedRow", false);
@@ -914,7 +939,8 @@ sap.ui.define([
                     // Update only the specific row's cells
                     cells[6]?.setSelectedKey(val); // Set the selected key in column 6
                     cells[7]?.setValue(endUserName); // Set the additionalText in column 7
-
+                    cells[6]?.setValueState("None");
+                    cells[7]?.setValueState("None");
                     // Optional: Update the model for the specific row
                     let rowContext = selectedRow.getBindingContext();
                     if (rowContext) {
@@ -938,16 +964,20 @@ sap.ui.define([
                     },
                     {
                         fieldId: "comments"
-                    },
-                    {
-                        fieldId: "inputTransferEndUserNo"
-                    },
-                    {
-                        fieldId: "transferEndUserName"
                     }
+                    // {
+                    //     fieldId: "inputTransferEndUserNo"
+                    // },
+                    // {
+                    //     fieldId: "transferEndUserName"
+                    // }
                 ]
                 fieldsMappingId?.map(item =>{
+                    if(item?.fieldId == "inputEndUserNo"){
+                        this?.byId(item?.fieldId)?.setSelectedKey(null);
+                    }
                     this?.byId(item?.fieldId)?.setValue(null);
+                    this?.byId(item?.fieldId)?.setValueState("None");
                 });
             },
 
@@ -974,10 +1004,20 @@ sap.ui.define([
                     },
                     {
                         fieldId: "commentsInput"
+                    },
+                    {
+                        fieldId: "inputTransferEndUserNo"
+                    },
+                    {
+                        fieldId: "transferEndUserName"
                     }
                 ]
                 fieldsMappingId?.map(item =>{
+                    if(item?.fieldId == "inputTransferEndUserNo"){
+                        this?.byId(item?.fieldId)?.setSelectedKey(null);
+                    }
                     this?.byId(item?.fieldId)?.setValue(null);
+                    this?.byId(item?.fieldId)?.setValueState("None");
                 })
             },
 
@@ -1002,19 +1042,66 @@ sap.ui.define([
 
             fnCheckMandatDatePicker: function(datePickerId){
                 let oDatePicker = this.byId(datePickerId);
+
                     let sDateValue = oDatePicker.getDateValue();
                     if (!sDateValue) {
                         oDatePicker.setValueState("Error");
                         oDatePicker.setValueStateText("Date of Move is required.");
-                        sap.m.MessageToast.show("Please enter the Date of Move.");
+                        // sap.m.MessageToast.show("Please fill in all the highlighted mandatory fields.");
                         return false;
                     }
                 return true;
             },
 
-            fnLiveCheckField: function(oEvent){
+            fnLiveCheckEndUserNoSingleTransfer: function(oEvent){
+                this.fnLiveCheckField(oEvent);
+                let selectedKey = oEvent?.getSource()?.getSelectedKey();
+                if(!selectedKey){
+                    this.byId("transferEndUserName")?.setValue(null);
+                    this.byId("transferEndUserName")?.setSelectedKey(null);
+                    this.byId("transferEndUserName")?.setValueState("Error"); 
+                }
+            },
+
+            fnLiveCheckEndUserNoSingleMove: function(oEvent){
+                this.fnLiveCheckField(oEvent);
+                let selectedKey = oEvent?.getSource()?.getSelectedKey();
+                if(!selectedKey){
+                    this.byId("inputEndUserName")?.setValue(null);
+                    this.byId("inputEndUserName")?.setSelectedKey(null);
+                    this.byId("inputEndUserName")?.setValueState("Error"); 
+                }
+            },
+
+            fnLiveCheckEndUserNoBulk: function(oEvent){
+                this.fnLiveCheckField(oEvent);
+                let selectedKey = oEvent?.getSource()?.getSelectedKey();
+                if(!selectedKey){
+                    let selectedRow = oEvent?.getSource()?.getParent(), // Parent is the row
+                        cells = selectedRow?.getCells();
+                    cells[7]?.setValue(null); 
+                    cells[7]?.setValueState("Error"); 
+                    cells[7]?.setSelectedKey(null); 
+                }
+            },
+
+            fnLiveCheckFieldName: function(oEvent){
                 let val = oEvent?.getSource()?.getValue();
                 if(val){
+
+                    oEvent?.getSource()?.setValueState("None");
+                }else{
+                    oEvent?.getSource()?.setValueState("Error");
+                }
+                this.setMaxLength(oEvent, 40);
+
+            },
+
+            fnLiveCheckField: function(oEvent){
+                let val = oEvent?.getSource()?.getValue();
+                this.setMaxLength(oEvent, 15);
+                if(val){
+
                     oEvent?.getSource()?.setValueState("None");
                 }else{
                     oEvent?.getSource()?.setValueState("Error");
@@ -1041,59 +1128,167 @@ sap.ui.define([
                 })
                 return isMandat;
             },
-            fnCheckMandateSinglefields: function(){
-                let newEndUserID =this.byId("inputEndUserNo");
-                let newEndUserLocation=this.byId("inputEndUserName");
-                if(!newEndUserID){
-                    this.byId("inputEndUserNo").setValueState("Error");
-                    isMandat = false;
+            fnCheckMandateSinglefields: function(){ 
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                let isTransfer = localJsonModel.getProperty("/isTransfer");
+                let isRequired = true;
+            
+                // Get the control objects
+                let newEndUserID = isTransfer ? this.byId("inputTransferEndUserNo") : this.byId("inputEndUserNo"),
+                    newEndUserLoc = isTransfer ? this.byId("transferEndUserName") : this.byId("inputEndUserName");
+            
+                // Check the values
+                if (!newEndUserID?.getValue()) {
+                    newEndUserID.setValueState("Error"); // Set error state if value is empty
+                    isRequired = false;
+                } else {
+                    newEndUserID.setValueState("None"); // Reset state if value is present
                 }
-                if(!newEndUserLocation){
-                    this.byId("inputEndUserName").setValueState("Error");
-                    isMandat = false;
+            
+                if (!newEndUserLoc?.getValue()) {
+                    newEndUserLoc.setValueState("Error"); // Set error state if value is empty
+                    isRequired = false;
+                } else {
+                    newEndUserLoc.setValueState("None"); // Reset state if value is present
                 }
-                return isMandat;
-            },
+            
+                return isRequired;
+            },       
 
             onNextCLick: function (oEvent) {        
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
                     isMove = localJsonModel.getProperty("/isMove"),
                     isTransfer =  localJsonModel.getProperty("/isTransfer"),
                     isBulk = localJsonModel.getProperty("/isBulk"),
-                    oDatePicker;
-
-
+                    oDatePicker,
+                    that = this;
                 if(isBulk){
                     oDatePicker = "idDatePicker"
-                    let isDateMand = this.fnCheckMandatDatePicker(oDatePicker);
-                    let isFieldMand = this.fnCheckMandateBulkfields();
+                    let isDateMand = that.fnCheckMandatDatePicker(oDatePicker);
+                    let isFieldMand = that.fnCheckMandateBulkfields();
                     let isBulkMandat = isDateMand && isFieldMand;
                     oDatePicker = "idDatePicker";
                     if(!isBulkMandat){
+                        MessageBox.error("Please fill in all the highlighted mandatory fields.");
                         return;
                     }
-                    this.createPayload();
+                    that.createPayload();
                 }else{
-                    // let isFiledSingle=this.fnCheckMandateSinglefields();
+                    let isRequired=that.fnCheckMandateSinglefields();
                     if(isMove && !isTransfer){
                         oDatePicker = "idDateOfMove";
                     }else if(isTransfer && !isMove){
                         oDatePicker = "idDateOfTransfer";
                     }
-                    if(!this.fnCheckMandatDatePicker(oDatePicker)){
+                    if(!that.fnCheckMandatDatePicker(oDatePicker) || !isRequired){
+                        MessageBox.error("Please fill in all the highlighted mandatory fields.");
                         return;
                     }
-                    this.createPayloadSingleSelect();
+                    that.createPayloadSingleSelect();
                 }
 
+                MessageBox.confirm(
+                    "Are you sure you want to submit this request ?", {
+                        actions: [MessageBox.Action.YES, MessageBox.Action.NO],
+                        emphasizedAction: MessageBox.Action.YES,
+                        onClose: function (oAction) {
+                            if(oAction == "YES"){                
+                                that.fnSubmitMachineData();
+                                // this.busy.open();
+                                // var that = this;
+                                // var oToken = "";
+                                // var oUrl = this.getAppModulePath()+"/MyMachinesSNOWBA/api/x_ranpa_sn_int/machine_movements/portal_case";
+                                // console.log(oUrl);
+                                // $.ajax({
+                                //     type: "GET",
+                                //     headers: { 
+                                //         contentType: "application/json"
+                                //     },
+                                //     url: oUrl,
+                                //     beforeSend: function (xhr) {
+                                //         xhr.setRequestHeader("x-csrf-token", "Fetch");
+                                //     },
+                                //     success: function (data, textStatus, request) {
+                                //         oToken = request.getResponseHeader("x-csrf-token");
+                                //         if(oToken){
+                                //             that.fnSubmitMachineData(oToken);
+                                //         }
+                                //     },
+                                //     error: function (request, textStatus, errorThrown) {
+                                //         oToken = request.getResponseHeader("x-csrf-token");
+                                //         if(oToken){
+                                //             that.fnSubmitMachineData(oToken);
+                                //         }
+                                //         // sap.m.MessageToast.show(textStatus, {
+                                //         //     my: "center center",
+                                //         //     at: "center center"
+                                //         // });
+                                //     }
+                                // });
+                                
+                                localJsonModel.setProperty("/switchNextBtnEnable", true);
+                                (that.oNodeWizard).setCurrentStep(that.omyMachineWizard);
+                                that.fnResetFieldsSingleScenarioMove();
+                                that.fnResetFieldsSingleScenarioTransfer();
+                                // that.fnResetTableFieldsBulk();
+                            }else{
+                                return;
+                            }
+                        }
+                    }
+                );
 
-                // this.busy.open();
+                
+            },
+            
+
+            fnSubmitMachineData: function(){
+                var that = this;
+                this.busy.open()
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    payload = localJsonModel.getProperty("/generatedPayload"),
+                    endPoint="/MyMachinesSNOWBA/api/x_ranpa_sn_int/machine_movements/portal_case";
+                var Uri=this.getAppModulePath() + endPoint;
+                $.ajax({
+                    url:Uri,
+                    method:"POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(payload),
+                    success: function (response) {
+                        // let successMsg = response?.result?.message + " with case Number " + response?.result?.case_number;
+                       let successMsg =(that.oI18n)?.getText("SubmitMssg")+" "+ response?.result?.case_number;
+                       MessageBox.success(successMsg)
+                       that.busy.close();
+                       that.resetMyMachine();
+                       that.fnResetFieldsSingleScenarioMove();
+                       that.fnResetFieldsSingleScenarioTransfer();
+                       that.fnResetTableFieldsBulk();
+                       that.byId("idMymachineMovement").close();
+                    },
+                    error: function (error) {
+                        let errorMsg = error?.result?.message;
+                        MessageBox.error(errorMsg)
+                        that.resetMyMachine();
+                        that.fnResetFieldsSingleScenarioMove();
+                        that.fnResetFieldsSingleScenarioTransfer();
+                        that.fnResetTableFieldsBulk();
+                        that.busy.close();
+                        that.byId("idMymachineMovement").close();
+                    }
+                })
+            },
+
+            onSelectVerified:function(){
+                this.createPayloadVerify();
                 var that = this;
                 var oToken = "";
-                var oUrl = "/MyMachinesSNOWBA/api/x_ranpa_sn_int/machine_movements/portal_case";
-            
+                var oUrl = this.getAppModulePath()+"/MyMachinesCPI/machineverification";
+                // console.log(oUrl);
                 $.ajax({
                     type: "GET",
+                    headers: { 
+                        contentType: "application/json"
+                    },
                     url: oUrl,
                     beforeSend: function (xhr) {
                         xhr.setRequestHeader("x-csrf-token", "Fetch");
@@ -1101,60 +1296,47 @@ sap.ui.define([
                     success: function (data, textStatus, request) {
                         oToken = request.getResponseHeader("x-csrf-token");
                         if(oToken){
-                            that.fnSubmitMachineData(oToken);
+                            that.fnSubmitVerification(oToken);
                         }
                     },
                     error: function (request, textStatus, errorThrown) {
-                        // that.busy.close();
-                        // oToken = request.getResponseHeader("x-csrf-token");
-                        // if(oToken){
-                        //     that.fnSubmitMachineData(oToken);
-                        // }
+                        oToken = request.getResponseHeader("x-csrf-token");
+                        if(oToken){
+                            that.fnSubmitVerification(oToken);
+                        }
                         // sap.m.MessageToast.show(textStatus, {
                         //     my: "center center",
                         //     at: "center center"
                         // });
                     }
-                });
-                
-                localJsonModel.setProperty("/switchNextBtnEnable", true);
-                (this.oNodeWizard).setCurrentStep(this.omyMachineWizard);
-                this.fnResetFieldsSingleScenarioMove();
-                this.fnResetFieldsSingleScenarioTransfer();
-                // this.fnResetTableFieldsBulk();
-                
+                });   
             },
-            
-
-            fnSubmitMachineData: function(oToken){
-                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
-                let payload = localJsonModel.getProperty("/generatedPayload");
-               
-                var destinationName="/MyMachinesSNOWBA";
-                var endPoint="/api/x_ranpa_sn_int/machine_movements/portal_case";
-                var Uri=destinationName+endPoint;
+             fnSubmitVerification :function(){
+                var that = this;
+                this.busy.open()
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+                    payload = localJsonModel.getProperty("/generatedPayload");
+                var Uri=this.getAppModulePath()+"/MyMachinesCPI/machineverification";
                 $.ajax({
                     url:Uri,
                     method:"POST",
-                    headers: { 
-                        contentType: "application/json", // Specify content type
-                        "x-csrf-token": oToken // Pass the CSRF token in the headers
-                    },
+                    contentType: "application/json",
                     data: JSON.stringify(payload),
                     success: function (response) {
-                        
+                        // let successMsg = response?.result?.message + " with case Number " + response?.result?.case_number;
+                       let successMsg =(that.oI18n)?.getText("SubmitMssg") + response?.result?.case_number;
+                       MessageBox.success(successMsg)
+                       that.busy.close();
+                       that.byId("idMymachineMovement").close();
                     },
                     error: function (error) {
-                        
+                        let errorMsg = error?.result?.message;
+                        MessageBox.error(errorMsg)
+                        that.busy.close();
+                        that.byId("idMymachineMovement").close();
                     }
                 })
-            },
-
-            onSelectVerified:function(){
-                this.createPayloadVerify();
-                
-            },
-
+             },
             // fnLoadEndUserLookup: function (customerId) {
             //     let oEndUser = this.byId("newEndUserDropdown");
             //     let oLocation = this.byId("LocationDropdown");
@@ -1185,7 +1367,14 @@ sap.ui.define([
             onSelectTableRowData: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
                     selectedDataPath = oEvent.getSource().getSelectedContextPaths(),
-                    machineTable = this.byId("mymachinetabledata");
+                    machineTable = this.byId("mymachinetabledata"),
+                    isTransfer = localJsonModel.getProperty("/isTransfer"),
+                    isMove = localJsonModel.getProperty("/isMove");
+                if(isMove){
+                    this.fnSetNewEndUserDropdown("inputEndUserNo", null, null);
+                }else if(isTransfer){
+                    this.fnSetNewEndUserDropdown("inputTransferEndUserNo", null, null);
+                }
 
                 this.fnResetFieldsSingleScenarioMove();
                 this.fnResetFieldsSingleScenarioTransfer();
@@ -1214,11 +1403,15 @@ sap.ui.define([
                     oSelectedItems = oTable?.getSelectedItems();
                 idCommentBulk?.setValue(null);
                 idDatePicker?.setValue(null);
+                idDatePicker?.setValueState("None");
                 oSelectedItems?.forEach((oItem) => {
                     let itemData = oItem?.getBindingContext()?.getObject(),
                         cells = oItem?.getCells();
                     cells[6]?.setValue(null);
                     cells[7]?.setValue(null);
+
+                    cells[6]?.setValueState("None");
+                    cells[7]?.setValueState("None");
 
                 });
             },
@@ -1228,10 +1421,17 @@ sap.ui.define([
                     selectedDataPath = oEvent.getSource().getSelectedContextPaths();
                 if (selectedDataPath?.length) {
                     localJsonModel.setProperty("/isClickedRow", true);
+                    this.fnSetNewEndUserDropdown(null, oEvent?.getParameter("listItem")?.getCells()[6], true);
 
                 }else{
+                    oEvent?.getParameter("listItem")?.getCells()[6]?.setSelectedKey(null);
                     oEvent?.getParameter("listItem")?.getCells()[6]?.setValue(null);
                     oEvent?.getParameter("listItem")?.getCells()[7]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[8]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[9]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[10]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[11]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[12]?.setValue(null);
                 }
                 localJsonModel.setProperty("/isStepSubmitEnabled", true);
                 this.fnSetMachineTableBulkEditability(oEvent);
@@ -1239,12 +1439,27 @@ sap.ui.define([
 
 
             },
+
+            setMaxLength: function (oEvent, length) {
+                const oInput = oEvent?.getSource();
+            
+                const sValue = oInput?.getValue();
+            
+                if (sValue?.length > length) {
+                    const sTruncatedValue = sValue?.substring(0, length);
+                    oInput?.setValue(sTruncatedValue);
+                    sap.m.MessageToast.show(`Maximum length of ${length} characters exceeded!`);
+                }
+            },
+            
             // OnSubmitPayload: function(){
             //     let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
             //     var oPayload = localJsonModel.getProperty("/generatedPayload");
-            //     console.log("Retrieved Payload:", oPayload);
+                // console.log("Retrieved Payload:", oPayload);
             // },
             createPayload: function () {
+                var oLoginUserModel = this.getView().getModel("loginUserModel");
+                var requestorEmail = oLoginUserModel?.getProperty("/email");
                 let oTable = this.byId("MyMachineTableBulk"); 
                 let oSelectedItems = oTable.getSelectedItems();
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
@@ -1269,17 +1484,19 @@ sap.ui.define([
                     let cells = oItem.getCells();
                     let newEndUserID =cells[6].getValue();
                     let newEndUserLocation=cells[7].getValue();
-                    if(!newEndUserID || !newEndUserLocation){
-                        
-                    }
+                    let newDistributorNumber=cells[8].getValue();
+                    let newDistributorName=cells[9].getValue();
+                    let newDistributorAddress=cells[10].getValue();
+                    let newDistributorState=cells[11].getValue();
+                    let newDistributorCountry=cells[12].getValue();
                     selectedItemData.push( {
                         "serialNumber":itemData.SerialNumber ||"",
                         "legacySerialNumber": itemData.LegacySerialNumber ||"",
-                        "newDistributorNumber": "",
-                        "newDistributorName":"",
-                        "newDistributorAddress": "",
-                        "newDistributorState": "",
-                        "newDistributorCountry":"",
+                        "newDistributorNumber":isTransfer ? newDistributorNumber : "",
+                        "newDistributorName":isTransfer ? newDistributorName : "",
+                        "newDistributorAddress":isTransfer ? newDistributorAddress : "",
+                        "newDistributorState":isTransfer ? newDistributorState : "",
+                        "newDistributorCountry":isTransfer ? newDistributorCountry : "",
                         "endUserID": itemData.LocationID ||"",
                         "endUserLocation": itemData.LocationDescription ||"",
                         "newEndUserID": newEndUserID,
@@ -1291,14 +1508,16 @@ sap.ui.define([
                     dateOfMove: dateOfMove || "",
                     comments: comments || "",
                     customerID: customerId || "",
-                    requestorEmail: "",
+                    requestedBy: requestorEmail,
                     selectedItems: selectedItemData,
                 };
-                console.log("Payload: ", payload);
+                // console.log("Payload: ", payload);
                 localJsonModel.setProperty("/generatedPayload", payload);
             },
 
             createPayloadSingleSelect: function(){
+                var oLoginUserModel = this.getView().getModel("loginUserModel");
+                var requestorEmail = oLoginUserModel?.getProperty("/email");
                 let oTable = this.byId("mymachinetabledata"); 
                 let oSelectedItem = oTable.getSelectedItem();
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
@@ -1342,12 +1561,12 @@ sap.ui.define([
                     dateOfMove: dateOfMove || "",
                     comments: comments || "",
                     customerID:itemData.CustomerID,
-                    requestorEmail: "",
+                    requestedBy: requestorEmail,
                     // requestorFirstName: "",
                     // requestorLastName: "",
                     selectedItems: selectedItem
                 };
-                console.log("Payload: ", payload);
+                // console.log("Payload: ", payload);
                 localJsonModel.setProperty("/generatedPayload", payload);
             },
             createPayloadVerify: function() {
@@ -1373,13 +1592,16 @@ sap.ui.define([
                     });
                 });
             
-                console.log("Payload: ", selectedData);
+                // console.log("Payload: ", selectedData);
                 localJsonModel.setProperty("/generatedPayloadVerify", selectedData);
             },
             
             
             resetBulkMachineTable: function () {
-                var oTable = this.byId("MyMachineTableBulk");  // Get the table by ID
+                var oTable = this.byId("MyMachineTableBulk"); 
+                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var isTransfer= localJsonModel.getProperty("/isTransfer");
+                // Get the table by ID
                 if (oTable) {
                     var oRows = oTable?.getItems();
 
@@ -1390,7 +1612,8 @@ sap.ui.define([
                         // const oInput2 = oItem.getCells()[5];
                         const oInput3 = oItem.getCells()[6];
                         const oInput4 = oItem.getCells()[7];
-                        // const oInput5 = oItem.getCells()[8];    
+                          
+  
 
                         // oInput1.setEditable(false); // Set editable
                         // endUserInput.setEditable(false);
@@ -1398,6 +1621,19 @@ sap.ui.define([
                         oInput3.setEditable(false);
                         oInput4.setEditable(false);
                         // oInput5.setEditable(false);
+                        if(isTransfer){
+                            const oInput5 = oItem.getCells()[8];  
+                            const oInput6 = oItem.getCells()[9];    
+                            const oInput7 = oItem.getCells()[10];    
+                            const oInput8 = oItem.getCells()[11];    
+                            const oInput9 = oItem.getCells()[12];  
+                            oInput5.setEditable(false);
+                            oInput6.setEditable(false);
+                            oInput7.setEditable(false);
+                            oInput8.setEditable(false);
+                            oInput9.setEditable(false);
+
+                        }
                     });
 
                     oTable?.invalidate();
@@ -1423,6 +1659,19 @@ sap.ui.define([
                     oInput3.setEditable(false);
                     oInput4.setEditable(false);
                     // oInput5.setEditable(false);  // Set non-editable
+                    if(isTransfer){
+                        const oInput5 = oItem.getCells()[8];  
+                        const oInput6 = oItem.getCells()[9];    
+                        const oInput7 = oItem.getCells()[10];    
+                        const oInput8 = oItem.getCells()[11];    
+                        const oInput9 = oItem.getCells()[12];  
+                        oInput5.setEditable(false);
+                        oInput6.setEditable(false);
+                        oInput7.setEditable(false);
+                        oInput8.setEditable(false);
+                        oInput9.setEditable(false);
+
+                    }
                 });
 
                 oSelectedItems.forEach((oItem) => {
@@ -1440,6 +1689,19 @@ sap.ui.define([
                     oInput3.setEditable(true);
                     oInput4.setEditable(true);
                     // oInput5.setEditable(true);
+                    if(isTransfer){
+                        const oInput5 = oItem.getCells()[8];  
+                        const oInput6 = oItem.getCells()[9];    
+                        const oInput7 = oItem.getCells()[10];    
+                        const oInput8 = oItem.getCells()[11];    
+                        const oInput9 = oItem.getCells()[12];  
+                        oInput5.setEditable(true);
+                        oInput6.setEditable(true);
+                        oInput7.setEditable(true);
+                        oInput8.setEditable(true);
+                        oInput9.setEditable(true);
+
+                    }
                 });
             },
             onSelectEndUserNo: function(oEvent){
@@ -1447,10 +1709,15 @@ sap.ui.define([
                 if(oSelectedItemText){
                     this.byId("inputEndUserName")?.setSelectedKey(oSelectedItemText);
                     this.byId("inputEndUserName")?.setValue(oSelectedItemText);
+                    this.byId("inputEndUserName")?.setValueState("None");
+                    this.byId("inputEndUserNo")?.setValueState("None");
                 }else{
+                    this.byId("inputEndUserName")?.setValueState("Error");
+                    this.byId("inputEndUserNo")?.setValueState("Error");
                     this.byId("inputEndUserName")?.setSelectedKey(null);
                     this.byId("inputEndUserName")?.setValue(null);
                 }
+                
             },
             onSelectTransferEndUserNo: function(oEvent){
                 var oSelectedItem2=oEvent?.getParameter("selectedItem")?.getAdditionalText();
@@ -1463,10 +1730,10 @@ sap.ui.define([
                 }
             },
             nextStepNavigation: function (selectedDataPath) {
-                console.log("proceeding with selected item:", selectedDataPath);
+                // console.log("proceeding with selected item:", selectedDataPath);
             },
             multiSelection: function (selectedDataPath) {
-                console.log("Handlemultiple selection", selectedDataPath);
+                // console.log("Handlemultiple selection", selectedDataPath);
             },
             formatExportList: function (oEvent) {
                 var oWrkbk = oEvent.getParameter("exportSettings").workbook;
@@ -1536,10 +1803,50 @@ sap.ui.define([
                     }
                 }
             },
+
+            fnSetNewEndUserDropdown: function(newEndUserInputId, isBulkEndUserInput, isBulk){
+                let aSelectedCustomers = this.getOwnerComponent().getModel("localJsonModel").getProperty("/aSelectedCustomers"); // Get selected customer IDs
+                let oLocationComboBox = this.byId(newEndUserInputId); // Get reference to location lookup
+                let oModel = this.getView().getModel(); // Assume default model is used
+                this.getOwnerComponent().getModel("localJsonModel").setProperty("/aSelectedCustomers", aSelectedCustomers);
+
+                if(isBulk){
+                    oLocationComboBox = isBulkEndUserInput;
+                }
+                if (aSelectedCustomers?.length) {
+                    let sfilter = [];
+                    aSelectedCustomers?.map(item => {
+                        let oFilter = new Filter("CustomerID", FilterOperator.EQ, item);
+                        sfilter.push(oFilter);
+                    })
+                    oLocationComboBox.bindItems({
+                        path: "/ZC_MyMachinesLocations", // Path to location data
+                        template: new sap.ui.core.ListItem({
+                            key: "{ID}",
+                            text: "{ID}",
+                            additionalText: "{Description}",
+                        }),
+                        filters: sfilter,
+                    });
+                } else {
+                    // If no customers are selected, clear the filter
+                    oLocationComboBox.unbindItems();
+                    oLocationComboBox.bindItems({
+                        path: "/ZC_MyMachinesLocations",
+                        template: new sap.ui.core.ListItem({
+                            key: "{ID}",
+                            text: "{ID}",
+                            additionalText: "{Description}",
+                        }),
+                    });
+                }
+            },
+
             onCustomerChange: function (oEvent) {
                 const aSelectedCustomers = oEvent.getSource().getSelectedKeys(); // Get selected customer IDs
                 const oLocationComboBox = this.byId("inputLocations"); // Get reference to location lookup
                 const oModel = this.getView().getModel(); // Assume default model is used
+                this.getOwnerComponent().getModel("localJsonModel").setProperty("/aSelectedCustomers", aSelectedCustomers);
 
                 if (aSelectedCustomers.length) {
                     let sfilter = [];
