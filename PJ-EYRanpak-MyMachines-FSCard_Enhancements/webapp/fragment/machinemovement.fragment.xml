@@ -377,6 +377,7 @@
                             visible="{localJsonModel>/isBulk}"
                             id="MyMachineTableBulk"
                             growing="true"
+                            multiSelectMode="ClearAll"
                             mode="MultiSelect"
                             selectionChange="onMultiSelectTableRowData"
                             items="{/ZC_MyMachines}"
