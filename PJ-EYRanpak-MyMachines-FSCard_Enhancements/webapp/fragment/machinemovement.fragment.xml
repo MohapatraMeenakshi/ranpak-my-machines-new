@@ -762,8 +762,8 @@
                                         id="idBulkinputEndUserName"
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckFieldName"
-                                        
+                                        change="fnLiveCheckEndUserNameBulk"
+                                        selectionChange="onSelectBulkEndUserName"
                                     >
                                         <items>
                                             <core:ListItem
@@ -953,7 +953,7 @@
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
                                         change="fnLiveCheckFieldName"
-
+                                        selectionChange="onSelectEndUserName"
                                     >
                                         <items>
                                             <core:ListItem
@@ -1149,7 +1149,7 @@
                                 <VBox class="sapUiSmallMargin" width="20%">
                                 <Label text="New EndUser Name:" design="Bold" required="true"/>
                                     <ComboBox width="15rem" id="transferEndUserName" showSecondaryValues="true" items="{path:'/ZC_MyMachinesLocations'}"
-                                    change="fnLiveCheckFieldName">
+                                    change="fnLiveCheckFieldName" selectionChange="onSelectEndUserTransferName">
                                     <items>
                                     <core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"></core:ListItem>
                                     </items>

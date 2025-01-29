@@ -949,6 +949,30 @@ sap.ui.define([
                     }
                 }
             },
+            onSelectBulkEndUserName: function(oEvent){
+                let val = oEvent?.getSource()?.getValue(),
+                localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+
+                // endUserName= oEvent.getParameters().selectedItem.mProperties.additionalText;
+                endUserNo= oEvent?.getSource()?.getSelectedKey();
+
+                if(val && endUserNo){
+                    let selectedRow = oEvent.getSource().getParent(); // Parent is the row
+                    let cells = selectedRow.getCells();
+
+                    // Update only the specific row's cells
+                    cells[6]?.setSelectedKey(endUserNo); // Set the selected key in column 6
+                    cells[7]?.setValue(val); // Set the additionalText in column 7
+                    cells[6]?.setValueState("None");
+                    cells[7]?.setValueState("None");
+                    // Optional: Update the model for the specific row
+                    let rowContext = selectedRow.getBindingContext();
+                    if (rowContext) {
+                        localJsonModel.setProperty(rowContext.getPath() + "/key", endUserNo); // Update the key in the model
+                        localJsonModel.setProperty(rowContext.getPath() + "/additionalText", val); // Update the additionalText in the model
+                    }
+                }
+            },
 
             fnResetFieldsSingleScenarioMove: function(){
                 let that = this,
@@ -1082,6 +1106,17 @@ sap.ui.define([
                     cells[7]?.setValue(null); 
                     cells[7]?.setValueState("Error"); 
                     cells[7]?.setSelectedKey(null); 
+                }
+            },
+            fnLiveCheckEndUserNameBulk: function(oEvent){
+                this.fnLiveCheckField(oEvent);
+                let selectedKey = oEvent?.getSource()?.getSelectedKey();
+                if(!selectedKey){
+                    let selectedRow = oEvent?.getSource()?.getParent(), // Parent is the row
+                        cells = selectedRow?.getCells();
+                    cells[6]?.setValue(null); 
+                    cells[6]?.setValueState("Error"); 
+                    cells[6]?.setSelectedKey(null); 
                 }
             },
 
@@ -1247,7 +1282,7 @@ sap.ui.define([
                 this.busy.open()
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
                     payload = localJsonModel.getProperty("/generatedPayload"),
-                    endPoint="/MyMachinesSNOWBA/api/x_ranpa_sn_int/machine_movements/portal_case";
+                    endPoint="/MyMachinesSNOW/api/x_ranpa_sn_int/machine_movements/portal_case";
                 var Uri=this.getAppModulePath() + endPoint;
                 $.ajax({
                     url:Uri,
@@ -1419,6 +1454,8 @@ sap.ui.define([
             onMultiSelectTableRowData: function (oEvent) {
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
                     selectedDataPath = oEvent.getSource().getSelectedContextPaths();
+                    oEvent?.getParameter("listItem")?.getCells()[6]?.setSelectedKey(null);
+
                 if (selectedDataPath?.length) {
                     localJsonModel.setProperty("/isClickedRow", true);
                     this.fnSetNewEndUserDropdown(null, oEvent?.getParameter("listItem")?.getCells()[6], true);
@@ -1719,11 +1756,42 @@ sap.ui.define([
                 }
                 
             },
+            onSelectEndUserName: function(oEvent){
+                var oSelectedItemText = oEvent?.getSource()?.getSelectedKey();
+                if(oSelectedItemText){
+                    this.byId("inputEndUserNo")?.setSelectedKey(oSelectedItemText);
+                    this.byId("inputEndUserNo")?.setValue(oSelectedItemText);
+                    this.byId("inputEndUserNo")?.setValueState("None");
+                    this.byId("inputEndUserName")?.setValueState("None");
+                }else{
+                    this.byId("inputEndUserNo")?.setValueState("Error");
+                    this.byId("inputEndUserName")?.setValueState("Error");
+                    this.byId("inputEndUserNo")?.setSelectedKey(null);
+                    this.byId("inputEndUserNo")?.setValue(null);
+                }
+
+            },
+            onSelectEndUserTransferName: function(oEvent){
+                var oSelectedItemText = oEvent?.getSource()?.getSelectedKey();
+                if(oSelectedItemText){
+                    this.byId("inputTransferEndUserNo")?.setSelectedKey(oSelectedItemText);
+                    this.byId("inputTransferEndUserNo")?.setValue(oSelectedItemText);
+                    this.byId("inputTransferEndUserNo")?.setValueState("None");
+                    this.byId("transferEndUserName")?.setValueState("None");
+                }else{
+                    this.byId("inputTransferEndUserNo")?.setValueState("Error");
+                    this.byId("transferEndUserName")?.setValueState("Error");
+                    this.byId("inputTransferEndUserNo")?.setSelectedKey(null);
+                    this.byId("inputTransferEndUserNo")?.setValue(null);
+                }
+
+            },
             onSelectTransferEndUserNo: function(oEvent){
                 var oSelectedItem2=oEvent?.getParameter("selectedItem")?.getAdditionalText();
                 if(oSelectedItem2){
                     this.byId("transferEndUserName").setSelectedKey(oSelectedItem2);
                     this.byId("transferEndUserName").setValue(oSelectedItem2);
+                    this.byId("transferEndUserName").setValueState("None");
                 }else{
                     this.byId("transferEndUserName")?.setSelectedKey(null);
                     this.byId("transferEndUserName")?.setValue(null);

@@ -8,13 +8,6 @@
       "service": "sap-approuter-userapi"
     },
     {
-      "source": "^/MyMachinesSNOWBA/(.*)$",
-      "target": "$1",
-      "destination": "MyMachinesSNOWBA",
-      "authenticationType": "xsuaa",
-      "csrfProtection": false
-    },
-    {
       "source": "^/MyMachinesSNOW/(.*)$",
       "target": "$1",
       "destination": "MyMachinesSNOW",
