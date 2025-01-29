@@ -764,8 +764,8 @@
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
                                         change="fnLiveCheckEndUserNameBulk"
-                                        selectionChange="onSelectBulkEndUserName"
                                     >
+                                    <!-- selectionChange="onSelectBulkEndUserName" -->
                                         <items>
                                             <core:ListItem
                                                 key="{ID}"
@@ -830,7 +830,7 @@
                 </WizardStep>
                 <WizardStep
                     id="fillingForm"
-                    title="Fill in the form"
+                    title="Submit the Request"
                 >
                     <VBox visible="{= ${localJsonModel>/isBulk} === false}">
                         <VBox
@@ -954,8 +954,9 @@
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
                                         change="fnLiveCheckFieldName"
-                                        selectionChange="onSelectEndUserName"
+                                        
                                     >
+                                    <!-- selectionChange="onSelectEndUserName" -->
                                         <items>
                                             <core:ListItem
                                                 key="{ID}"
@@ -1150,11 +1151,12 @@
                                 <VBox class="sapUiSmallMargin" width="20%">
                                 <Label text="New EndUser Name:" design="Bold" required="true"/>
                                     <ComboBox width="15rem" id="transferEndUserName" showSecondaryValues="true" items="{path:'/ZC_MyMachinesLocations'}"
-                                    change="fnLiveCheckFieldName" selectionChange="onSelectEndUserTransferName">
+                                    change="fnLiveCheckFieldName">
                                     <items>
                                     <core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"></core:ListItem>
                                     </items>
                                     </ComboBox>
+                                     <!-- selectionChange="onSelectEndUserTransferName" -->
                                 </VBox>
                                 
                             </HBox>

@@ -31,6 +31,7 @@
                             id="Vermachinetabledata"
                             growing="true"
                             mode="MultiSelect"
+                            multiSelectMode="ClearAll"
                             selectionChange="onVerifyTableRowData"
                             items="{/ZC_MyMachines}"
                         >
@@ -267,7 +268,7 @@
                 />
                 <Button
                     id="idSelectNxt"
-                    text="{i18n>SELECT}"
+                    text="{i18n>SUBMIT}"
                     press="onSelectVerified"
                     type="Emphasized"
                     class="sapUiSmallMarginBeginEnd"

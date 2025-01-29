@@ -480,13 +480,13 @@ sap.ui.define([
                 })
             },
 
-            onVerifyTableRowData: function(oEvent){
+            onVerifyTableRowData: async function(oEvent){
                 let localJsonModel=this.getOwnerComponent().getModel("localJsonModel"),
                 selectedDataVerify=oEvent.getSource().getSelectedContextPaths(),
                 machineTable=this.byId("Vermachinetabledata")
                 if(machineTable){
                     let aSelectedRowData=machineTable?.getSelectedItem()?.getBindingContext()?.getObject();
-                    localJsonModel.setProperty("/selectedRow",aSelectedRowData)
+                    localJsonModel.setProperty("/selectedRow",aSelectedRowData);
                 }
                 if (selectedDataVerify?.length) {
                     localJsonModel.setProperty("/switchNextBtnEnable", true);
@@ -694,12 +694,13 @@ sap.ui.define([
                 });
             },
             onCancelVerify: function(){
+                let that = this;
                 MessageBox.warning("Are you sure you want to cancel?", {
                     actions: ["OK", MessageBox.Action.CANCEL],
                     emphasizedAction: "OK",
                     onClose: (sAction) => {
                         if (sAction === "OK") {
-                            // this.resetMyMachine();
+                            that.resetMyMachineVerify();
                             this.byId("idMymachineVerification").close();
                         } else {
                         }
@@ -708,8 +709,7 @@ sap.ui.define([
                 });
             },
 
-            resetMyMachine: function () {
-                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
+            resetMyMachineVerify: function(){
                 var oTable = this.byId("Vermachinetabledata");
                 if (oTable) {
                     var oRows = oTable.getItems();
@@ -720,7 +720,10 @@ sap.ui.define([
 
                     oTable.invalidate();
                 }
+            },
 
+            resetMyMachine: function () {
+                var oI18n = this.getOwnerComponent().getModel("i18n").getResourceBundle();
                 let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 localJsonModel.setProperty("/switchNextBtnEnable", false);
                 this.byId("machineMoveSwitch").setState(false);
@@ -1121,9 +1124,9 @@ sap.ui.define([
                 if(!selectedKey){
                     let selectedRow = oEvent?.getSource()?.getParent(), // Parent is the row
                         cells = selectedRow?.getCells();
-                    cells[6]?.setValue(null); 
-                    cells[6]?.setValueState("Error"); 
-                    cells[6]?.setSelectedKey(null); 
+                    // cells[6]?.setValue(null); 
+                    // cells[6]?.setValueState("Error"); 
+                    // cells[6]?.setSelectedKey(null); 
                 }
             },
 
@@ -1320,67 +1323,48 @@ sap.ui.define([
                 })
             },
 
-            onSelectVerified:function(){
-                this.createPayloadVerify();
-                this.fnSubmitVerification();
-                // var that = this;
-                // var oToken = "";
-                // var oUrl = this.getAppModulePath()+"/MyMachinesCPI/machineverification";
-                // // console.log(oUrl);
-                // $.ajax({
-                //     type: "GET",
-                //     headers: { 
-                //         contentType: "application/json"
-                //     },
-                //     url: oUrl,
-                //     beforeSend: function (xhr) {
-                //         xhr.setRequestHeader("x-csrf-token", "Fetch");
-                //     },
-                //     success: function (data, textStatus, request) {
-                //         oToken = request.getResponseHeader("x-csrf-token");
-                //         if(oToken){
-                //             that.fnSubmitVerification(oToken);
-                //         }
-                //     },
-                //     error: function (request, textStatus, errorThrown) {
-                //         oToken = request.getResponseHeader("x-csrf-token");
-                //         if(oToken){
-                //             that.fnSubmitVerification(oToken);
-                //         }
-                //         // sap.m.MessageToast.show(textStatus, {
-                //         //     my: "center center",
-                //         //     at: "center center"
-                //         // });
-                //     }
-                // });   
-
+            onSelectVerified: async function(){
+                let oTable = this?.byId("Vermachinetabledata"),
+                    that = this,
+                    aSelectedItems = oTable?.getSelectedItems(),
+                    reqInitiatedMsg = (that.oI18n)?.getText("reqInitiated"),
+                    reqCompletedMsg = (that.oI18n)?.getText("reqCompleted");
+                MessageToast.show(reqInitiatedMsg);
+                for (const oItem of aSelectedItems) {
+                    let aSelectedItemData = oItem?.getBindingContext()?.getObject();
+                    await that.fnRowSelectVerification(aSelectedItemData);
+                }
+                MessageToast.show(reqCompletedMsg);
+                this.resetMyMachineVerify();
+                that?.byId("idMymachineVerification")?.close();
             },
-             fnSubmitVerification :function(){
-                var that = this;
-                this.busy.open();
-                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
-                    payload = localJsonModel.getProperty("/generatedPayloadVerify");
-                var Uri=this.getAppModulePath()+"/MyMachinesCPI/machineverification";
-                $.ajax({
-                    url:Uri,
-                    method:"POST",
-                    contentType: "application/json",
-                    data: JSON.stringify(payload),
-                    success: function (response) {
-                        // let successMsg = response?.result?.message + " with case Number " + response?.result?.case_number;
-                       let successMsg =(that.oI18n)?.getText("SubmitMssg") + response?.result?.case_number;
-                       MessageBox.success(successMsg)
-                       that.busy.close();
-                       that.byId("idMymachineVerification").close();
-                    },
-                    error: function (error) {
-                        let errorMsg = error?.result?.message;
-                        MessageBox.error(errorMsg)
-                        that.busy.close();
-                        that.byId("idMymachineVerification").close();
-                    }
-                })
-             },
+
+            //  fnSubmitVerification :function(){
+            //     var that = this;
+            //     this.busy.open();
+            //     let localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
+            //         payload = localJsonModel.getProperty("/generatedPayloadVerify");
+            //     var Uri=this.getAppModulePath()+"/MyMachinesCPI/machineverification";
+            //     $.ajax({
+            //         url:Uri,
+            //         method:"POST",
+            //         contentType: "application/json",
+            //         data: JSON.stringify(payload),
+            //         success: function (response) {
+            //             // let successMsg = response?.result?.message + " with case Number " + response?.result?.case_number;
+            //            let successMsg =(that.oI18n)?.getText("SubmitMssg") + response?.result?.case_number;
+            //            MessageBox.success(successMsg)
+            //            that.busy.close();
+            //            that.byId("idMymachineVerification").close();
+            //         },
+            //         error: function (error) {
+            //             let errorMsg = error?.result?.message;
+            //             MessageBox.error(errorMsg)
+            //             that.busy.close();
+            //             that.byId("idMymachineVerification").close();
+            //         }
+            //     })
+            //  },
             // fnLoadEndUserLookup: function (customerId) {
             //     let oEndUser = this.byId("newEndUserDropdown");
             //     let oLocation = this.byId("LocationDropdown");
@@ -1619,32 +1603,70 @@ sap.ui.define([
                 // console.log("Payload: ", payload);
                 localJsonModel.setProperty("/generatedPayload", payload);
             },
-            createPayloadVerify: function() {
-                let oTable = this.byId("Vermachinetabledata"); 
-                let oSelectedItems = oTable.getSelectedItems(); 
-                let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
-                let selectedData = [];
+            // createPayloadVerify: function() {
+            //     let oTable = this.byId("Vermachinetabledata"); 
+            //     let oSelectedItems = oTable.getSelectedItems(); 
+            //     let localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+            //     let selectedData = [];
             
-                const formatDate = (date) => {
-                    let d = new Date(date);
-                    let day = String(d.getDate()).padStart(2, '0');
-                    let month = String(d.getMonth() + 1).padStart(2, '0'); 
-                    let year = d.getFullYear();
-                    return `${day}/${month}/${year}`;
-                };
+            //     const formatDate = (date) => {
+            //         let d = new Date(date);
+            //         let day = String(d.getDate()).padStart(2, '0');
+            //         let month = String(d.getMonth() + 1).padStart(2, '0'); 
+            //         let year = d.getFullYear();
+            //         return `${year}-${month}-${day}`;
+            //     };
             
-                oSelectedItems.forEach(item => {
-                    let itemData = item.getBindingContext().getObject(); 
-                    selectedData.push({
-                        serial_number: itemData.SerialNumber,
-                        last_verification_date: formatDate(itemData.VerificationDate), 
-                        tag_id: ""
-                    });
-                });
+            //     oSelectedItems.forEach(item => {
+            //         let itemData = item.getBindingContext().getObject(); 
+            //         selectedData.push({
+            //             serial_number: itemData.SerialNumber,
+            //             last_verification_date: formatDate(new Date()), 
+            //             tag_id: ""
+            //         });
+            //     });
             
-                // console.log("Payload: ", selectedData);
-                localJsonModel.setProperty("/generatedPayloadVerify", selectedData);
+            //     // console.log("Payload: ", selectedData);
+            //     localJsonModel.setProperty("/generatedPayloadVerify", selectedData);
+            // },
+
+
+            fnFormatDate: function(date){
+                let d = new Date(date);
+                let day = String(d.getDate()).padStart(2, '0');
+                let month = String(d.getMonth() + 1).padStart(2, '0'); 
+                let year = d.getFullYear();
+                return `${year}-${month}-${day}`;
             },
+
+            fnRowSelectVerification :function(aSelectedRowData){
+                return new Promise(resolve => {
+                    var that = this;
+                    let oPayload = {
+                        serial_number: aSelectedRowData?.SerialNumber,
+                        last_verification_date: that.fnFormatDate(new Date()), 
+                        tag_id: ""
+                    },
+                    Uri=this.getAppModulePath()+"/MyMachinesCPI/machineverification";
+                    $.ajax({
+                        url:Uri,
+                        method:"POST",
+                        contentType: "application/json",
+                        data: JSON.stringify(oPayload),
+                        success: function (response) {
+                            // let successMsg = response?.result?.message + " with case Number " + response?.result?.case_number;
+                            let successMsg =(that.oI18n)?.getText("submitMsgVerify");
+                            MessageToast.show(successMsg)
+                            resolve(true)
+                        },
+                        error: function (error) {
+                            // let errorMsg = error?.result?.message;
+                            // MessageToast.show(errorMsg)
+                            resolve(true)
+                        }
+                    })
+                })
+             },
             
             
             resetBulkMachineTable: function () {
