@@ -1132,7 +1132,7 @@ sap.ui.define([
                 }
             },
             fnLiveCheckEndUserNameBulk: function(oEvent){
-                this.fnLiveCheckField(oEvent);
+                this.fnLiveCheckFieldName(oEvent);
                 let selectedKey = oEvent?.getSource()?.getSelectedKey();
                 if(!selectedKey){
                     let selectedRow = oEvent?.getSource()?.getParent(), // Parent is the row
@@ -1358,14 +1358,28 @@ sap.ui.define([
                     aSelectedItems = oTable?.getSelectedItems(),
                     reqInitiatedMsg = (that.oI18n)?.getText("reqInitiated"),
                     reqCompletedMsg = (that.oI18n)?.getText("reqCompleted");
-                MessageToast.show(reqInitiatedMsg);
+                    MessageBox.information(reqInitiatedMsg, {
+                        actions: ["OK"],
+                        emphasizedAction: "OK",
+                        onClose: (sAction) => {
+                            if (sAction === "OK") {
+                                that?.byId("idMymachineVerification")?.close();
+                                that.resetMyMachineVerify();
+                            } else {
+                               
+                            }
+                        }
+                    });
+                // MessageToast.show(reqInitiatedMsg);
+                // MessageBox.information(reqInitiatedMsg);
+
                 for (const oItem of aSelectedItems) {
                     let aSelectedItemData = oItem?.getBindingContext()?.getObject();
                     await that.fnRowSelectVerification(aSelectedItemData);
                 }
                 MessageToast.show(reqCompletedMsg);
-                this.resetMyMachineVerify();
-                that?.byId("idMymachineVerification")?.close();
+                
+                
             },
 
             //  fnSubmitVerification :function(){
@@ -1689,8 +1703,10 @@ sap.ui.define([
                             resolve(true)
                         },
                         error: function (error) {
+                            let errorMsg =(that.oI18n)?.getText("errorMsgVerify")
                             // let errorMsg = error?.result?.message;
                             // MessageToast.show(errorMsg)
+                            MessageBox.error(errorMsg);
                             resolve(true)
                         }
                     })
