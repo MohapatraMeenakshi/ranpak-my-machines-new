@@ -31,7 +31,6 @@
                             id="Vermachinetabledata"
                             growing="true"
                             mode="MultiSelect"
-                            multiSelectMode="ClearAll"
                             selectionChange="onVerifyTableRowData"
                             items="{/ZC_MyMachines}"
                         >
