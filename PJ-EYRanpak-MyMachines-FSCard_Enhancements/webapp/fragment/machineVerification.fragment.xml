@@ -269,7 +269,7 @@
                 <Button
                     id="idSelectNxt"
                     text="{i18n>SUBMIT}"
-                    press="onSelectVerified"
+                    press="onSubmitVerify"
                     type="Emphasized"
                     class="sapUiSmallMarginBeginEnd"
                     enabled="{= ${localJsonModel>/isStepSubmitEnabled} === true}"

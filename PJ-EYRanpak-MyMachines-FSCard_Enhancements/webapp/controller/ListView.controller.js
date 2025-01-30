@@ -438,7 +438,7 @@ sap.ui.define([
 
             },
             onOpeningMV:function(){
-                this.alltestApi();
+                // this.alltestApi();
                 var oView=this.getView();
                 var that=this;
                 if(!this.byId("idMymachineVerification")){
@@ -455,35 +455,43 @@ sap.ui.define([
                 }else{
                     this.byId("idMymachineVerification").open();
                     let oTable=that.byId("Vermachinetabledata");
-                    that.onFilteredReqMovement(oTable);                 
+                    that.onFilteredReqMovement(oTable); 
+                    this.resetBlkClmWizVerify();                
                 }
             },
 
-            alltestApi: function(){
-                const payload ={
-                    "serial_number": "10152349",
-                    "last_verification_date": "2025-01-23",
-                    "tag_id": ""
-                  }
+            // alltestApi: function(){
+            //     const payload ={
+            //         "serial_number": "10152349",
+            //         "last_verification_date": "2025-01-23",
+            //         "tag_id": ""
+            //       }
                 
-                $.ajax({
-                    url:this.getAppModulePath()+"/MyMachinesCPI/machineverification",
-                    method:"POST",
-                    contentType: "application/json", // Specify content type
-                    data: JSON.stringify(payload),
-                    success: function (response) {
-                        debugger;
-                    },
-                    error: function (error) {
-                        debugger;
-                    }
-                })
-            },
+            //     $.ajax({
+            //         url:this.getAppModulePath()+"/MyMachinesCPI/machineverification",
+            //         method:"POST",
+            //         contentType: "application/json", // Specify content type
+            //         data: JSON.stringify(payload),
+            //         success: function (response) {
+            //             debugger;
+            //         },
+            //         error: function (error) {
+            //             debugger;
+            //         }
+            //     })
+            // },
 
             onVerifyTableRowData: async function(oEvent){
                 let localJsonModel=this.getOwnerComponent().getModel("localJsonModel"),
                 selectedDataVerify=oEvent.getSource().getSelectedContextPaths(),
-                machineTable=this.byId("Vermachinetabledata")
+                machineTable=this.byId("Vermachinetabledata"),
+                oBlkSubmitBtn = this.getView().byId("idSelectNxt"),
+                aSelectedItems = machineTable?.getSelectedItems();
+                if(aSelectedItems?.length){
+                    oBlkSubmitBtn?.setEnabled(true);
+                }else{
+                    oBlkSubmitBtn?.setEnabled(false);
+                }
                 if(machineTable){
                     let aSelectedRowData=machineTable?.getSelectedItem()?.getBindingContext()?.getObject();
                     localJsonModel.setProperty("/selectedRow",aSelectedRowData);
@@ -652,6 +660,11 @@ sap.ui.define([
                 var oBlkSubmitBtn = this.getView().byId("idBlkSubmitBtn");
                 oBlkSubmitBtn?.setEnabled(false);
                 this.resetAttachMdl();
+            },
+            resetBlkClmWizVerify: function () {
+                var oBlkSubmitBtn = this.getView().byId("idSelectNxt");
+                oBlkSubmitBtn?.setEnabled(false);
+                // this.resetAttachMdl();
             },
             onsubmission: function () {
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
@@ -1321,6 +1334,22 @@ sap.ui.define([
                         that.byId("idMymachineMovement").close();
                     }
                 })
+            },
+            onSubmitVerify: function(){
+                var that=this;
+                MessageBox.confirm(
+                    "Are you sure want to submit the request ?",{
+                        actions:[MessageBox.Action.YES,MessageBox.Action.NO],
+                        emphasizedAction:MessageBox.Action.YES,
+                        onClose: function (oAction){
+                            if(oAction == "YES"){
+                                that.onSelectVerified();
+                            }else{
+                                return;
+                            }
+                        }
+                    }
+                )
             },
 
             onSelectVerified: async function(){
