@@ -104,6 +104,9 @@
             },
             "oBlkUpldMdl": {
                 "type": "sap.ui.model.json.JSONModel"
+            },
+            "oLoggedInUsrMdl": {
+                "type": "sap.ui.model.json.JSONModel"
             }
         },
         "resources": {

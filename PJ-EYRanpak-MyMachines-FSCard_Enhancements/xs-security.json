@@ -8,12 +8,12 @@
       "description": "UAA"
     },
     {
-      "name": "uaa.mymachines",
-      "description": "My Machines Role"
+      "name": "$XSAPPNAME.my_machines_internal",
+      "description": "My Machines Internal User Role"
     },
     {
-      "name": "$XSAPPNAME.Display",
-      "description": "display"
+      "name": "$XSAPPNAME.my_machines_external",
+      "description": "My Machines External User Role"
     }
   ],
   "role-templates": [
@@ -25,10 +25,17 @@
       ]
     },
     {
-      "name": "MR_MY_MACHINES_FE_ROLE",
-      "description": "My Machines Role",
+      "name": "my_machines_internal",
+      "description": "generated",
       "scope-references": [
-        "uaa.mymachines"
+        "$XSAPPNAME.my_machines_internal"
+      ]
+    },
+    {
+      "name": "my_machines_external",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.my_machines_external"
       ]
     }
   ]

@@ -32,12 +32,13 @@
                         type="Emphasized"
                         press="onOpeningMV"
                         text="{i18n>MACHINE_VERIFY}"
-                        
+                        visible="{oLoggedInUsrMdl>/isExternalUser}"
                     />
                     <Button
                         type="Emphasized"
                         press="Ondownloadfn"
                         text="{i18n>MACHINE_MOVEMENT}"
+                        visible="{oLoggedInUsrMdl>/isExternalUser}"
                     />
                 </content>
             </OverflowToolbar>

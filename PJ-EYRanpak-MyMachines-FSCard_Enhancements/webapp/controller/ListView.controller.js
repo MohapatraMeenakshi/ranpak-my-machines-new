@@ -1535,7 +1535,7 @@ sap.ui.define([
                 // console.log("Retrieved Payload:", oPayload);
             // },
             createPayload: function () {
-                var oLoginUserModel = this.getView().getModel("loginUserModel");
+                var oLoginUserModel = this.getOwnerComponent().getModel("oLoggedInUsrMdl");
                 var requestorEmail = oLoginUserModel?.getProperty("/email");
                 let oTable = this.byId("MyMachineTableBulk"); 
                 let oSelectedItems = oTable.getSelectedItems();
@@ -1593,7 +1593,7 @@ sap.ui.define([
             },
 
             createPayloadSingleSelect: function(){
-                var oLoginUserModel = this.getView().getModel("loginUserModel");
+                var oLoginUserModel = this.getOwnerComponent().getModel("oLoggedInUsrMdl");
                 var requestorEmail = oLoginUserModel?.getProperty("/email");
                 let oTable = this.byId("mymachinetabledata"); 
                 let oSelectedItem = oTable.getSelectedItem();
