@@ -98,19 +98,7 @@
                         />
                     </customData>
                 </Column>
-                <!-- <Column
-                    width="7rem"
-                    minScreenWidth="Tablet"
-                    demandPopin="true"
-                >
-                    <Text text="{i18n>columnEndUser}" />
-                    <customData>
-                        <core:CustomData
-                            key="p13nData"
-                            value="{'columnKey': 'EndUserID', 'columnIndex': '6', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
-                        />
-                    </customData>
-                </Column> -->
+             
                 <Column
                     minScreenWidth="Desktop"
                     demandPopin="true"
@@ -271,10 +259,7 @@
 
                         <Text text="{SerialNumber}" />
                         <Text text="{LegacySerialNumber}" />
-                        <!-- <ObjectIdentifier
-                            title="{EndUserID}"
-                            text="{EndUserDescription}"
-                        /> -->
+
                         <ObjectIdentifier
                             title="{LocationDescription}"
                             text="{LocationID}"

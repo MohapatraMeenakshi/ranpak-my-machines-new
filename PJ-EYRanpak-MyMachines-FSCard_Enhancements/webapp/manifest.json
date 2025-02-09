@@ -107,20 +107,15 @@
             },
             "oLoggedInUsrMdl": {
                 "type": "sap.ui.model.json.JSONModel"
+            },
+            "oSrvModel": {
+                "type": "sap.ui.model.json.JSONModel"
             }
         },
         "resources": {
             "css": [
                 {
                     "uri": "css/style.css"
-                }
-            ],
-            "js": [
-                {
-                    "uri": "artifacts/jszip.js"
-                },
-                {
-                    "uri": "artifacts/xlsx.js"
                 }
             ]
         },

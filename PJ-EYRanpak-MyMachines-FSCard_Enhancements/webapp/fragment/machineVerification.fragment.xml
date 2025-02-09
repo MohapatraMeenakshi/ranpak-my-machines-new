@@ -55,15 +55,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <!-- <Column minScreenWidth="Tablet">
-                                    <Text text="{i18n>columnMachineType}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'MachineType', 'columnIndex': '3', 'leadingProperty': 'MachineType', 'sortProperty': 'MachineType', 'filterProperty': 'MachineType'}"
-                                        />
-                                    </customData>
-                                </Column> -->
+                                
                                 <Column
                                     width="7rem"
                                     minScreenWidth="Tablet"
@@ -92,19 +84,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <!-- <Column
-                                    width="7rem"
-                                    minScreenWidth="Tablet"
-                                    demandPopin="true"
-                                >
-                                    <Text text="{i18n>columnEndUser}" />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'EndUserID', 'columnIndex': '5', 'leadingProperty': 'EndUserID', 'sortProperty': 'EndUserID', 'filterProperty': 'EndUserID'}"
-                                        />
-                                    </customData>
-                                </Column> -->
+                               
                                 <Column
                                     minScreenWidth="Desktop"
                                     demandPopin="true"
@@ -184,21 +164,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <!-- <Column
-                                    width="6rem"
-                                    minScreenWidth="XXLarge"
-                                    demandPopin="true"
-                                >
-                                    <Text
-                                        text="{i18n>columnInstallationDate}"
-                                    />
-                                    <customData>
-                                        <core:CustomData
-                                            key="p13nData"
-                                            value="{'columnKey': 'InstallationDate', 'columnIndex': '13', 'leadingProperty': 'InstallationDate', 'sortProperty': 'InstallationDate', 'filterProperty': 'InstallationDate'}"
-                                        />
-                                    </customData>
-                                </Column> -->
+                                
                             </columns>
                             <items>
                                 <ColumnListItem>
@@ -208,28 +174,17 @@
                                             text="{CustomerID}"
                                         />
                                         <Text text="{EquipmentDescription}" />
-
-                                        <!-- <Text text="{MachineType}" /> -->
-
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
-                                        <!-- <ObjectIdentifier
-                                            title="{EndUserID}"
-                                            text="{EndUserDescription}"
-                                        /> -->
                                         <ObjectIdentifier
                                             title="{LocationDescription}"
                                             text="{LocationID}"
                                         />
 
                                         <Text text="{LocationStreet}" />
-
                                         <Text text="{LocationCity}" />
-
                                         <Text text="{LocationZipPostalCode}" />
-
                                         <Text text="{SalesOrder}" />
-
                                         <Text
                                             text="{
                          path: 'VerificationDate',
@@ -239,22 +194,11 @@
                                         }
                         }"
                                         />
-
-                                        <!-- <Text
-                                            text="{
-                         path: 'InstallationDate',
-                                type: 'sap.ui.model.type.Date',
-                                formatOptions: {
-                                        pattern: 'yyyy/MM/dd',UTC:true
-                                        }
-                        }"
-                                        /> -->
                                     </cells>
                                 </ColumnListItem>
                             </items>
                         </Table>
-                    </HBox>
-                    
+                    </HBox>    
                 </WizardStep>
                 </Wizard>
         </content>

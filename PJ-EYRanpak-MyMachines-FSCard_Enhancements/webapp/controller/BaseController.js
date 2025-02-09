@@ -16,37 +16,18 @@ sap.ui.define([
 			oAttachmentMdl.setProperty("/results", []);
 			oAttachmentMdl.refresh(true);
 		},
-		// getUserDetails: function () {
-		// 	var oModulePath = this.getAppModulePath();
-		// 	var sUrl = oModulePath + "/user-api/currentUser";
-		// 	var oSrvModel = new JSONModel();
-		// 	var oResltDta;
-		// 	oSrvModel.loadData(sUrl, true, "GET", false, false);
-		// 	oSrvModel.attachRequestCompleted(function (oEvent) {
-		// 		if (oEvent.getParameter("success")) {
-		// 			oResltDta = oEvent.getSource().getData();
-		// 		} else {
-		// 			MessageToast.show("Error in Retrieving User Details");
-		// 		}
-		// 	}.bind(this));
-		// 	oSrvModel.attachRequestFailed(function (oEvent) {
-		// 		MessageToast.show("Error in Retrieving User Details");
-		// 	}.bind(this));
-		// }
 		getUserDetails: function () {
 			var oModulePath = this.getAppModulePath();
 			var sUrl = oModulePath + "/user-api/currentUser";
 			var oLoginUserModel = this.getOwnerComponent().getModel("oLoggedInUsrMdl");
-			var oSrvModel = new JSONModel();
+			var oSrvModel = this.getOwnerComponent().getModel("oSrvModel");
 			oSrvModel.loadData(sUrl, true, "GET", false, false);
 
 			oSrvModel.attachRequestCompleted(function (oEvent) {
 				if (oEvent.getParameter("success")) {
 					var oResltDta = oEvent.getSource().getData();
-					// console.log("User Data:", oResltDta); // Debug: Check if data is retrieved
-					oLoginUserModel.setData(oResltDta); // Save data to the model
+					oLoginUserModel.setData(oResltDta); 
 					
-					//Check for External User
 					var oAppScope = oResltDta.scopes;
 					oLoginUserModel.setProperty("/isExternalUser", false);
 					for (var i = 0; i < oAppScope.length; i++) {
