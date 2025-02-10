@@ -92,19 +92,19 @@ sap.ui.define([
                 //HASH Check End
             },
             onFilteredReqMovement: function (oTable) {
-                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
-                    oFilterTabMyMachine = localJsonModel.getProperty("/filterArr"),
-                    oBinding = oTable.getBinding("items");
-                let oFilters = oFilterTabMyMachine?.map(group => {
+                var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
+                var FilterTabMyMachine = localJsonModel.getProperty("/filterArr");
+                var oBinding = oTable.getBinding("items");
+                let aFilters = FilterTabMyMachine?.map(group => {
                     return new sap.ui.model.Filter({
-                        filters: group.oFilters.map(filter => {
+                        filters: group.aFilters.map(filter => {
                             return new sap.ui.model.Filter(filter.sPath, filter.sOperator, filter.oValue1);
                         }),
                         and: group._bMultiFilter 
                     });
                 });
                 if (oBinding) {
-                    oBinding.filter(oFilters);
+                    oBinding.filter(aFilters);
                 }
             },
             formFiltersForTable: function (oBindingParam, oFiltrBar, oSelctdFiltr) {
@@ -871,7 +871,7 @@ sap.ui.define([
             },
 
             onSelectBulkEndUserNo: function(oEvent){
-                let oVal = oEvent?.getSource()?.getValue(),
+                let oVal = oEvent?.getSource()?.getSelectedKey(),
                 localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
 
                 endUserName= oEvent?.getParameter("selectedItem")?.getAdditionalText();
@@ -880,8 +880,8 @@ sap.ui.define([
                     let selectedRow = oEvent.getSource().getParent(); 
                     let cells = selectedRow.getCells();
 
-                    cells[6]?.setSelectedKey(oVal); 
-                    cells[7]?.setValue(endUserName); 
+                    cells[7]?.setSelectedKey(oVal); 
+                    cells[6]?.setValue(endUserName); 
                     cells[6]?.setValueState("None");
                     cells[7]?.setValueState("None");
                     let rowContext = selectedRow.getBindingContext();
@@ -901,8 +901,8 @@ sap.ui.define([
                     let selectedRow = oEvent.getSource().getParent(); 
                     let cells = selectedRow.getCells();
 
-                    cells[6]?.setSelectedKey(oEndUserNo); 
-                    cells[7]?.setValue(oVal); 
+                    cells[7]?.setSelectedKey(oEndUserNo); 
+                    cells[6]?.setValue(oVal); 
                     cells[6]?.setValueState("None");
                     cells[7]?.setValueState("None");
                     let rowContext = selectedRow.getBindingContext();
@@ -1018,7 +1018,7 @@ sap.ui.define([
             },
 
             fnLiveCheckEndUserNoSingleTransfer: function(oEvent){
-                this.fnLiveCheckField(oEvent);
+                this.fnLiveCheckFieldName(oEvent);
                 let oSelectedKey = oEvent?.getSource()?.getSelectedKey();
                 if(!oSelectedKey){
                     this.byId("transferEndUserName")?.setValue(null);
@@ -1027,13 +1027,13 @@ sap.ui.define([
                 }
             },
 
-            fnLiveCheckEndUserNoSingleMove: function(oEvent){
+            fnLiveCheckEndUserNameSingleMove: function(oEvent){
                 this.fnLiveCheckField(oEvent);
                 let oSelectedKey = oEvent?.getSource()?.getSelectedKey();
                 if(!oSelectedKey){
-                    this.byId("inputEndUserName")?.setValue(null);
-                    this.byId("inputEndUserName")?.setSelectedKey(null);
-                    this.byId("inputEndUserName")?.setValueState("Error"); 
+                    this.byId("inputEndUserNo")?.setValue(null);
+                    this.byId("inputEndUserNo")?.setSelectedKey(null);
+                    this.byId("inputEndUserNo")?.setValueState("Error"); 
                 }
             },
 
@@ -1043,19 +1043,19 @@ sap.ui.define([
                 if(!oSelectedKey){
                     let oSelectedRow = oEvent?.getSource()?.getParent(),
                         oCells = oSelectedRow?.getCells();
-                    oCells[7]?.setValue(null); 
-                    oCells[7]?.setValueState("Error"); 
-                    oCells[7]?.setSelectedKey(null); 
+                    // oCells[7]?.setValue(null); 
+                    // oCells[7]?.setValueState("Error"); 
+                    // oCells[7]?.setSelectedKey(null); 
                 }
             },
             fnLiveCheckEndUserNameBulk: function(oEvent){
                 this.fnLiveCheckFieldName(oEvent);
-                let oSelectedKey = oEvent?.getSource()?.getSelectedKey();
-                if(!oSelectedKey){
-                    let oSelectedRow = oEvent?.getSource()?.getParent(), 
-                        oCells = oSelectedRow?.getCells();
+                // let oSelectedKey = oEvent?.getSource()?.getSelectedKey();
+                // if(!oSelectedKey){
+                //     let oSelectedRow = oEvent?.getSource()?.getParent(), 
+                //         oCells = oSelectedRow?.getCells();
 
-                }
+                // }
             },
 
             fnLiveCheckFieldName: function(oEvent){
@@ -1319,13 +1319,13 @@ sap.ui.define([
 
                 if (oSelectedDataPath?.length) {
                     localJsonModel.setProperty("/isClickedRow", true);
-                    this.fnSetNewEndUserDropdown(null, oEvent?.getParameter("listItem")?.getCells()[6], true);
-                    this.fnSetNewEndUserNameDropdown(null, oEvent?.getParameter("listItem")?.getCells()[7], true);
+                    this.fnSetNewEndUserDropdown(null, oEvent?.getParameter("listItem")?.getCells()[7], true);
+                    this.fnSetNewEndUserNameDropdown(null, oEvent?.getParameter("listItem")?.getCells()[6], true);
 
                 }else{
-                    oEvent?.getParameter("listItem")?.getCells()[6]?.setSelectedKey(null);
-                    oEvent?.getParameter("listItem")?.getCells()[6]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[7]?.setSelectedKey(null);
                     oEvent?.getParameter("listItem")?.getCells()[7]?.setValue(null);
+                    oEvent?.getParameter("listItem")?.getCells()[6]?.setValue(null);
                     oEvent?.getParameter("listItem")?.getCells()[8]?.setValue(null);
                     oEvent?.getParameter("listItem")?.getCells()[9]?.setValue(null);
                     oEvent?.getParameter("listItem")?.getCells()[10]?.setValue(null);
@@ -1367,13 +1367,14 @@ sap.ui.define([
                 let oDateOfMove = formatDate(localJsonModel.getProperty("/bulkDateOfMove")),
                     oComments = localJsonModel.getProperty("/bulkGlobalComment"),
                     oCustomerId = (oSelectedItems[0]?.getCells())[0]?.getText(),
+                    oCustomerName = (oSelectedItems[0]?.getCells())[0]?.getTitle(),
                     oSelectedItemData=[];
 
                 oSelectedItems.forEach((oItem) => {
                     let oItemData = oItem.getBindingContext().getObject(), 
                         oCells = oItem.getCells(),
-                        oNewEndUserID =oCells[6].getValue(),
-                        oNewEndUserLocation=oCells[7].getValue(),
+                        oNewEndUserID =oCells[7].getValue(),
+                        oNewEndUserLocation=oCells[6].getValue(),
                         oNewDistributorNumber=oCells[8].getValue(),
                         oNewDistributorName=oCells[9].getValue(),
                         oNewDistributorAddress=oCells[10].getValue(),
@@ -1398,10 +1399,12 @@ sap.ui.define([
                     dateOfMove: oDateOfMove || "",
                     comments: oComments || "",
                     customerID: oCustomerId || "",
+                    customerName: oCustomerName || "",
                     requestedBy: oRequestorEmail,
                     selectedItems: oSelectedItemData,
                 };
                 localJsonModel.setProperty("/generatedPayload", payload);
+                
             },
 
             createPayloadSingleSelect: function(){
@@ -1450,10 +1453,12 @@ sap.ui.define([
                     dateOfMove: oDateOfMove || "",
                     comments: oComments || "",
                     customerID:oItemData.CustomerID,
+                    customerName:oItemData.CustomerDescription,
                     requestedBy: oRequestorEmail,
                     selectedItems: oSelectedItemData
                 };
                 localJsonModel.setProperty("/generatedPayload", payload);
+                
             },
            fnFormatDate: function(date){
                 let oDate = new Date(date),
@@ -1569,18 +1574,18 @@ sap.ui.define([
                     }
                 });
             },
-            onSelectEndUserNo: function(oEvent){
+            onSelectEndUserName: function(oEvent){
                 var oSelectedItemText = oEvent?.getParameter("selectedItem")?.getAdditionalText();
                 if(oSelectedItemText){
-                    this.byId("inputEndUserName")?.setSelectedKey(oSelectedItemText);
-                    this.byId("inputEndUserName")?.setValue(oSelectedItemText);
-                    this.byId("inputEndUserName")?.setValueState("None");
+                    this.byId("inputEndUserNo")?.setSelectedKey(oSelectedItemText);
+                    this.byId("inputEndUserNo")?.setValue(oSelectedItemText);
                     this.byId("inputEndUserNo")?.setValueState("None");
+                    this.byId("inputEndUserName")?.setValueState("None");
                 }else{
-                    this.byId("inputEndUserName")?.setValueState("Error");
                     this.byId("inputEndUserNo")?.setValueState("Error");
-                    this.byId("inputEndUserName")?.setSelectedKey(null);
-                    this.byId("inputEndUserName")?.setValue(null);
+                    this.byId("inputEndUserName")?.setValueState("Error");
+                    this.byId("inputEndUserNo")?.setSelectedKey(null);
+                    this.byId("inputEndUserNo")?.setValue(null);
                 }
                 
             },
@@ -1614,15 +1619,15 @@ sap.ui.define([
                 }
 
             },
-            onSelectTransferEndUserNo: function(oEvent){
+            onSelectTransferEndUserName: function(oEvent){
                 var oSelectedItem2=oEvent?.getParameter("selectedItem")?.getAdditionalText();
                 if(oSelectedItem2){
-                    this.byId("transferEndUserName").setSelectedKey(oSelectedItem2);
-                    this.byId("transferEndUserName").setValue(oSelectedItem2);
-                    this.byId("transferEndUserName").setValueState("None");
+                    this.byId("inputTransferEndUserNo").setSelectedKey(oSelectedItem2);
+                    this.byId("inputTransferEndUserNo").setValue(oSelectedItem2);
+                    this.byId("inputTransferEndUserNo").setValueState("None");
                 }else{
-                    this.byId("transferEndUserName")?.setSelectedKey(null);
-                    this.byId("transferEndUserName")?.setValue(null);
+                    this.byId("inputTransferEndUserNo")?.setSelectedKey(null);
+                    this.byId("inputTransferEndUserNo")?.setValue(null);
                 }
             },
             nextStepNavigation: function (selectedDataPath) {

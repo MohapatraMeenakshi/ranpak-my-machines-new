@@ -389,11 +389,11 @@
                                         />
                                     </customData>
                                 </Column>
-                                 <Column
+                                <Column
                                    
                                 >
                                     <Text
-                                        text="{i18n>NewEndUserNo}"
+                                        text="{i18n>NewEndUserName}"
                                     />
                                     <customData>
                                         <core:CustomData
@@ -406,7 +406,7 @@
                                    
                                 >
                                     <Text
-                                        text="{i18n>NewEndUserName}"
+                                        text="{i18n>NewEndUserNo}"
                                     />
                                     <customData>
                                         <core:CustomData
@@ -508,34 +508,35 @@
                                         }
                         }"
                                         />
-                                      
-                                        <ComboBox
-                                        id="idBulkinputEndUserNo"
-                                        showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckEndUserNoBulk"
-                                        selectionChange="onSelectBulkEndUserNo"
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{ID}"
-                                                text="{ID}"
-                                                additionalText="{Description}"
-                                            />
-                                        </items>
-                                    </ComboBox>
-                                    <ComboBox
-                                        width="15rem"
+                                        
+                                    <ComboBox                                       
                                         id="idBulkinputEndUserName"
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
                                         change="fnLiveCheckEndUserNameBulk"
+                                         selectionChange="onSelectBulkEndUserNo"
                                     >
                                         <items>
                                             <core:ListItem
                                                 key="{ID}"
                                                 text="{Description}"
                                                 additionalText="{ID}"
+                                            />
+                                        </items>
+                                    </ComboBox>
+                                    <ComboBox
+                                        width="15rem"
+                                        id="idBulkinputEndUserNo"
+                                        showSecondaryValues="true"
+                                        items="{path : '/ZC_MyMachinesLocations'}"
+                                        change="fnLiveCheckEndUserNoBulk"
+                                       
+                                    >
+                                        <items>
+                                            <core:ListItem
+                                                key="{ID}"
+                                                text="{ID}"
+                                                additionalText="{Description}"
                                             />
                                         </items>
                                     </ComboBox>
@@ -620,6 +621,20 @@
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
+                                    width="25%"
+                                >
+                                    <Label
+                                        text="{i18n>CustomerName}"
+                                        design="Bold"
+                                    />
+                                    <Text
+                                        text="{localJsonModel>/selectedRowFormData/CustomerDescription}"
+                                        id="customerName"
+                                        width="100%"
+                                    />
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
                                     width="20%"
                                 >
                                     <Label
@@ -632,23 +647,36 @@
                                         width="100%"
                                     />
                                 </VBox>
-                                <VBox
+                                
+                               
+                            </HBox>
+                            <HBox class="sapUiSmallMarginBegin">
+                              <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
                                     <Label
-                                        text="{i18n>CustomerName}"
+                                        text="{i18n>NewEndUserName}"
+                                        required="true"
                                         design="Bold"
                                     />
-                                    <Text
-                                        text="{localJsonModel>/selectedRowFormData/CustomerDescription}"
-                                        id="customerName"
-                                        width="100%"
-                                    />
+                                     <ComboBox          
+                                        id="inputEndUserName"
+                                        showSecondaryValues="true"
+                                        items="{path : '/ZC_MyMachinesLocations'}"
+                                        selectionChange="onSelectEndUserName"
+                                        change="fnLiveCheckFieldName"                 
+                                    >
+                                        <items>
+                                            <core:ListItem
+                                                key="{ID}"
+                                                text="{Description}"
+                                                additionalText="{ID}"
+                                            />
+                                        </items>
+                                    </ComboBox>
+                                   
                                 </VBox>
-                               
-                            </HBox>
-                            <HBox class="sapUiSmallMarginBegin">
                              <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
@@ -662,9 +690,10 @@
                                         id="inputEndUserNo"
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
-                                        selectionChange="onSelectEndUserNo"
-                                        change="fnLiveCheckEndUserNoSingleMove"
+                                        change="fnLiveCheckField"
                                     >
+                                     <!-- selectionChange="onSelectEndUserNo"
+                                        change="fnLiveCheckEndUserNoSingleMove" -->
                                         <items>
                                             <core:ListItem
                                                 key="{ID}"
@@ -672,37 +701,9 @@
                                                 additionalText="{Description}"
                                             />
                                         </items>
-                                    </ComboBox>
-                                    	
+                                    </ComboBox>                                   	
                                    
-                                </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="20%"
-                                >
-                                    <Label
-                                        text="{i18n>NewEndUserName}"
-                                        required="true"
-                                        design="Bold"
-                                    />
-                                     <ComboBox
-                                        width="15rem"
-                                        id="inputEndUserName"
-                                        showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckFieldName"
-                                        
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{ID}"
-                                                text="{Description}"
-                                                additionalText="{ID}"
-                                            />
-                                        </items>
-                                    </ComboBox>
-                                   
-                                </VBox>
+                                </VBox>                          
                               
                                 <VBox class="sapUiSmallMargin" width="20%">
                                     <Label
@@ -796,19 +797,6 @@
                                     width="15%"
                                 >
                                     <Label
-                                        text="{i18n>CustomerNo}"
-                                        design="Bold"
-                                    />
-                                    <Text
-                                        id="customerNoDisplay"
-                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
-                                    />
-                                </VBox>
-                                <VBox
-                                    class="sapUiSmallMargin"
-                                    width="15%"
-                                >
-                                    <Label
                                         text="{i18n>CustomerName}"
                                         design="Bold"
                                     />
@@ -823,6 +811,31 @@
                                     width="15%"
                                 >
                                     <Label
+                                        text="{i18n>CustomerNo}"
+                                        design="Bold"
+                                    />
+                                    <Text
+                                        id="customerNoDisplay"
+                                        text="{localJsonModel>/selectedRowFormData/CustomerID}"
+                                    />
+                                </VBox>
+                                
+                            
+                                <VBox class="sapUiSmallMargin"  width="15%">
+                                <Label text="{i18n>NewEndUserName}" design="Bold" required="true"/>
+                                    <ComboBox  id="transferEndUserName" showSecondaryValues="true" items="{path:'/ZC_MyMachinesLocations'}"
+                                     selectionChange="onSelectTransferEndUserName"
+                                        change="fnLiveCheckFieldName">
+                                    <items>
+                                    <core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"></core:ListItem>
+                                    </items>
+                                    </ComboBox>
+                                </VBox>
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                   width="20%"
+                                >
+                                    <Label
                                         text="{i18n>NewEndUserNo}"
                                         required="true"
                                         design="Bold"
@@ -830,12 +843,14 @@
                                     
                                      <ComboBox
                                         id="inputTransferEndUserNo"
+                                        width="15rem"
                                         showSecondaryValues="true"
                                         items="{path : '/ZC_MyMachinesLocations'}"
-                                        selectionChange="onSelectTransferEndUserNo"
-                                        change="fnLiveCheckEndUserNoSingleTransfer"
+                                        change="fnLiveCheckField" 
 
                                     >
+                                    <!-- selectionChange="onSelectTransferEndUserNo"
+                                        change="fnLiveCheckEndUserNoSingleTransfer" -->
                                         <items>
                                             <core:ListItem
                                                 key="{ID}"
@@ -843,15 +858,6 @@
                                                 additionalText="{Description}"
                                             />
                                         </items>
-                                    </ComboBox>
-                                </VBox>
-                                <VBox class="sapUiSmallMargin" width="20%">
-                                <Label text="{i18n>NewEndUserName}" design="Bold" required="true"/>
-                                    <ComboBox width="15rem" id="transferEndUserName" showSecondaryValues="true" items="{path:'/ZC_MyMachinesLocations'}"
-                                    change="fnLiveCheckFieldName">
-                                    <items>
-                                    <core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"></core:ListItem>
-                                    </items>
                                     </ComboBox>
                                 </VBox>
                                 
