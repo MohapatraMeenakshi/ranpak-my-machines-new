@@ -18,10 +18,10 @@ sap.ui.define([
 		},
 		getUserDetails: function () {
 			var oModulePath = this.getAppModulePath();
-			var sUrl = oModulePath + "/user-api/currentUser";
+			var oUrl = oModulePath + "/user-api/currentUser";
 			var oLoginUserModel = this.getOwnerComponent().getModel("oLoggedInUsrMdl");
 			var oSrvModel = this.getOwnerComponent().getModel("oSrvModel");
-			oSrvModel.loadData(sUrl, true, "GET", false, false);
+			oSrvModel.loadData(oUrl, true, "GET", false, false);
 
 			oSrvModel.attachRequestCompleted(function (oEvent) {
 				if (oEvent.getParameter("success")) {
