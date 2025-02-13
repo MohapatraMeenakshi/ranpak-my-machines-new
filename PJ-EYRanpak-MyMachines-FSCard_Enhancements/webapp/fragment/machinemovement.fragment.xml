@@ -102,7 +102,20 @@
                                     </HBox>
                                 </HBox>
                             </VBox>
+                          
                         </HBox>
+                        <HBox width="50rem">
+                        <VBox >
+                        <HBox > <Title text="{i18n>MoveTitle}"  
+                                    class="sapUiTinyMarginEnd"/> 
+                        <Text text="{i18n>MoveMsg}" /></HBox>
+                        <HBox>
+                         <Title text="{i18n>TransferTitle}" 
+                                    class="sapUiTinyMarginEnd"/> 
+                          <Text text="{i18n>TransferMsg}" />
+                          </HBox>
+                                        </VBox>
+                                        </HBox>
                     </layout:Grid>
                 </WizardStep>
                 <WizardStep
