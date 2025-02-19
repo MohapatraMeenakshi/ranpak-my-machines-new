@@ -81,13 +81,13 @@
                     <MultiComboBox
                         id="inputLocations"
                         showSecondaryValues="true"
-                        items="{path : '/ZC_MyMachinesLocations'}"
+                        items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
                     >
                         <items>
                             <core:ListItem
-                                key="{ID}"
-                                text="{Description}"
-                                additionalText="{ID}"
+                                key="{oLocSrvModel>ID}"
+                                text="{oLocSrvModel>Description}"
+                                additionalText="{oLocSrvModel>ID}"
                             />
                         </items>
                     </MultiComboBox>

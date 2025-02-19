@@ -20,7 +20,6 @@
                 <Label
                     text="{i18n>reqType}"
                     design="Bold"
-                    
                 />
                 <Text
                     text="{= ${localJsonModel>/isBulk} ? 'Bulk' : 'Single' }"
@@ -29,7 +28,6 @@
                 <Label
                     text="{i18n>movementType}"
                     design="Bold"
-                    
                 />
                 <Text
                     text="{= ${localJsonModel>/isMove} ? 'Move' : (${localJsonModel>/isTransfer} ? 'Transfer' : '' )}"
@@ -72,8 +70,8 @@
                                     <Label text="{i18n>Bulk}" />
                                 </HBox>
                             </VBox>
-                            
-                            <VBox >
+
+                            <VBox>
                                 <Label
                                     text="{i18n>movementType}"
                                     design="Bold"
@@ -102,56 +100,66 @@
                                     </HBox>
                                 </HBox>
                             </VBox>
-                          
                         </HBox>
                         <HBox width="50rem">
-                        <VBox >
-                        <HBox > <Title text="{i18n>MoveTitle}"  
-                                    class="sapUiTinyMarginEnd"/> 
-                        <Text text="{i18n>MoveMsg}" /></HBox>
-                        <HBox>
-                         <Title text="{i18n>TransferTitle}" 
-                                    class="sapUiTinyMarginEnd"/> 
-                          <Text text="{i18n>TransferMsg}" />
-                          </HBox>
-                                        </VBox>
-                                        </HBox>
+                            <VBox>
+                                <HBox>
+                                    <Title
+                                        text="{i18n>MoveTitle}"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Text text="{i18n>MoveMsg}" />
+                                </HBox>
+                                <HBox>
+                                    <Title
+                                        text="{i18n>TransferTitle}"
+                                        class="sapUiTinyMarginEnd"
+                                    />
+                                    <Text text="{i18n>TransferMsg}" />
+                                </HBox>
+                            </VBox>
+                        </HBox>
                     </layout:Grid>
                 </WizardStep>
                 <WizardStep
                     id="myMachineWizard"
                     title="{i18n>WIZ_STEP_2_SINGLE}"
                 >
-                        <HBox visible="{localJsonModel>/isBulk}" >
-                            
-                            <VBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
-                                <Label required="true" text="{i18n>DateMove}"  design="Bold"/>
-                                 
-                                       <DatePicker
-                                       id="idDatePicker"
-                                            value="{
+                    <HBox visible="{localJsonModel>/isBulk}">
+                        <VBox class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                            <Label
+                                required="true"
+                                text="{i18n>DateMove}"
+                                design="Bold"
+                            />
+
+                            <DatePicker
+                                id="idDatePicker"
+                                value="{
                                                 path: 'localJsonModel>/bulkDateOfMove',
                                                 type: 'sap.ui.model.type.Date',
                                                 formatOptions: {
                                                     pattern: 'yyyy-MM-dd'
                                                 }
                                             }"
-                                            width="88%"
-                                            change="fnChangeDatePicker"
-                                        />
-
-                            
-                            </VBox>
-                            <VBox class="sapUiSmallMarginEnd">
-                                <Label text="{i18n>comment}" design="Bold"/>
-                                 <TextArea
-                                            id="idCommentBulk"
-                                            maxLength="250"
-                                            rows="2" cols="100"
-                                            value="{localJsonModel>/bulkGlobalComment}"
-                                        />
-                            </VBox>
-                        </HBox>
+                                width="88%"
+                                change="fnChangeDatePicker"
+                            />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label
+                                text="{i18n>comment}"
+                                design="Bold"
+                            />
+                            <TextArea
+                                id="idCommentBulk"
+                                maxLength="250"
+                                rows="2"
+                                cols="100"
+                                value="{localJsonModel>/bulkGlobalComment}"
+                            />
+                        </VBox>
+                    </HBox>
                     <HBox>
                         <Table
                             visible="{= ${localJsonModel>/isBulk} === false}"
@@ -182,7 +190,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                
+
                                 <Column
                                     width="7rem"
                                     minScreenWidth="Tablet"
@@ -211,7 +219,7 @@
                                         />
                                     </customData>
                                 </Column>
-                               
+
                                 <Column
                                     minScreenWidth="Desktop"
                                     demandPopin="true"
@@ -261,7 +269,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                
+
                                 <Column
                                     width="6rem"
                                     minScreenWidth="XXLarge"
@@ -277,7 +285,6 @@
                                         />
                                     </customData>
                                 </Column>
-                               
                             </columns>
                             <items>
                                 <ColumnListItem>
@@ -289,7 +296,7 @@
                                         <Text text="{EquipmentDescription}" />
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
-                                       
+
                                         <ObjectIdentifier
                                             title="{LocationDescription}"
                                             text="{LocationID}"
@@ -301,7 +308,6 @@
 
                                         <Text text="{LocationZipPostalCode}" />
 
-
                                         <Text
                                             text="{
                          path: 'VerificationDate',
@@ -311,8 +317,6 @@
                                         }
                         }"
                                         />
-
-                                      
                                     </cells>
                                 </ColumnListItem>
                             </items>
@@ -329,7 +333,7 @@
                             items="{/ZC_MyMachines}"
                         >
                             <columns>
-                                <Column > 
+                                <Column>
                                     <Text text="{i18n>columnDistributor}" />
                                     <customData>
                                         <core:CustomData
@@ -349,7 +353,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                
+
                                 <Column
                                     width="7rem"
                                     minScreenWidth="Tablet"
@@ -363,9 +367,7 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                   
-                                >
+                                <Column>
                                     <Text
                                         text="{i18n>columnLegacySerialNumber}"
                                     />
@@ -376,10 +378,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                
-                                <Column
-                                
-                                >
+
+                                <Column>
                                     <Text text="{i18n>columnEndUser}" />
                                     <customData>
                                         <core:CustomData
@@ -388,10 +388,8 @@
                                         />
                                     </customData>
                                 </Column>
-                               
-                                 <Column
-                                   
-                                >
+
+                                <Column>
                                     <Text
                                         text="{i18n>columnVerificationDate}"
                                     />
@@ -402,12 +400,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                   
-                                >
-                                    <Text
-                                        text="{i18n>NewEndUserName}"
-                                    />
+                                <Column>
+                                    <Text text="{i18n>NewEndUserName}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -415,12 +409,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                 <Column
-                                   
-                                >
-                                    <Text
-                                        text="{i18n>NewEndUserNo}"
-                                    />
+                                <Column>
+                                    <Text text="{i18n>NewEndUserNo}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -428,12 +418,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                   visible="{localJsonModel>/isTransfer}"
-                                >
-                                    <Text
-                                        text="{i18n>distributorNo}"
-                                    />
+                                <Column visible="{localJsonModel>/isTransfer}">
+                                    <Text text="{i18n>distributorNo}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -441,12 +427,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                    visible="{localJsonModel>/isTransfer}"
-                                >
-                                    <Text
-                                        text="{i18n>distributorName}"
-                                    />
+                                <Column visible="{localJsonModel>/isTransfer}">
+                                    <Text text="{i18n>distributorName}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -454,12 +436,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                    visible="{localJsonModel>/isTransfer}"
-                                >
-                                    <Text
-                                        text="{i18n>distributorAdd}"
-                                    />
+                                <Column visible="{localJsonModel>/isTransfer}">
+                                    <Text text="{i18n>distributorAdd}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -467,12 +445,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                    visible="{localJsonModel>/isTransfer}"
-                                >
-                                    <Text
-                                        text="{i18n>distributorState}"
-                                    />
+                                <Column visible="{localJsonModel>/isTransfer}">
+                                    <Text text="{i18n>distributorState}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -480,12 +454,8 @@
                                         />
                                     </customData>
                                 </Column>
-                                <Column
-                                    visible="{localJsonModel>/isTransfer}"
-                                >
-                                    <Text
-                                        text="{i18n>distributorCntry}"
-                                    />
+                                <Column visible="{localJsonModel>/isTransfer}">
+                                    <Text text="{i18n>distributorCntry}" />
                                     <customData>
                                         <core:CustomData
                                             key="p13nData"
@@ -493,8 +463,6 @@
                                         />
                                     </customData>
                                 </Column>
-                               
-                             
                             </columns>
                             <items>
                                 <ColumnListItem>
@@ -503,7 +471,7 @@
                                             title="{CustomerDescription}"
                                             text="{CustomerID}"
                                         />
-                                      
+
                                         <Text text="{EquipmentDescription}" />
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
@@ -511,7 +479,7 @@
                                             title="{LocationDescription}"
                                             text="{LocationID}"
                                         />
-                                      
+
                                         <Text
                                             text="{
                          path: 'VerificationDate',
@@ -521,67 +489,62 @@
                                         }
                         }"
                                         />
-                                        
-                                    <ComboBox                                       
-                                        id="idBulkinputEndUserName"
-                                        showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckEndUserNameBulk"
-                                         selectionChange="onSelectBulkEndUserNo"
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{ID}"
-                                                text="{Description}"
-                                                additionalText="{ID}"
-                                            />
-                                        </items>
-                                    </ComboBox>
-                                    <ComboBox
-                                        width="15rem"
-                                        id="idBulkinputEndUserNo"
-                                        showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckEndUserNoBulk"
-                                       
-                                    >
-                                        <items>
-                                            <core:ListItem
-                                                key="{ID}"
-                                                text="{ID}"
-                                                additionalText="{Description}"
-                                            />
-                                        </items>
-                                    </ComboBox>
-                                     <Input
+
+                                        <ComboBox
+                                            id="idBulkinputEndUserName"
+                                            showSecondaryValues="true"
+                                            items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
+                                            change="fnLiveCheckEndUserNameBulk"
+                                            selectionChange="onSelectBulkEndUserNo"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    key="{oLocSrvModel>ID}"
+                                                    text="{oLocSrvModel>Description}"
+                                                    additionalText="{oLocSrvModel>ID}"
+                                                />
+                                            </items>
+                                        </ComboBox>
+                                        <ComboBox
+                                            width="15rem"
+                                            id="idBulkinputEndUserNo"
+                                            showSecondaryValues="true"
+                                            items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
+                                            change="fnLiveCheckEndUserNoBulk"
+                                        >
+                                            <items>
+                                                <core:ListItem
+                                                    key="{oLocSrvModel>ID}"
+                                                    text="{oLocSrvModel>ID}"
+                                                    additionalText="{oLocSrvModel>Description}"
+                                                />
+                                            </items>
+                                        </ComboBox>
+                                        <Input
                                             value="{distributorNo}"
                                             editable="false"
                                         />
-                                         <Input
+                                        <Input
                                             value="{distributorName}"
                                             editable="false"
                                         />
-                                         <Input
+                                        <Input
                                             value="{distributorAdd}"
                                             editable="false"
                                         />
-                                         <Input
+                                        <Input
                                             value="{distributorState}"
                                             editable="false"
                                         />
-                                         <Input
+                                        <Input
                                             value="{distributorCntry}"
                                             editable="false"
                                         />
-                                      
-
-                                        
                                     </cells>
                                 </ColumnListItem>
                             </items>
                         </Table>
                     </HBox>
-                  
                 </WizardStep>
                 <WizardStep
                     id="fillingForm"
@@ -592,18 +555,17 @@
                             class="sapUiTinyMargin sapUiSmallMarginBegin"
                             visible="{= ${localJsonModel>/isMove} === true}"
                         >
-                         <HBox   ><MessageStrip
-                                            text="{i18n>EndUserMssg}"
-                                            type="Information"
-                                            showIcon="true"
-                                            class="sapUiMediumMarginBegin "
-                                           >
-                                        </MessageStrip></HBox>
+                            <HBox>
+                                <MessageStrip
+                                    text="{i18n>EndUserMssg}"
+                                    type="Information"
+                                    showIcon="true"
+                                    class="sapUiMediumMarginBegin "
+                                />
+                            </HBox>
                             <!-- Row 1 -->
-                            <HBox
-                                class="sapUiSmallMargin"
-                            >
-                            <VBox
+                            <HBox class="sapUiSmallMargin">
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
@@ -617,7 +579,7 @@
                                         width="100%"
                                     />
                                 </VBox>
-                                
+
                                 <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
@@ -660,11 +622,9 @@
                                         width="100%"
                                     />
                                 </VBox>
-                                
-                               
                             </HBox>
                             <HBox class="sapUiSmallMarginBegin">
-                              <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
@@ -673,24 +633,23 @@
                                         required="true"
                                         design="Bold"
                                     />
-                                     <ComboBox          
+                                    <ComboBox
                                         id="inputEndUserName"
                                         showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
+                                        items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
                                         selectionChange="onSelectEndUserName"
-                                        change="fnLiveCheckFieldName"                 
+                                        change="fnLiveCheckFieldName"
                                     >
                                         <items>
                                             <core:ListItem
-                                                key="{ID}"
-                                                text="{Description}"
-                                                additionalText="{ID}"
+                                                key="{oLocSrvModel>ID}"
+                                                text="{oLocSrvModel>Description}"
+                                                additionalText="{oLocSrvModel>ID}"
                                             />
                                         </items>
                                     </ComboBox>
-                                   
                                 </VBox>
-                             <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="20%"
                                 >
@@ -699,26 +658,28 @@
                                         text="{i18n>NewEndUserNo}"
                                         design="Bold"
                                     />
-                                     <ComboBox
+                                    <ComboBox
                                         id="inputEndUserNo"
                                         showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
+                                        items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
                                         change="fnLiveCheckField"
                                     >
-                                     <!-- selectionChange="onSelectEndUserNo"
+                                        <!-- selectionChange="onSelectEndUserNo"
                                         change="fnLiveCheckEndUserNoSingleMove" -->
                                         <items>
                                             <core:ListItem
-                                                key="{ID}"
-                                                text="{ID}"
-                                                additionalText="{Description}"
+                                                key="{oLocSrvModel>ID}"
+                                                text="{oLocSrvModel>ID}"
+                                                additionalText="{oLocSrvModel>Description}"
                                             />
                                         </items>
-                                    </ComboBox>                                   	
-                                   
-                                </VBox>                          
-                              
-                                <VBox class="sapUiSmallMargin" width="20%">
+                                    </ComboBox>
+                                </VBox>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="20%"
+                                >
                                     <Label
                                         text="{i18n>DateMove}"
                                         required="true"
@@ -736,13 +697,10 @@
                                         width="100%"
                                         change="fnChangeDatePicker"
                                     />
-                                </VBox></HBox>
+                                </VBox>
+                            </HBox>
 
-                          
-                            <HBox
-                                class="sapUiSmallMargin "
-                                
-                            >
+                            <HBox class="sapUiSmallMargin ">
                                 <VBox
                                     class="sapUiSmallMargin"
                                     width="93%"
@@ -766,19 +724,19 @@
                             class="sapUiTinyMargin"
                             visible="{= ${localJsonModel>/isTransfer} === true}"
                         >
-                         <HBox   ><MessageStrip
-                                            text="{i18n>EndUserMssg}"
-                                            type="Information"
-                                            showIcon="true"
-                                            class="sapUiMediumMarginBegin "
-                                           >
-                                        </MessageStrip></HBox>
+                            <HBox>
+                                <MessageStrip
+                                    text="{i18n>EndUserMssg}"
+                                    type="Information"
+                                    showIcon="true"
+                                    class="sapUiMediumMarginBegin "
+                                />
+                            </HBox>
                             <HBox
                                 class="sapUiSmallMarginBegin sapUiSmallMarginTop sapUiSmallMarginEnd"
                                 justifyContent="SpaceBetween"
                             >
-                            
-                            <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="14%"
                                 >
@@ -832,53 +790,64 @@
                                         text="{localJsonModel>/selectedRowFormData/CustomerID}"
                                     />
                                 </VBox>
-                                
-                            
-                                <VBox class="sapUiSmallMargin"  width="15%">
-                                <Label text="{i18n>NewEndUserName}" design="Bold" required="true"/>
-                                    <ComboBox  id="transferEndUserName" showSecondaryValues="true" items="{path:'/ZC_MyMachinesLocations'}"
-                                     selectionChange="onSelectTransferEndUserName"
-                                        change="fnLiveCheckFieldName">
-                                    <items>
-                                    <core:ListItem key="{ID}" text="{Description}" additionalText="{ID}"></core:ListItem>
-                                    </items>
+
+                                <VBox
+                                    class="sapUiSmallMargin"
+                                    width="15%"
+                                >
+                                    <Label
+                                        text="{i18n>NewEndUserName}"
+                                        design="Bold"
+                                        required="true"
+                                    />
+                                    <ComboBox
+                                        id="transferEndUserName"
+                                        showSecondaryValues="true"
+                                        items="{path:'oLocSrvModel>/ZC_MyMachinesLocations'}"
+                                        selectionChange="onSelectTransferEndUserName"
+                                        change="fnLiveCheckFieldName"
+                                    >
+                                        <items>
+                                            <core:ListItem
+                                                key="{oLocSrvModel>ID}"
+                                                text="{oLocSrvModel>Description}"
+                                                additionalText="{oLocSrvModel>ID}"
+                                            />
+                                        </items>
                                     </ComboBox>
                                 </VBox>
                                 <VBox
                                     class="sapUiSmallMargin"
-                                   width="20%"
+                                    width="20%"
                                 >
                                     <Label
                                         text="{i18n>NewEndUserNo}"
                                         required="true"
                                         design="Bold"
                                     />
-                                    
-                                     <ComboBox
+
+                                    <ComboBox
                                         id="inputTransferEndUserNo"
                                         width="15rem"
                                         showSecondaryValues="true"
-                                        items="{path : '/ZC_MyMachinesLocations'}"
-                                        change="fnLiveCheckField" 
-
+                                        items="{path : 'oLocSrvModel>/ZC_MyMachinesLocations'}"
+                                        change="fnLiveCheckField"
                                     >
-                                    <!-- selectionChange="onSelectTransferEndUserNo"
+                                        <!-- selectionChange="onSelectTransferEndUserNo"
                                         change="fnLiveCheckEndUserNoSingleTransfer" -->
                                         <items>
                                             <core:ListItem
-                                                key="{ID}"
-                                                text="{ID}"
-                                                additionalText="{Description}"
+                                                key="{oLocSrvModel>ID}"
+                                                text="{oLocSrvModel>ID}"
+                                                additionalText="{oLocSrvModel>Description}"
                                             />
                                         </items>
                                     </ComboBox>
                                 </VBox>
-                                
                             </HBox>
 
-                           
                             <HBox class="sapUiSmallMargin">
-                            <VBox
+                                <VBox
                                     class="sapUiSmallMargin"
                                     width="13%"
                                 >
@@ -994,7 +963,6 @@
                             </HBox>
                         </VBox>
                     </VBox>
-                 
                 </WizardStep>
             </Wizard>
         </content>
