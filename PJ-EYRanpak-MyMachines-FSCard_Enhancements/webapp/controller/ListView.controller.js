@@ -22,7 +22,7 @@ sap.ui.define([
         return BaseController.extend("ranpak.wz.machinelist.controller.ListView", {
             onInit: function () {
                 var oComponent = this.getOwnerComponent();
-                this._router = oComponent.getRouter();
+                this._router = oComponent.getRouter();  
                 this._router.getRoute("ListView").attachPatternMatched(this._handleRouteMatched, this);
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 localJsonModel.setProperty("/isBulk", false);
@@ -31,7 +31,7 @@ sap.ui.define([
                 this.busy = new BusyDialog();
             },
 
-            _handleRouteMatched: function (oEvent) {
+            _handleRouteMatched: async function (oEvent) {
                 this.oBlkUpldMdl = this.getOwnerComponent().getModel("oBlkUpldMdl");
                 this.oI18n = this.getView().getModel("i18n").getResourceBundle();
                 this.oFiltrKeys = ["SerialNumber", "LegacySerialNumber", "EquipmentDescription", "LocationID", "CustomerID"];
@@ -42,6 +42,49 @@ sap.ui.define([
                 };
                 this.byId("inputNewSerialNumber").addValidator(fnValidator);
                 this.byId("inputLegacySerialNumber").addValidator(fnValidator);
+                
+            },
+
+                       
+
+            onAfterRendering: function(oEvent){
+                let localJsonModel=this.getOwnerComponent().getModel("localJsonModel"),
+                    oSingleMoveEndUserName = this?.byId("inputEndUserName"),
+                    oSingleTransferEndUserName = this?.byId("transferEndUserName"),
+                    isBulk = localJsonModel.getProperty("/isBulk");
+
+                if(isBulk){
+                    let oSelectedRowEndUserName =  oEvent?.getParameter("listItem")?.getCells()[6];
+                    oSelectedRowEndUserName?.addDelegate({
+                        onAfterRendering: function(){
+                            let oInputField = oSelectedRowEndUserName?.$()?.find("input")[0];
+                            $(oInputField)?.on("input", function(event){
+                                event?.preventDefault();
+                                event?.stopImmediatePropagation();
+                            })
+                        }
+                    })
+                }else{
+                    oSingleMoveEndUserName?.addDelegate({
+                        onAfterRendering: function(){
+                            let oInputField = oSingleMoveEndUserName?.$()?.find("input")[0];
+                            $(oInputField)?.on("input", function(event){
+                                event?.preventDefault();
+                                event?.stopImmediatePropagation();
+                            })
+                        }
+                    })
+    
+                    oSingleTransferEndUserName?.addDelegate({
+                        onAfterRendering: function(){
+                            let oInputField = oSingleTransferEndUserName?.$()?.find("input")[0];
+                            $(oInputField)?.on("input", function(event){
+                                event?.preventDefault();
+                                event?.stopImmediatePropagation();
+                            })
+                        }
+                    })
+                }
             },
 
             onFilterClear: function (oEvent) {
@@ -409,12 +452,14 @@ sap.ui.define([
                             oMyRebatesTbl = oView.byId("idMyRebatesTbl");
                         let oTable = that.byId("mymachinetabledata");
                         that.onFilteredReqMovement(oTable);
+                        that.onAfterRendering();
                     });
                 } else {
                     this.byId("idMymachineMovement").open();
                     let oTable = that.byId("mymachinetabledata");
                     that.onFilteredReqMovement(oTable);
                     this.resetBlkClmWiz();
+                    this.onAfterRendering();
                 }
                
 
@@ -1334,6 +1379,7 @@ sap.ui.define([
                 }
                 localJsonModel.setProperty("/isStepSubmitEnabled", true);
                 this.fnSetMachineTableBulkEditability(oEvent);
+                this.onAfterRendering(oEvent);
             },
 
             setMaxLength: function (oEvent, length) {
