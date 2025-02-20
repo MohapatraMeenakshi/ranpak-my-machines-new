@@ -111,6 +111,7 @@ sap.ui.define([
                         oFiltrCntrl.setSelectedKeys([]);
                     }
                 }
+                this.fetchLocations([]);
                 oFiltrBar.fireSearch();
             },
 
