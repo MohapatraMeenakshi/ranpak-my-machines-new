@@ -1799,25 +1799,9 @@ sap.ui.define([
                         let oFilter = new Filter("CustomerID", FilterOperator.EQ, item);
                         oFilters.push(oFilter);
                     })
-                    oLocationComboBox.bindItems({
-                        path: "/ZC_MyMachinesLocations",
-                        template: new sap.ui.core.ListItem({
-                            key: "{ID}",
-                            text: "{Description}",
-                            additionalText: "{ID}",
-                        }),
-                        filters: oFilters,
-                    });
+                    this.fetchLocations(oFilters);
                 } else {
-                    oLocationComboBox.unbindItems();
-                    oLocationComboBox.bindItems({
-                        path: "/ZC_MyMachinesLocations",
-                        template: new sap.ui.core.ListItem({
-                            key: "{ID}",
-                            text: "{Description}",
-                            additionalText: "{ID}",
-                        }),
-                    });
+                    this.fetchLocations([]);
                 }
             },
 
@@ -1832,28 +1816,11 @@ sap.ui.define([
                     oSelectedCustomers.map(item => {
                         let oFilter = new Filter("CustomerID", FilterOperator.EQ, item);
                         oFilters.push(oFilter);
-                    })
-                    // oLocationComboBox.bindItems({
-                    //     path: "/ZC_MyMachinesLocations",
-                    //     template: new sap.ui.core.ListItem({
-                    //         key: "{ID}",
-                    //         text: "{Description}",
-                    //         additionalText: "{ID}",
-                    //     }),
-                    //     filters: oFilters,
-                    // });
+                    })    
                     this.fetchLocations(oFilters);
                 } else {
                     this.fetchLocations([]);
-                    // oLocationComboBox.unbindItems();
-                    // oLocationComboBox.bindItems({
-                    //     path: "/ZC_MyMachinesLocations",
-                    //     template: new sap.ui.core.ListItem({
-                    //         key: "{ID}",
-                    //         text: "{Description}",
-                    //         additionalText: "{ID}",
-                    //     }),
-                    // });
+                    
                 }
             }
         });
