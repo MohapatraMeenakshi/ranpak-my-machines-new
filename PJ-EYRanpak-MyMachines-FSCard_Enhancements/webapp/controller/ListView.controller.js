@@ -74,6 +74,18 @@ sap.ui.define([
                             $(oInputField)?.on("input", function (event) {
                                 event?.preventDefault();
                                 event?.stopImmediatePropagation();
+                                let sValue = event?.target?.value;
+                                oSelectedRowEndUserName?.getBinding("items")?.filter([
+                                    new sap.ui.model.Filter(
+                                        {
+                                            path: "Description",
+                                            operator: sap.ui.model.FilterOperator.Contains,
+                                            value1: sValue
+                                        }
+                                    )
+                                ]);
+                                oSelectedRowEndUserName?.open();
+                                oSelectedRowEndUserName?.setValue(sValue);
                             })
                         }
                     })
@@ -84,6 +96,18 @@ sap.ui.define([
                             $(oInputField)?.on("input", function (event) {
                                 event?.preventDefault();
                                 event?.stopImmediatePropagation();
+                                let sValue = event?.target?.value;
+                                oSingleMoveEndUserName?.getBinding("items")?.filter([
+                                    new sap.ui.model.Filter(
+                                        {
+                                            path: "Description",
+                                            operator: sap.ui.model.FilterOperator.Contains,
+                                            value1: sValue
+                                        }
+                                    )
+                                ]);
+                                oSingleMoveEndUserName?.open();
+                                oSingleMoveEndUserName?.setValue(sValue);
                             })
                         }
                     })
@@ -94,6 +118,18 @@ sap.ui.define([
                             $(oInputField)?.on("input", function (event) {
                                 event?.preventDefault();
                                 event?.stopImmediatePropagation();
+                                let sValue = event?.target?.value;
+                                oSingleTransferEndUserName?.getBinding("items")?.filter([
+                                    new sap.ui.model.Filter(
+                                        {
+                                            path: "Description",
+                                            operator: sap.ui.model.FilterOperator.Contains,
+                                            value1: sValue
+                                        }
+                                    )
+                                ]);
+                                oSingleTransferEndUserName?.open();
+                                oSingleTransferEndUserName?.setValue(sValue);
                             })
                         }
                     })
@@ -933,20 +969,20 @@ sap.ui.define([
                 let oVal = oEvent?.getSource()?.getSelectedKey(),
                     localJsonModel = this.getOwnerComponent().getModel("localJsonModel"),
 
-                    endUserName = oEvent?.getParameter("selectedItem")?.getAdditionalText();
+                    endUserName = oEvent?.getParameter("selectedItem")?.getText();
 
                 if (oVal && endUserName) {
                     let selectedRow = oEvent.getSource().getParent();
                     let cells = selectedRow.getCells();
-
-                    cells[7]?.setSelectedKey(oVal);
                     cells[6]?.setValue(endUserName);
                     cells[6]?.setValueState("None");
+                    cells[7]?.setSelectedKey(oVal);
                     cells[7]?.setValueState("None");
                     let rowContext = selectedRow.getBindingContext();
                     if (rowContext) {
+                        localJsonModel.setProperty(rowContext.getPath() + "/text", endUserName);
                         localJsonModel.setProperty(rowContext.getPath() + "/key", oVal);
-                        localJsonModel.setProperty(rowContext.getPath() + "/additionalText", endUserName);
+                       
                     }
                 }
             },
