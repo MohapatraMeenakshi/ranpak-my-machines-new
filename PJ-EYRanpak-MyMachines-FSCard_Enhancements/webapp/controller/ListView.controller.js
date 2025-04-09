@@ -1740,7 +1740,7 @@ sap.ui.define([
                         case (this.oI18n).getText("columnLegacySerialNumber"):
                             oWrkbkCols[i].property = "LegacySerialNumber";
                             break;
-                        case (this.oI18n).getText("columnLocationName"):
+                        case (this.oI18n).getText("columnEndUser"):
                             oWrkbkCols[i].property = ["LocationDescription", "LocationID"];
                             oWrkbkCols[i].template = "{0} ({1})";
                             break;
