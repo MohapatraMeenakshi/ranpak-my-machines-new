@@ -182,22 +182,37 @@ sap.ui.define([
 
                     this.byId("inputNewSerialNumber").setTokens([new Token({ key: sHash, text: sHash })]);
                 }
+                var aGroupedFilters = oBindingParam.filters.map(f => {
+                    if (f.aFilters) {
+                        return {
+                            aFilters: f.aFilters.map(inner => ({
+                                sPath: inner.sPath,
+                                sOperator: inner.sOperator,
+                                oValue1: inner.oValue1
+                            })),
+                            _bMultiFilter: f.bAnd
+                        };
+                    } else {
+                        return {
+                            aFilters: [{
+                                sPath: f.sPath,
+                                sOperator: f.sOperator,
+                                oValue1: f.oValue1
+                            }],
+                            _bMultiFilter: true
+                        };
+                    }
+                });
+                localJsonModel.setProperty("/filterArr", aGroupedFilters);
+                
                 //HASH Check End
             },
             onFilteredReqMovement: function (oTable) {
                 var localJsonModel = this.getOwnerComponent().getModel("localJsonModel");
                 var FilterTabMyMachine = localJsonModel.getProperty("/filterArr");
                 var oBinding = oTable.getBinding("items");
-                let aFilters = FilterTabMyMachine?.map(group => {
-                    return new sap.ui.model.Filter({
-                        filters: group.aFilters.map(filter => {
-                            return new sap.ui.model.Filter(filter.sPath, filter.sOperator, filter.oValue1);
-                        }),
-                        and: group._bMultiFilter
-                    });
-                });
                 if (oBinding) {
-                    oBinding.filter(aFilters);
+                    oBinding.filter(FilterTabMyMachine);
                 }
             },
             formFiltersForTable: function (oBindingParam, oFiltrBar, oSelctdFiltr) {
