@@ -261,7 +261,7 @@ sap.ui.define([
                             oOperator = "Contains";
                             oVal = oFiltrVal[i].getText()
                         } else {
-                            oVal = oFiltrVal[i].toUpperCase();
+                            oVal = oFiltrVal[i];
                         }
                         oFilter = new Filter({
                             path: oFiltrPath,
