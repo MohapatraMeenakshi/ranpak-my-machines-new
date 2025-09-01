@@ -293,7 +293,8 @@
                                             title="{CustomerDescription}"
                                             text="{CustomerID}"
                                         />
-                                        <Text text="{EquipmentDescription}" />
+                                        <ObjectIdentifier title="{EquipmentDescription}"
+                                        text="{EquipmentNumber}"/>
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
 
@@ -471,8 +472,9 @@
                                             title="{CustomerDescription}"
                                             text="{CustomerID}"
                                         />
+                                        <ObjectIdentifier title="{EquipmentDescription}" 
+                                        text="{EquipmentNumber}"/>
 
-                                        <Text text="{EquipmentDescription}" />
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
                                         <ObjectIdentifier
