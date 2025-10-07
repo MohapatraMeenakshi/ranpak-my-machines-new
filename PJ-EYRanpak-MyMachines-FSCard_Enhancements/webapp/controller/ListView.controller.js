@@ -1740,8 +1740,8 @@ sap.ui.define([
                 for (var i = 0; i < oWrkbkCols.length; i++) {
                     switch (oWrkbkCols[i].label) {
                         case (this.oI18n).getText("columnDistributor"):
-                            oWrkbkCols[i].property = ["CustomerDescription", "CustomerID"];
-                            oWrkbkCols[i].template = "{0} ({1})";
+                            oWrkbkCols[i].label = "Customer Name";
+                            oWrkbkCols[i].property = "CustomerDescription";
                             break;
                         case (this.oI18n).getText("columnMachineDescription"):
                             oWrkbkCols[i].property = "EquipmentDescription";
@@ -1756,8 +1756,8 @@ sap.ui.define([
                             oWrkbkCols[i].property = "LegacySerialNumber";
                             break;
                         case (this.oI18n).getText("columnEndUser"):
-                            oWrkbkCols[i].property = ["LocationDescription", "LocationID"];
-                            oWrkbkCols[i].template = "{0} ({1})";
+                            oWrkbkCols[i].label = "End User Name";
+                            oWrkbkCols[i].property = "LocationDescription";
                             break;
                         case (this.oI18n).getText("columnStreet"):
                             oWrkbkCols[i].property = "LocationStreet";
@@ -1796,6 +1796,26 @@ sap.ui.define([
                         default:
                             break;
                     }
+                }
+                const customerIndex = oWrkbkCols.findIndex(c => c.label === "Machine Description");
+                if (customerIndex !== -1) {
+                    oWrkbkCols.splice(customerIndex, 0,
+                        {
+                            label: "Customer Number",
+                            property: "CustomerID",
+                            type: sap.ui.export.EdmType.String
+                        }
+                    );
+                }
+                const endUserIndex = oWrkbkCols.findIndex(c => c.label === "Street "); 
+                if (endUserIndex !== -1) {
+                    oWrkbkCols.splice(endUserIndex, 0,
+                        {
+                            label: "End User Number",
+                            property: "LocationID", 
+                            type: sap.ui.export.EdmType.String
+                        }
+                    );
                 }
             },
 
