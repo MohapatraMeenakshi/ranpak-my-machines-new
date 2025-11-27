@@ -293,8 +293,9 @@
                                             title="{CustomerDescription}"
                                             text="{CustomerID}"
                                         />
-                                        <ObjectIdentifier title="{EquipmentDescription}"
-                                        text="{EquipmentNumber}"/>
+                                        <Text text="{EquipmentDescription}" />
+                                        <!-- <ObjectIdentifier title="{EquipmentDescription}"
+                                        text="{EquipmentNumber}"/> -->
                                         <Text text="{SerialNumber}" />
                                         <Text text="{LegacySerialNumber}" />
 

@@ -253,9 +253,10 @@
                             title="{CustomerDescription}"
                             text="{CustomerID}"
                         />
-                        <ObjectIdentifier title="{EquipmentDescription}"
+                        <Text text="{EquipmentDescription}" />
+                        <!-- <ObjectIdentifier title="{EquipmentDescription}"
                         text="{EquipmentNumber}"
-                        />
+                        /> -->
                         <Text text="{MachineType}" />
 
                         <Text text="{SerialNumber}" />
